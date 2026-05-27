@@ -1,77 +1,56 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Smooth anchor scrolling with navbar offset
+    // Smooth anchor scroll
     document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
             e.preventDefault();
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) {
-                window.scrollTo({ top: target.offsetTop - 64, behavior: 'smooth' });
-            }
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) window.scrollTo({ top: t.offsetTop - 56, behavior: 'smooth' });
         });
     });
 
-    // Navbar shadow on scroll
-    const nav = document.getElementById('topnav');
-    const onScroll = () => {
-        nav.classList.toggle('scrolled', window.scrollY > 60);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // Topbar scroll state
+    const bar = document.getElementById('topbar');
+    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 80);
+    addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Active nav link tracking
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.topnav-link');
-
-    const updateActive = () => {
-        const y = window.scrollY + 120;
-        sections.forEach(s => {
-            const top = s.offsetTop;
-            const bot = top + s.offsetHeight;
-            const id = s.getAttribute('id');
-            navLinks.forEach(link => {
-                if (link.getAttribute('href') === '#' + id) {
-                    link.classList.toggle('active', y >= top && y < bot);
-                }
+    // Active nav link
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.topbar a');
+    const markActive = () => {
+        const y = scrollY + 140;
+        secs.forEach(s => {
+            const id = s.id;
+            const hit = y >= s.offsetTop && y < s.offsetTop + s.offsetHeight;
+            links.forEach(l => {
+                if (l.getAttribute('href') === '#' + id) l.classList.toggle('active', hit);
             });
         });
     };
-    window.addEventListener('scroll', updateActive, { passive: true });
+    addEventListener('scroll', markActive, { passive: true });
 
-    // Section reveal on scroll
-    const reveal = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                reveal.unobserve(entry.target);
+    // Section reveal
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('vis');
+                obs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.section').forEach(s => reveal.observe(s));
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.sec').forEach(s => obs.observe(s));
 
     // Hero parallax fade
-    const hero = document.querySelector('.hero-inner');
-    if (hero) {
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            if (y < window.innerHeight) {
-                hero.style.transform = 'translateY(' + y * 0.35 + 'px)';
-                hero.style.opacity = 1 - y / window.innerHeight;
+    const hi = document.querySelector('.hero-inner');
+    if (hi) {
+        addEventListener('scroll', () => {
+            if (scrollY < innerHeight) {
+                hi.style.transform = 'translateY(' + scrollY * 0.3 + 'px)';
+                hi.style.opacity = 1 - scrollY / innerHeight;
             }
         }, { passive: true });
     }
-
-    // Scroll-to-top via hero click on name (nice touch)
-    const heroName = document.querySelector('.hero-name');
-    if (heroName) {
-        heroName.style.cursor = 'pointer';
-        heroName.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
 });
 
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

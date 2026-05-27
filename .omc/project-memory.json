@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1779878708513,
+  "projectRoot": "/home/zhangzheng/joffreyzhang.github.io",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "figures": {
+      "path": "figures",
+      "purpose": null,
+      "fileCount": 6,
+      "lastAccessed": 1779878708508,
+      "keyFiles": [
+        "20200624093406_73488.jpg",
+        "260.jpg",
+        "IMG_3149.JPG",
+        "R-C.png",
+        "rBUCgGHdNxKAea-YAAKiqQCvE7E104.png"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "index.html",
+      "accessCount": 4,
+      "lastAccessed": 1779880007967,
+      "type": "file"
+    },
+    {
+      "path": "style.css",
+      "accessCount": 4,
+      "lastAccessed": 1779880079291,
+      "type": "file"
+    },
+    {
+      "path": "script.js",
+      "accessCount": 4,
+      "lastAccessed": 1779880090318,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1779878726376,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 1,
+      "lastAccessed": 1779878752167,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
