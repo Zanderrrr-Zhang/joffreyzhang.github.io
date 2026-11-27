@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="电影巨辩的节目导读、老马与阿吴的公开介绍，以及有出处的播客摘句。">
+<title>电影巨辩 · 长谈之后，继续想</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Cinzel:wght@400;600&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #e9e2d2; }
+  @keyframes quote-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+<div style="max-width:1320px;margin:0 auto;background:#f4eee0;color:#211c17;font-family:'Noto Sans SC',sans-serif;line-height:1.7;font-variant-numeric:tabular-nums;">
+  <header id="about" style="background:#191613;color:#f4eee0;">
+    <div aria-hidden="true" style="height:10px;background:repeating-linear-gradient(90deg,#a8813c 0 19px,#191613 19px 27px);"></div>
+    <nav aria-label="首页导航" style="padding:22px clamp(20px,4.5vw,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border-bottom:1px solid #514637;font-size:13px;">
+      <a href="#about" style="color:#dec185;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:0.12em;">DIANYING JUBIAN</a>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;">
+        <a href="#voices" style="color:#e1d6c3;text-decoration:none;" style-hover="color:#dec185;">两位主播</a>
+        <a href="#quotes" style="color:#e1d6c3;text-decoration:none;" style-hover="color:#dec185;">片刻金句</a>
+        <a href="#archive" style="color:#e1d6c3;text-decoration:none;" style-hover="color:#dec185;">节目目录 ↓</a>
+      </div>
+    </nav>
+    <div style="padding:32px clamp(20px,4.5vw,60px) 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 64px;align-items:end;">
+      <div>
+        <div style="color:#b89b6b;font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.18em;">FILM, IN CONTEXT</div>
+        <h1 style="margin:8px 0 10px;font-family:'Noto Serif SC',serif;font-size:clamp(48px,7.5vw,92px);line-height:1.22;letter-spacing:0.055em;font-weight:900;">电影巨辩</h1>
+        <p style="margin:0;color:#e4d7bd;font-family:'Noto Serif SC',serif;font-size:clamp(19px,2vw,25px);line-height:1.6;">从一部电影，聊到它身后的世界。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px;font-size:14px;">
+          <a href="{{ show.podcastUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:#d9b671;color:#201b15;text-decoration:none;font-weight:700;" style-hover="background:#e8c98c;" style-focus="outline:2px solid #f4eee0;outline-offset:4px;">在小宇宙收听 ↗</a>
+          <a href="{{ show.seriesUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;color:#e0c28b;text-underline-offset:5px;">《为了华语电影》 ↗</a>
+        </div>
+      </div>
+      <aside aria-label="关于节目与本站" style="border-top:1px solid #796347;padding-top:20px;">
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.95;color:#d0c5b3;">{{ show.description }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px 38px;align-items:baseline;">
+          <div><span style="font-family:'Bodoni Moda',serif;font-size:48px;line-height:1;color:#e6c886;">{{ total }}</span><span style="margin-left:10px;color:#b8ad98;font-size:13px;">篇已整理导读</span></div>
+          <div><span style="font-family:'Bodoni Moda',serif;font-size:48px;line-height:1;color:#e6c886;">{{ seriesCount }}</span><span style="margin-left:10px;color:#b8ad98;font-size:13px;">期华语专题</span></div>
+        </div>
+        <p style="margin:16px 0 0;color:#a99c89;font-size:12px;">影迷整理站 · 收录数量为本站篇目，非节目总集数</p>
+      </aside>
+    </div>
+  </header>
+
+  <section id="quotes" role="region" aria-label="播客金句" aria-roledescription="轮播" onMouseEnter="{{ enterQuotes }}" onMouseLeave="{{ leaveQuotes }}" onFocus="{{ focusQuotes }}" onBlur="{{ blurQuotes }}" style="padding:24px clamp(20px,4.5vw,60px) 26px;background:#e4d4b3;border-bottom:1px solid #bcaa89;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:14px;font-size:14px;font-weight:500;letter-spacing:0.12em;">片刻金句<span style="font-family:'Cinzel',serif;font-size:10px;color:#756348;letter-spacing:0.1em;">QUOTES ON FILM</span></h2>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span aria-label="金句序号" style="margin-right:12px;font-family:'Bodoni Moda',serif;font-size:18px;"><strong style="font-weight:600;">{{ quoteNumber }}</strong><span style="color:#857354;"> / {{ quoteTotal }}</span></span>
+        <button type="button" aria-label="上一条金句" onClick="{{ previousQuote }}" style="width:42px;height:42px;background:transparent;border:1px solid #a18b64;color:#34291b;font-size:20px;cursor:pointer;" style-hover="background:#f3e7d1;" style-focus="outline:2px solid #392f20;outline-offset:3px;">←</button>
+        <button type="button" aria-label="{{ playbackAria }}" onClick="{{ togglePlayback }}" style="min-height:42px;padding:0 13px;background:#34291b;border:1px solid #34291b;color:#f4eee0;font-size:12px;cursor:pointer;" style-hover="background:#51422b;" style-focus="outline:2px solid #392f20;outline-offset:3px;">{{ playbackIcon }} {{ playbackLabel }}</button>
+        <button type="button" aria-label="下一条金句" onClick="{{ nextQuote }}" style="width:42px;height:42px;background:transparent;border:1px solid #a18b64;color:#34291b;font-size:20px;cursor:pointer;" style-hover="background:#f3e7d1;" style-focus="outline:2px solid #392f20;outline-offset:3px;">→</button>
+      </div>
+    </div>
+    <div aria-live="off" style="min-height:200px;padding:20px 0 12px;display:flex;align-items:center;">
+      <blockquote key="{{ quote.id }}" style="margin:0;max-width:1050px;animation:{{ quoteAnimation }};">
+        <p data-quote-text="true" style="margin:0;font-family:'Noto Serif SC',serif;font-size:clamp(23px,3.1vw,38px);font-weight:700;line-height:1.65;letter-spacing:0.01em;">“{{ quote.text }}”</p>
+        <div style="margin-top:14px;font-size:12px;color:#6a573b;">{{ quote.context }}</div>
+      </blockquote>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 22px;border-top:1px solid #c0ad8a;padding-top:13px;font-size:12px;">
+      <div><strong style="font-weight:700;">{{ quote.speaker }}</strong><span style="margin-left:12px;color:#67563d;">{{ quote.episode }}</span><span style="margin-left:12px;color:#756348;">{{ quote.kind }}</span></div>
+      <a href="{{ quote.href }}" target="{{ quote.target }}" rel="noopener noreferrer" style="color:#3b3021;text-underline-offset:4px;">{{ quote.linkLabel }}</a>
+    </div>
+    <div style="margin-top:9px;font-size:11px;color:#7a694d;">{{ quoteStatus }} · 署名“电影巨辩”的摘句不区分两位主持人</div>
+  </section>
+
+  <section id="voices" style="padding:48px clamp(20px,4.5vw,60px) 46px;">
+    <div style="display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline;border-bottom:1px solid #b8ad98;padding-bottom:16px;">
+      <h2 style="margin:0;font-family:'Noto Serif SC',serif;font-size:clamp(27px,3.5vw,38px);font-weight:700;">两位主播，一场长谈</h2>
+      <span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.16em;color:#8b7654;">MAGASA &amp; LOOK</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:34px 64px;margin-top:28px;">
+      <sc-for list="{{ hosts }}" as="host" hint-placeholder-count="2">
+        <article style="min-width:0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 22px;">
+            <h3 style="margin:0;font-family:'Noto Serif SC',serif;font-size:38px;font-weight:700;letter-spacing:0.08em;">{{ host.name }}</h3>
+            <span style="font-family:'Bodoni Moda',serif;font-size:26px;color:#927444;">{{ host.alias }}</span>
+          </div>
+          <p style="margin:6px 0 13px;font-size:12px;letter-spacing:0.06em;color:#886b43;">影评人 · {{ host.focus }}</p>
+          <p style="margin:0;font-size:14px;line-height:2;color:#554d42;">{{ host.bio }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:15px;font-size:12px;">
+            <a href="{{ host.source }}" target="_blank" rel="noopener noreferrer" style="color:#8c3d2c;text-underline-offset:4px;">{{ host.sourceLabel }} ↗</a>
+            <a href="{{ host.aliasSource }}" target="_blank" rel="noopener noreferrer" style="color:#7c715f;text-underline-offset:4px;">网络 ID 资料 ↗</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <main id="archive" style="padding:36px clamp(20px,4.5vw,60px) 54px;background:#eee6d7;border-top:1px solid #c8bca8;">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;">
+      <h2 style="margin:0;font-family:'Noto Serif SC',serif;font-size:clamp(29px,3.5vw,40px);font-weight:700;">从这里，继续看电影</h2>
+      <span style="color:#857357;font-size:12px;">{{ total }} 篇导读 · {{ episodeCount }} 期单集 · {{ seriesCount }} 期华语专题</span>
+    </div>
+    <p style="margin:12px 0 26px;max-width:760px;font-size:14px;line-height:1.9;color:#6d6252;">{{ show.approach }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between;border-bottom:1px solid #c8bca8;padding-bottom:20px;">
+      <div role="group" aria-label="筛选节目" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <sc-for list="{{ categories }}" as="category" hint-placeholder-count="4">
+          <button type="button" aria-pressed="{{ category.selected }}" onClick="{{ category.onSelect }}" style="min-height:42px;padding:8px 14px;border:1px solid {{ category.border }};background:{{ category.background }};color:{{ category.color }};font-family:inherit;font-size:12px;cursor:pointer;transition:{{ transition }};" style-hover="border-color:#8c3d2c;" style-focus="outline:2px solid #8c3d2c;outline-offset:3px;">{{ category.name }} <span style="margin-left:5px;opacity:0.65;">{{ category.count }}</span></button>
+        </sc-for>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;flex:1 1 235px;max-width:330px;border-bottom:1px solid #8e7d64;padding:6px 0;">
+        <span style="font-size:12px;color:#74634d;">查找</span>
+        <input type="search" aria-label="搜索节目" placeholder="片名、导演、专题…" value="{{ query }}" onChange="{{ onSearch }}" style="flex:1;min-width:0;width:100%;padding:6px 2px;background:transparent;border:0;color:#211c17;font-family:inherit;font-size:14px;" style-focus="outline:2px solid #8c3d2c;outline-offset:2px;">
+      </label>
+    </div>
+    <p role="status" style="margin:16px 0 0;font-size:12px;color:#82715a;">找到 {{ resultCount }} 篇导读</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr));gap:28px 24px;margin-top:18px;">
+      <sc-for list="{{ entries }}" as="entry" hint-placeholder-count="6">
+        <a data-archive-entry="true" href="{{ entry.href }}" style="display:flex;flex-direction:column;min-width:0;color:#211c17;text-decoration:none;background:#f8f3e9;border:1px solid #cbbfaa;transition:{{ transition }};" style-hover="border-color:#7e6741;background:#fffaf1;" style-focus="outline:3px solid #8c3d2c;outline-offset:3px;">
+          <div style="position:relative;aspect-ratio:16 / 10;overflow:hidden;background:#24211b;">
+            <sc-if value="{{ entry.hasImage }}" hint-placeholder-val="{{ true }}"><img src="{{ entry.img }}" alt="{{ entry.title }}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;"></sc-if>
+            <sc-if value="{{ entry.noImage }}" hint-placeholder-val="{{ false }}"><div style="height:100%;display:flex;align-items:center;justify-content:center;padding:30px;border:12px solid #24211b;background:#404a43;color:#eee6d7;font-family:'Cinzel',serif;font-size:30px;line-height:1.3;text-align:center;">SIGHT<br>&amp; SOUND</div></sc-if>
+            <span style="position:absolute;left:0;bottom:0;padding:6px 14px;background:#191613;color:#f4eee0;font-size:13px;">{{ entry.categoryLabel }} · {{ entry.num }}</span>
+          </div>
+          <div style="height:4px;background:{{ entry.color }};"></div>
+          <div style="display:flex;flex-direction:column;flex:1;padding:20px 22px 18px;">
+            <div style="font-size:11px;letter-spacing:0.04em;color:#887151;">节目时长 {{ entry.dur }}</div>
+            <h3 style="margin:10px 0 12px;font-family:'Noto Serif SC',serif;font-size:23px;line-height:1.55;font-weight:700;">{{ entry.title }}</h3>
+            <p style="margin:0 0 20px;font-size:13px;line-height:1.9;color:#6b6152;">{{ entry.desc }}</p>
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid #dbd0bd;font-size:12px;color:#8c3d2c;">阅读本期 <span style="float:right;">↗</span></div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding:42px 0;text-align:center;border-bottom:1px solid #c8bca8;"><p style="margin:0 0 14px;color:#6d6252;">暂时没有匹配的导读，换个关键词试试。</p><button type="button" onClick="{{ clearSearch }}" style="background:#211c17;color:#f4eee0;border:0;padding:12px 20px;cursor:pointer;">查看全部导读</button></div></sc-if>
+  </main>
+
+  <footer style="padding:28px clamp(20px,4.5vw,60px) 34px;background:#191613;color:#b1a38f;">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 26px;">
+      <span style="color:#d8bc85;font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.12em;">DIANYING JUBIAN · READING NOTES</span>
+      <a href="#about" style="color:#d8bc85;font-size:12px;text-underline-offset:4px;">回到页首 ↑</a>
+    </div>
+    <p style="margin:14px 0 0;font-size:12px;line-height:1.9;">本页是影迷整理站，非节目官方页面。完整音频请到原平台收听。简介依据公开资料整理；金句摘自公开导语与已有整理文稿，不将无法确认的说话人强行署名。</p>
+    <p style="margin:8px 0 0;font-size:11px;color:#948570;">资料核对：{{ checkedAt }} · 图片沿用各期配图，版权归各自权利人。节目介绍来源：<a href="https://www.vistopia.com.cn/speaker/253" target="_blank" rel="noopener noreferrer" style="color:#bfa77a;text-underline-offset:3px;">看理想</a> / <a href="{{ show.podcastUrl }}" target="_blank" rel="noopener noreferrer" style="color:#bfa77a;text-underline-offset:3px;">小宇宙</a></p>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const HOME_CONTENT = {"checkedAt":"2026-10-16","show":{"description":"老马与阿吴主持的电影播客。从具体的镜头、表演与叙事谈起，延伸到导演、电影史、产业和社会背景，用长篇讨论梳理作品背后的问题。","approach":"这里把长谈整理成可以重读的导读：沿着时间轴回听，顺着人物与作品查找，也把两位主持人的分歧留在页面里。","podcastUrl":"https://www.xiaoyuzhoufm.com/podcast/64259df8179eec5331c4aecc","seriesUrl":"https://shop.vistopia.com.cn/detail?id=380"},"hosts":[{"id":"magasa","name":"老马","alias":"magasa","focus":"电影史、产业与电影文化","bio":"长期从事影评与电影文化工作，早年以文字写作为主，后来转向声音。他在公开自述中谈到，自己的兴趣包括电影史、产业、各国电影与导演；准备节目时，会先广泛阅读相关资料，再组织观点。","source":"https://www.vistopia.com.cn/article/795275","sourceLabel":"看理想 · 老马自述","aliasSource":"https://www.xiaoyuzhoufm.com/episode/6522c495ba2ed85c6deab18c"},{"id":"look","name":"阿吴","alias":"LOOK","focus":"电影评论、理论与影像分析","bio":"影评人，尤其关注电影评论与电影理论。在 2024 年的公开自述中，他回顾了二十多年的观影与思考，也强调讨论应立足于影像，再连接历史细节、观念和对当下社会的理解。","source":"https://www.vistopia.com.cn/article/795325","sourceLabel":"看理想 · 阿吴自述","aliasSource":"https://news.sina.com.cn/sx/2026-08-11/detail-inimvsvi2762152.shtml"}],"quotes":[{"id":"awu-cinema","text":"因为我觉得电影还远远没有被谈论够。","speaker":"阿吴","episode":"《为了华语电影》导语","context":"为什么还要谈电影","href":"https://www.vistopia.com.cn/article/795325","kind":"公开文稿摘句","linkLabel":"阅读公开导语 ↗"},{"id":"oldma-information","text":"信息量和观点是我们同时都很看重的两个要素。","speaker":"老马","episode":"《为了华语电影》导语","context":"一场长谈的准备","href":"https://www.vistopia.com.cn/article/795275","kind":"公开文稿摘句","linkLabel":"阅读公开导语 ↗"},{"id":"cn01-cinema","text":"电影不会抛弃我们。","speaker":"电影巨辩","episode":"华语 01 · 中国电影的改开史","context":"留给电影的信心","href":"./电影巨辩-为了华语电影01-中国电影的改开史.dc.html","sourceFile":"src/episodes/cn01/handoff.md","sourceLine":172,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"yang03-life","text":"并不存在某一个人，比另一个人知道更多关于生活的真相。","speaker":"电影巨辩","episode":"华语 03 · 杨德昌","context":"谈《一一》","href":"./电影巨辩-为了华语电影03-杨德昌.dc.html","sourceFile":"src/episodes/yang03/handoff.md","sourceLine":237,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"hy06-film","text":"一切以成片为准。","speaker":"电影巨辩","episode":"华语 06 · 花样年华","context":"谈创作意图与成片","href":"./电影巨辩-为了华语电影06-花样年华.dc.html","sourceFile":"src/episodes/hy06/handoff.md","sourceLine":311,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"hjx08-questions","text":"拍电影就要讲中国的真问题，这个是没有办法去抄的。","speaker":"电影巨辩","episode":"华语 08 · 黄建新","context":"从生活里提出问题","href":"./电影巨辩-为了华语电影08-黄建新.dc.html","sourceFile":"src/episodes/hjx08/handoff.md","sourceLine":329,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"zmy09-actors","text":"杰出的演员一定是靠杰出的导演、杰出的电影成就的。","speaker":"电影巨辩","episode":"华语 09 · 张曼玉","context":"演员与她身后的电影","href":"./电影巨辩-为了华语电影09-张曼玉.dc.html","sourceFile":"src/episodes/zmy09/handoff.md","sourceLine":317,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"yh05-feeling","text":"看见也许并不重要，感受才是最重要的。","speaker":"电影巨辩","episode":"华语 05 · 银河映像","context":"谈《神探》","href":"./电影巨辩-为了华语电影05-银河映像.dc.html","sourceFile":"src/episodes/yh05/handoff.md","sourceLine":274,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"ep25-laura","text":"这个剧的核心，不是谁杀了劳拉，而是劳拉是谁。","speaker":"电影巨辩","episode":"EP25 · 双峰","context":"谜底之外的人","href":"./电影巨辩25-双峰.dc.html","sourceFile":"uploads/电影巨辩EP25_双峰_ClaudeDesign交接文档.md","sourceLine":598,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"},{"id":"ep11-people","text":"承载文化的主体是人，不是那些抽象的宏大的东西。","speaker":"电影巨辩","episode":"EP11 · 金马六十年","context":"从电影奖回到人","href":"./电影巨辩11-金马六十年.dc.html","sourceFile":"uploads/电影巨辩EP11_金马六十年_ClaudeDesign交接文档.md","sourceLine":773,"kind":"整理文稿摘句","linkLabel":"阅读本期导读 →"}]};
+const HOME_EPISODES = [{"num":"39","href":"./电影巨辩39-二十世纪专制史.dc.html","img":"","dur":"5:37:20","color":"linear-gradient(90deg, #8C8579 6.3%, #2B4C7E 6.3% 47.3%, #B5651D 47.3% 64%, #7D7A2A 64% 71.2%, #2E6E68 71.2% 94.9%, #8C8579 94.9%)","title":"二十世纪专制史，电影先清算一部分","sub":"转型正义与电影","desc":"从伊拉克的《总统的蛋糕》出发，环游德国、东欧、西班牙、南美、南非、东南亚和韩国，回到台湾的《大濛》：各国怎样清算，电影又做了什么。","category":"episodes"},{"num":"37","href":"./电影巨辩37-诺兰奥德赛.dc.html","img":"assets/idx/c-nolan.jpg","dur":"02:57:00","color":"#2f4a5c","title":"诺兰的《奥德赛》","sub":"a modern homecoming, on 70mm IMAX","desc":"诺兰现象与创作演变，再到这部新片的制作与期待。","category":"episodes"},{"num":"33","href":"./电影巨辩33-比利怀尔德.dc.html","img":"assets/idx/c-wilder.jpg","dur":"4:08:32","color":"#a8813c","title":"比利·怀尔德：和喜剧的边界博弈","sub":"BILLY WILDER","desc":"流亡、编剧搭档、审查博弈，以及十六部导演喜剧的逐部拆解。","category":"episodes"},{"num":"30","href":"./电影巨辩30-2025世界电影总结.dc.html","img":"","dur":"5:13:50","color":"linear-gradient(90deg, #9E3B2E 33.3%, #2E6E68 33.3% 66.6%, #C98A2B 66.6%)","title":"2025 世界电影总结","sub":"大象与蚂蚁 · 女性与重建 · 创伤与真相","desc":"不排十佳，用趋势回看 2025：个体与权力、代际创伤、后真相时代的影像，以及“用创作疗伤”。","category":"episodes"},{"num":"29","href":"./电影巨辩29-毕赣天才的短板.dc.html","img":"assets/idx/c-bigan.jpg","dur":"2:21:00","color":"#1a1712","title":"天才的短板","sub":"BI GAN","desc":"毕赣三部作品一起谈：长镜头与诗意的天分，以及梦境作为叙事麻醉剂的局限。","category":"episodes"},{"num":"27","href":"./电影巨辩27-意大利1945.dc.html","img":"assets/idx/c-italy.jpg","dur":"3:36:07","color":"#1a1712","title":"意大利1945","sub":"NEOREALISMO","desc":"新现实主义如何在法西斯体制内孵化，又如何成为通往现代电影的桥梁。","category":"episodes"},{"num":"26","href":"./电影巨辩26-一战再战.dc.html","img":"assets/idx/c-pta.jpg","dur":"2 小时 9 分钟","color":"#556152","title":"质疑与辩护：关于《一战再战》的现实政治／美学风格","sub":"ONE BATTLE AFTER ANOTHER","desc":"保罗·托马斯·安德森的新片，分现实政治与美学风格两条线，谈质疑与辩护。","category":"episodes"},{"num":"25","href":"./电影巨辩25-双峰.dc.html","img":"assets/idx/c-twinpeaks.jpg","dur":"2:09:28","color":"linear-gradient(90deg, #8E1B1B 50%, #1F3D36 50%)","title":"《双峰》是我俩心中最伟大的剧集","sub":"TWIN PEAKS","desc":"不是“谁杀了劳拉”，而是“劳拉是谁”：制作史，加上吠陀哲学与神智学两种读法。","category":"episodes"},{"num":"24","href":"./电影巨辩-大卫林奇.dc.html","img":"assets/idx/c-lynch.jpg","dur":"4:13","color":"#c2453f","title":"大脑即屏幕 · 大卫·林奇","sub":"the brain is a screen","desc":"两套解读路径：精神分析与印度教哲学，占了全期近六成。","category":"episodes"},{"num":"18","href":"./电影巨辩18-戛纳与新好莱坞.dc.html","img":"assets/idx/c-coppola.jpg","dur":"约 6 小时","color":"#4b3a63","title":"戛纳与美国电影的文艺复兴","sub":"CANNES × NEW HOLLYWOOD","desc":"科波拉是全期核心：艺术家与资本体制的关系，以及理想主义如何消散。","category":"episodes"},{"num":"13","href":"./电影巨辩13-影史排行榜.dc.html","img":"","dur":"约 4 小时 17 分","color":"#5b9c93","title":"影史排行榜的诞生与颠覆","sub":"how a canon is made · and unmade","desc":"《视与听》1941–2022，榜单如何形成又如何被推翻。","category":"episodes"},{"num":"11","href":"./电影巨辩11-金马六十年.dc.html","img":"assets/idx/c-jinma.jpg","dur":"3:02:30","color":"#C9A227","title":"金马六十年，大陆与台湾","sub":"GOLDEN HORSE · 1962–2023","desc":"一个电影奖的制度史：八个阶段，以及大陆电影一小步一小步进来、又离开的二十多年。","category":"episodes"},{"num":"华语 09","href":"./电影巨辩-为了华语电影09-张曼玉.dc.html","img":"assets/zmy09/p-maggie.jpg","dur":"7:22:21","color":"#9C2F3A","title":"为了华语电影 09：张曼玉","sub":"付费专辑《为了华语电影》第 9 集","desc":"专辑里唯一一期谈演员、谈明星：她的生涯弧线、香港的明星制，和节目最想讨论的《迷离劫》。","category":"series"},{"num":"华语 08","href":"./电影巨辩-为了华语电影08-黄建新.dc.html","img":"assets/hjx08/f-w01.jpg","dur":"5:53:10","color":"#3D5A4A","title":"为了华语电影 08：黄建新与体制","sub":"付费专辑《为了华语电影》第 8 集","desc":"十二部个人长片、四部主旋律：从批判到加入，一个边缘厂里的导演和体制的关系。","category":"series"},{"num":"华语 06","href":"./电影巨辩-为了华语电影06-花样年华.dc.html","img":"assets/hy06/f-w07.jpg","dur":"5:01:42","color":"#7A1F24","title":"为了华语电影 06：《花样年华》与王家卫","sub":"付费专辑《为了华语电影》第 6 集","desc":"25 周年修复版在内地重映期间，用一整期谈一部片。","category":"series"},{"num":"华语 05","href":"./电影巨辩-为了华语电影05-银河映像.dc.html","img":"assets/yh05/f-exiled.jpg","dur":"7:48:34","color":"#181B1F","title":"为了华语电影 05：银河映像与杜琪峰","sub":"付费专辑《为了华语电影》第 5 集","desc":"四十多部作品，1996–2023：双轨制，谁出钱，谁是大脑，谁拍板。","category":"series"},{"num":"华语 04","href":"./电影巨辩-为了华语电影04-贾樟柯.dc.html","img":"assets/jia04/f-still.jpg","dur":"4:46:25","color":"#6B5A3E","title":"为了华语电影 04：褒贬贾樟柯——独立与妥协","sub":"付费专辑《为了华语电影》第 4 集","desc":"十七部作品的起落：从地下到主流，以及用旧素材拼成的新片《风流一代》。","category":"series"},{"num":"华语 03","href":"./电影巨辩-为了华语电影03-杨德昌.dc.html","img":"assets/yang03/f-yy.jpg","dur":"8:05:45","color":"#2F5D7C","title":"为了华语电影 03：杨德昌，爱与希望之梦","sub":"付费专辑《为了华语电影》第 3 集","desc":"十部作品，含未完成的《追风》：一级级往上走的阶梯，以及为什么是台湾。","category":"series"},{"num":"华语 02","href":"./电影巨辩-为了华语电影02-香港特区电影.dc.html","img":"assets/hk02/f-wjd.jpg","dur":"7:18:33","color":"#B0412E","title":"为了华语电影 02：香港特区电影，始于 1997","sub":"付费专辑《为了华语电影》第 2 集","desc":"1997 年以后的二十七年：过渡期靠影碟和电视活下来，之后谁在唱主角。","category":"series"},{"num":"华语 01","href":"./电影巨辩-为了华语电影01-中国电影的改开史.dc.html","img":"assets/cn01/f-huangtudi.jpg","dur":"7:22:27","color":"linear-gradient(90deg, #2F4A6B 33.3%, #A8432F 33.3% 66.6%, #2E7D6B 66.6%)","title":"为了华语电影 01：中国电影的改开史","sub":"付费专辑《为了华语电影》第 1 集","desc":"改了什么，没改什么，开放到哪一步：从统购统销到院线制，四代导演、进口大片与审查，最后估计会停在“2.8”。","category":"series"},{"num":"专题","href":"./电影巨辩-侯孝贤.dc.html","img":"assets/idx/c-hou.jpg","dur":"02:47:00","color":"#4a6b5f","title":"道家的自然主义 · 侯孝贤","sub":"a stillness that is not emptiness","desc":"从家属宣布退休讲起，一部部重看侯孝贤的时间与空间。","category":"extras"},{"num":"书单","href":"./电影巨辩-129本书.dc.html","img":"assets/idx/c-books.jpg","dur":"约 4 小时 10 分","color":"#8c2f24","title":"用 129 本书构建电影知识体系","sub":"129 = 电影诞生 129 年","desc":"分门类的私人书单，含中英文著作与阅读顺序建议。","category":"extras"}];
+class Component extends DCLogic {
+  state = { quoteIndex: 0, paused: false, hovered: false, focused: false, hidden: false, reducedMotion: false, category: 'all', query: '' };
+  _mounted = false;
+  _timer = null;
+
+  componentDidMount() {
+    this._mounted = true;
+    this._motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this._onMotion = () => this.setState(s => ({ reducedMotion: this._motion.matches, paused: this._motion.matches ? true : s.paused }));
+    this._onVisibility = () => this.setState({ hidden: document.hidden });
+    this._motion.addEventListener('change', this._onMotion);
+    document.addEventListener('visibilitychange', this._onVisibility);
+    this.setState({ reducedMotion: this._motion.matches, paused: this._motion.matches, hidden: document.hidden });
+    this.syncTimer();
+  }
+
+  componentDidUpdate() { this.syncTimer(); }
+  componentWillUnmount() {
+    this._mounted = false;
+    clearInterval(this._timer);
+    this._timer = null;
+    this._motion?.removeEventListener('change', this._onMotion);
+    document.removeEventListener('visibilitychange', this._onVisibility);
+  }
+
+  canAdvance() {
+    const s = this.state;
+    return this._mounted && !s.paused && !s.hovered && !s.focused && !s.hidden && HOME_CONTENT.quotes.length > 1;
+  }
+
+  syncTimer() {
+    if (this.canAdvance()) {
+      if (this._timer === null) this._timer = setInterval(() => this.moveQuote(1), 9000);
+    } else {
+      clearInterval(this._timer);
+      this._timer = null;
+    }
+  }
+
+  moveQuote = step => this.setState(s => ({ quoteIndex: (s.quoteIndex + step + HOME_CONTENT.quotes.length) % HOME_CONTENT.quotes.length }));
+  previousQuote = () => this.moveQuote(-1);
+  nextQuote = () => this.moveQuote(1);
+  togglePlayback = () => this.setState(s => ({ paused: !s.paused }));
+  enterQuotes = () => this.setState({ hovered: true });
+  leaveQuotes = () => this.setState({ hovered: false });
+  focusQuotes = () => this.setState({ focused: true });
+  blurQuotes = event => { if (!event.currentTarget.contains(event.relatedTarget)) this.setState({ focused: false }); };
+  search = event => this.setState({ query: event.target.value });
+  clearSearch = () => this.setState({ query: '', category: 'all' });
+
+  renderVals() {
+    const quote = HOME_CONTENT.quotes[this.state.quoteIndex];
+    const query = this.state.query.trim().toLocaleLowerCase();
+    const categories = [
+      ['all', '全部'], ['episodes', '单集导读'], ['series', '为了华语电影'], ['extras', '专题与书单']
+    ].map(([id, name]) => {
+      const selected = this.state.category === id;
+      return { id, name, selected, count: HOME_EPISODES.filter(e => id === 'all' || e.category === id).length,
+        color: selected ? '#f4eee0' : '#4e463b', background: selected ? '#211c17' : 'transparent',
+        border: selected ? '#211c17' : '#c9bfae', onSelect: () => this.setState({ category: id }) };
+    });
+    const entries = HOME_EPISODES.filter(e => (this.state.category === 'all' || e.category === this.state.category)
+      && (!query || `${e.num} ${e.title} ${e.sub} ${e.desc}`.toLocaleLowerCase().includes(query)))
+      .map(e => ({ ...e, hasImage: Boolean(e.img), noImage: !e.img,
+        categoryLabel: e.category === 'series' ? '华语专题' : e.category === 'episodes' ? '单集导读' : '专题与书单' }));
+    const waiting = this.state.hovered || this.state.focused;
+    return {
+      show: HOME_CONTENT.show,
+      hosts: HOME_CONTENT.hosts,
+      checkedAt: HOME_CONTENT.checkedAt,
+      total: HOME_EPISODES.length,
+      seriesCount: HOME_EPISODES.filter(e => e.category === 'series').length,
+      episodeCount: HOME_EPISODES.filter(e => e.category === 'episodes').length,
+      quote: { ...quote, target: quote.href.startsWith('https:') ? '_blank' : '_self' },
+      quoteNumber: String(this.state.quoteIndex + 1).padStart(2, '0'),
+      quoteTotal: String(HOME_CONTENT.quotes.length).padStart(2, '0'),
+      quoteAnimation: this.state.reducedMotion || this.state.paused || waiting ? 'none' : 'quote-arrive 550ms ease-out both',
+      playbackLabel: this.state.paused ? '继续轮播' : '暂停轮播',
+      playbackAria: this.state.paused ? '开始金句轮播' : '暂停金句轮播',
+      playbackIcon: this.state.paused ? '▶' : 'Ⅱ',
+      quoteStatus: this.state.paused ? '已暂停 · 可手动翻阅' : waiting ? '阅读时暂停' : '每 9 秒自动换一句',
+      previousQuote: this.previousQuote, nextQuote: this.nextQuote, togglePlayback: this.togglePlayback,
+      enterQuotes: this.enterQuotes, leaveQuotes: this.leaveQuotes, focusQuotes: this.focusQuotes, blurQuotes: this.blurQuotes,
+      categories, entries, resultCount: entries.length, empty: entries.length === 0,
+      query: this.state.query, onSearch: this.search, clearSearch: this.clearSearch,
+      transition: this.state.reducedMotion ? 'none' : 'border-color 160ms ease, background-color 160ms ease'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

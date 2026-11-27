@@ -10,10 +10,12 @@ This is a static HTML/CSS/JavaScript academic portfolio website hosted on GitHub
 
 ```
 .
-├── index.html          # Main page with all content sections (About, News, Publications, Research, Contact)
-├── script.js           # Client-side JavaScript for smooth scrolling, navbar effects, and intersection observers
-├── style.css           # Responsive styling with CSS custom properties for colors, typography, and spacing
+├── index.html          # Main page with all content sections (About, Experience, Projects, Research, Publications, Education, Hobbies)
+├── script.js           # Client-side JavaScript for theme toggle, active nav, spotlight, and reveal animations
+├── style.css           # Responsive styling with CSS custom properties for light/dark theming
 ├── figures/            # Directory containing images/assets (photos, diagrams, etc.)
+├── dianyingjubian/     # Hosted static build of the 电影巨辩 podcast notes site (linked from Hobbies)
+├── .nojekyll           # Disables Jekyll processing on GitHub Pages (preserves dotfiles & static files)
 ├── README.md           # Minimal project description
 └── .git/               # Git repository
 ```

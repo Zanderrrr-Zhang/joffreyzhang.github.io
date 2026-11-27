@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #E2CFA9; }
+  a { color: #A8411A; }
+  a:hover { color: #D9773F; }
+</style>
+</helmet>
+<div style="position: relative; width: 1400px; margin: 0 auto; background: #F1E3C6; color: #2A1A12; font-family: 'Noto Sans SC', sans-serif;">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0.14; mix-blend-mode: multiply; background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.16 0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0.9 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
+
+  <header style="position: relative; overflow: hidden; background: #2A1A12; color: #F1E3C6;">
+    <!-- 70 年代的三色圆角条纹：从左边进来，在右上角弯下去 -->
+    <div aria-hidden="true" style="position: absolute; left: -20px; top: 60px; right: 60px; bottom: -40px; border-style: solid; border-color: #C04F1C; border-width: 16px 16px 0 0; border-top-right-radius: 150px;"></div>
+    <div aria-hidden="true" style="position: absolute; left: -20px; top: 86px; right: 86px; bottom: -40px; border-style: solid; border-color: #C8901F; border-width: 16px 16px 0 0; border-top-right-radius: 124px;"></div>
+    <div aria-hidden="true" style="position: absolute; left: -20px; top: 112px; right: 112px; bottom: -40px; border-style: solid; border-color: #6A3550; border-width: 16px 16px 0 0; border-top-right-radius: 98px;"></div>
+    <div style="position: relative; padding: 176px 240px 58px 90px;">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <svg width="46" height="52" viewBox="0 0 40 46" fill="none" stroke="#E0B451" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M20 46 L20 15"></path>
+              <path d="M20 20 C12 18 6 22 3 30"></path>
+              <path d="M20 20 C28 18 34 22 37 30"></path>
+              <path d="M20 16 C12 12 8 14 5 20"></path>
+              <path d="M20 16 C28 12 32 14 35 20"></path>
+              <path d="M20 13 C14 7 12 7 9 10"></path>
+              <path d="M20 13 C26 7 28 7 31 10"></path>
+              <path d="M20 12 C19 6 20 4 20 2"></path>
+            </svg>
+        <span style="font-family: 'Jost', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.32em; text-transform: uppercase; color: #E0B451;">Dianying Jubian · No. 18</span>
+        <span style="display: flex; gap: 6px; font-size: 13px; color: #F1E3C6; letter-spacing: 0.1em;">★ ★ ★</span>
+      </div>
+      <h1 style="margin: 24px 0 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 84px; line-height: 1.12; letter-spacing: 0.02em;">戛纳与美国电影的文艺复兴</h1>
+      <div style="margin-top: 12px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 66px; line-height: 1.05; color: #E0B451;">Cannes × New Hollywood</div>
+      <p style="margin: 34px 0 0; max-width: 860px; font-size: 19px; line-height: 1.95; color: #D7C39D; text-wrap: pretty;">两位主持人借 2024 年戛纳「新好莱坞老将重聚」的由头，回溯 70 年代戛纳与新好莱坞如何互相成就，最终落点是：艺术家与资本主义体制的关系、理想主义如何消散、自大狂与自我毁灭。</p>
+      <div style="margin-top: 30px; display: flex; gap: 46px; font-size: 14px; letter-spacing: 0.18em; color: #A38B6A;">
+        <span>主持　老马（magasa）／阿吴（LOOK）</span>
+        <span>约 6 小时 · 00:00–06:00</span>
+      </div>
+    </div>
+    <div style="position: relative; padding: 0 170px 34px 90px;">
+      <div style="display: flex; gap: 54px; padding: 18px 0; border-top: 1px solid rgba(200,144,31,0.5); border-bottom: 1px solid rgba(200,144,31,0.5); font-size: 15px; color: #D7C39D;">
+        <span style="letter-spacing: 0.2em; color: #E0B451;">配色语义</span>
+        <span style="display: flex; align-items: center; gap: 10px;"><span style="width: 26px; height: 10px; background: #B07A96;"></span>电影节与制度</span>
+        <span style="display: flex; align-items: center; gap: 10px;"><span style="width: 26px; height: 10px; background: #93A05E;"></span>创作者与作品</span>
+        <span style="display: flex; align-items: center; gap: 10px;"><span style="width: 26px; height: 10px; background: #D9773F;"></span>科波拉（全期核心）</span>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ showMindmap }}" hint-placeholder-val="{{ true }}">
+  <section style="padding: 66px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">I</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">全集脑图</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">七条主干 · 六小时的走向</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; display: grid; grid-template-columns: 250px 1fr; gap: 0;">
+      <div style="display: flex; align-items: center;">
+        <div style="background: #2A1A12; color: #F1E3C6; padding: 26px 24px; width: 100%;">
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 25px; line-height: 1.35;">戛纳 × 新好莱坞</div>
+          <div style="margin-top: 8px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-size: 17px; color: #CFB88F;">第 18 期</div>
+        </div>
+      </div>
+      <div style="border-left: 2px solid #2A1A12; display: grid; gap: 2px;">
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(106,53,80,0.16); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">开场：2024 戛纳</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #6A3550;">00:00–00:29</div></div>
+          <div style="background: rgba(106,53,80,0.07); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>科波拉、施拉德入围</span><span>卢卡斯获荣誉金棕榈</span><span>评审偏美式</span><span>荣誉奖沦为社交工具</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(106,53,80,0.28); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">70 年代的戛纳</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #4E2238;">00:29–01:38</div></div>
+          <div style="background: rgba(106,53,80,0.12); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>嬉皮狂欢与色情产业</span><span>抗议与炸弹</span><span>勒布雷 → 贝西 → 雅各布</span><span>选片权收归电影节</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(106,53,80,0.16); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">评审内幕</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #6A3550;">01:00–01:38</div></div>
+          <div style="background: rgba(106,53,80,0.07); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>1971 罗西 vs 维斯康蒂</span><span>1977 罗西里尼</span><span>1979 启示录并列</span><span>1980 道格拉斯四个版本</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(168,65,26,0.18); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px; color: #A8411A;">科波拉（核心）</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #A8411A;">01:56–03:08</div></div>
+          <div style="background: rgba(168,65,26,0.08); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>《窃听大阴谋》《现代启示录》两夺金棕榈</span><span>西洋镜：把作者论经济化的失败实验</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(89,104,42,0.16); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">卢卡斯 / 斯皮尔伯格</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #59682A;">03:08–03:50</div></div>
+          <div style="background: rgba(89,104,42,0.07); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>务实的「乙方帝国」</span><span>2.5% 票房对赌</span><span>为何不再当导演</span><span>被指「杀死电影」</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(89,104,42,0.28); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">新好莱坞群像</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #3B4718;">03:50–05:39</div></div>
+          <div style="background: rgba(89,104,42,0.12); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>马利克</span><span>尼科尔森</span><span>阿什比</span><span>奥特曼</span><span>沙茨伯格</span><span>斯科塞斯</span><span>施拉德</span><span>伊斯特伍德</span><span>伍迪·艾伦</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2px;">
+          <div style="background: rgba(106,53,80,0.16); padding: 14px 18px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">总结与引申</div><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 14px; color: #6A3550;">05:39–06:00</div></div>
+          <div style="background: rgba(106,53,80,0.07); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 16px; color: #2E2016;"><span>「文艺复兴」的五个成因与局限</span><span>电影节是异端文化的容身之地</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ showTimeCharts }}" hint-placeholder-val="{{ true }}">
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">II</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">时长与频次</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">按转录时间戳切分</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 54px;">
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 22px;">2-1　各板块时长</div>
+        <div style="margin-top: 20px; display: grid; gap: 8px;">
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">开场 / 2024 戛纳</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 40.3%; height: 20px; background: #6A3550;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">29′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #2A1A12; text-align: right; font-weight: 500;">70 年代戛纳与评审内幕</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 95.8%; height: 20px; background: #6A3550;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6A3550; font-weight: 600;">69′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">《逍遥骑士》/ 导演双周</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 25%; height: 20px; background: #6A3550;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">18′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #2A1A12; text-align: right; font-weight: 500;">科波拉</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 100%; height: 20px; background: #A8411A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #A8411A; font-weight: 600;">72′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">卢卡斯 / 斯皮尔伯格</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 58.3%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">42′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">马利克</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 22.2%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">16′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">尼科尔森</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 15.3%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">11′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">阿什比</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 2.8%; height: 20px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">2′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">奥特曼</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 30.6%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">22′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">沙茨伯格</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 9.7%; height: 20px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">7′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">斯皮尔伯格与戛纳</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 6.9%; height: 20px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">5′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">斯科塞斯 + 1980 集体失败</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 33.3%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">24′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">施拉德</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 5.6%; height: 20px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">4′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">伊斯特伍德</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 22.2%; height: 20px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">16′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">伍迪·艾伦</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 2.8%; height: 20px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">2′</span></div></div>
+          <div style="display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; color: #4B3727; text-align: right;">总结</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 29.2%; height: 20px; background: #6A3550;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">21′</span></div></div>
+        </div>
+        <p style="margin: 20px 0 0; font-size: 15px; line-height: 1.8; color: #6E5640;">图注：科波拉一人占了约五分之一；群像部分十位导演合起来接近两小时。</p>
+      </div>
+
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 22px;">2-2　人物提及次数</div>
+        <div style="margin-top: 20px; display: grid; gap: 9px;">
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; font-weight: 500;">科波拉</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 100%; height: 22px; background: #A8411A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #A8411A; font-weight: 600;">277</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; font-weight: 500;">卢卡斯</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 58.5%; height: 22px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #59682A; font-weight: 600;">162</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">雅各布</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 35%; height: 22px; background: #6A3550;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">97</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">奥特曼</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 29.6%; height: 22px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">82</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">马利克</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 24.2%; height: 22px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">67</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">斯皮尔伯格</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 22.4%; height: 22px; background: #59682A;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">62</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">伊斯特伍德</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 19.5%; height: 22px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">54</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">斯科塞斯</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 18.1%; height: 22px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">50</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">罗西里尼</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 12.6%; height: 22px; background: #B07A96;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">35</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">尼科尔森</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 10.8%; height: 22px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">30</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">戈达尔</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 9%; height: 22px; background: #B07A96;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">25</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">沙茨伯格</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 8.3%; height: 22px; background: #93A05E;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">23</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">勒布雷</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 8.3%; height: 22px; background: #B07A96;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">23</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">维斯康蒂</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 8.3%; height: 22px; background: #B07A96;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">23</span></div></div>
+          <div style="display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center;"><div style="font-size: 15px; text-align: right; color: #4B3727;">福茂</div><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 7.2%; height: 22px; background: #B07A96;"></div><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 15px; color: #6E5640;">20</span></div></div>
+        </div>
+        <div style="margin-top: 24px; background: #FAF0DB; border: 1px solid rgba(42,26,18,0.14); padding: 22px 24px; display: grid; gap: 12px; font-size: 16px; line-height: 1.85; color: #2E2016;">
+          <div>科波拉的提及次数是卢卡斯的 1.7 倍，时长也约占全期五分之一。</div>
+          <div>雅各布排第三，说明大量素材来自他的回忆录《戛纳往事》，而他的说法也常被主持人质疑。</div>
+          <div style="font-size: 14px; color: #6E5640;">已合并 ASR 误写变体，为近似值。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">III</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">开场：2024 年的戛纳</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">00:00–00:29 · 只谈评奖与话题</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; display: grid; grid-template-columns: 1fr 440px; gap: 46px; align-items: start;">
+      <div style="display: grid; gap: 22px;">
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">评奖偏「美式」</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">两人今年都没去戛纳。他们认同付东的判断——入围质量不差，问题在评奖。拉索罗夫《神圣无花果的种子》只拿特别奖，颁奖词像在奖励勇气而非电影。历史对照是 1982 年：土耳其导演居内在狱中遥控拍摄《自由之路》，越狱后在戛纳完成剪辑并拿下金棕榈。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">「不够政治」与「美国主席偏爱美国片」</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">戛纳刻意回避巴以、俄乌议题，因为商业属性强，怕重演 1968 年停办。至于主席的国籍效应，有重合但反例不少，主席基本也是一人一票：2004 年昆汀其实投的是《老男孩》，《华氏911》以 5:4 胜出。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">批评卢卡斯的荣誉金棕榈</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">按戛纳自己的定义，该奖应颁给「本有资格拿金棕榈却错过的人」，而卢卡斯的作品连主竞赛都进不了。他身家 50 亿美元以上、拥有最大的创作自由却主动放弃导演，表彰他体现不出电影节的价值观。</p>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 22px;">
+        <div style="background: #2A1A12; color: #F1E3C6; padding: 30px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #E0B451;">开场结论</div>
+          <p style="margin: 16px 0 0; font-family: 'Noto Serif SC', serif; font-size: 23px; line-height: 1.75;">戛纳本质上是商业性极强的「集贸市场」，唯一的艺术性在选片。</p>
+        </div>
+        <div style="border: 1px solid #6A3550; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <svg width="17" height="20" viewBox="0 0 40 46" fill="none" stroke="#C8901F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M20 46 L20 15"></path>
+              <path d="M20 20 C12 18 6 22 3 30"></path>
+              <path d="M20 20 C28 18 34 22 37 30"></path>
+              <path d="M20 16 C12 12 8 14 5 20"></path>
+              <path d="M20 16 C28 12 32 14 35 20"></path>
+              <path d="M20 12 C19 6 20 4 20 2"></path>
+            </svg>
+            <div style="font-size: 13px; letter-spacing: 0.2em; color: #6A3550;">2024 的三个名字</div>
+          </div>
+          <div style="margin-top: 18px; display: grid; gap: 14px; font-size: 16px; line-height: 1.85; color: #2E2016;">
+            <div><span style="font-family: 'Noto Serif SC', serif; font-size: 19px; color: #A8411A;">科波拉</span>　《大都会》入围主竞赛</div>
+            <div><span style="font-family: 'Noto Serif SC', serif; font-size: 19px;">施拉德</span>　《噢，加拿大》入围主竞赛</div>
+            <div><span style="font-family: 'Noto Serif SC', serif; font-size: 19px;">卢卡斯</span>　荣誉金棕榈</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">IV</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">70 年代的戛纳</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">00:29–01:38 · 法外之地与评审内幕</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; background: #FAF0DB; border: 1px solid rgba(42,26,18,0.14); padding: 30px 32px;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="font-size: 13px; letter-spacing: 0.2em; color: #6A3550;">氛围</div>
+        <div style="flex: 1; height: 10px; background: repeating-linear-gradient(90deg, #C8901F 0 3px, transparent 3px 11px);"></div>
+      </div>
+      <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <div style="border-top: 3px solid #6A3550; padding-top: 14px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">嬉皮文化</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.75; color: #4B3727;">城市自带国际度假地基因</div></div>
+        <div style="border-top: 3px solid #6A3550; padding-top: 14px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">资产阶级嘉年华</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.75; color: #4B3727;">法国式享乐的集中展示</div></div>
+        <div style="border-top: 3px solid #6A3550; padding-top: 14px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">色情电影枢纽</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.75; color: #4B3727;">欧洲产业在此交易</div></div>
+      </div>
+      <p style="margin: 22px 0 0; font-size: 16px; line-height: 1.9; color: #2E2016;">三者叠加成一个「法外之地」，抗议、嘘声、吐口水乃至炸弹（1975《烽火岁月纪事》）都是常态。80 年代风气急转，原因有三：生意变忙、艾滋病出现、雅各布上任后电影节制度化。</p>
+    </div>
+
+    <div style="margin-top: 40px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: start;">
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 24px;">总代表更替</div>
+        <div style="margin-top: 18px; display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+          <div style="display: grid; grid-template-columns: 160px 150px 1fr; gap: 1px;">
+            <div style="background: #6A3550; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">任期</div>
+            <div style="background: #6A3550; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">人物</div>
+            <div style="background: #6A3550; color: #F1E3C6; padding: 11px 18px; font-size: 14px; letter-spacing: 0.16em;">主要贡献（节目观点）</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 160px 150px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #4B3727;">1946–1972</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">勒布雷</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">冷战中在东西方阵营间维持平衡</div></div>
+          <div style="display: grid; grid-template-columns: 160px 150px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #4B3727;">1972–1978</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">莫里斯·贝西</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">选片由「各国推选」改为电影节自主，国籍概念淡出；写作能力最强的一任</div></div>
+          <div style="display: grid; grid-template-columns: 160px 150px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #4B3727;">1978–2000 年代</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">吉尔·雅各布</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">创立一种关注、金摄影机、午夜放映；擅长与好莱坞打交道</div></div>
+          <div style="display: grid; grid-template-columns: 160px 150px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #4B3727;">之后</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">蒂耶里·福茂</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">与好莱坞的关系比雅各布更紧密；艺术判断力受主持人质疑</div></div>
+        </div>
+        <div style="margin-top: 26px; background: rgba(106,53,80,0.12); padding: 24px 26px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #6A3550;">与好莱坞的关系转折</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.9; color: #2E2016;">70 年代前，美国大片厂和美国媒体都不重视戛纳，是新好莱坞激活了两者的绑定。之后暑期档与全球同步上映兴起，5 月的戛纳成为宣传节点，9 月的威尼斯被挤向颁奖季跳板。</p>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 24px;">评审内幕</div>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: #6E5640;">主持人认为比「利益交换」更普遍的是「人情」。</p>
+        <div style="margin-top: 18px; display: grid; gap: 14px;">
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1971</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">罗西《幽情密使》击败维斯康蒂《魂断威尼斯》，双方互相攻讦。</p></div>
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1977</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">罗西里尼当主席，力推 RAI 投资的《我父我主》，随后 RAI 批了他的《卡尔·马克思》项目；回罗马十天后他心脏病猝逝，「被戛纳累死」。</p></div>
+          <div style="border-left: 3px solid #A8411A; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #A8411A;">1979</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">萨冈主持的评审团原本一致选《铁皮鼓》，被勒布雷和亲自当评委的贝西公关成双黄蛋——官方干预最露骨的一届。</p></div>
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1980</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">柯克·道格拉斯当主席，评奖过程在四方回忆录里各不相同。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">V</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">科波拉：本期核心</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">01:56–03:08 · 文艺复兴式全才</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <p style="margin: 26px 0 0; max-width: 980px; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">主持人把科波拉定位为新好莱坞「电影小子」（Movie Brats）的领袖。</p>
+
+    <div style="margin-top: 28px; display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+      <div style="display: grid; grid-template-columns: 120px 260px 1fr; gap: 1px;">
+        <div style="background: #A8411A; color: #F1E3C6; padding: 12px 18px; font-size: 14px; letter-spacing: 0.16em;">年份</div>
+        <div style="background: #A8411A; color: #F1E3C6; padding: 12px 18px; font-size: 14px; letter-spacing: 0.16em;">戛纳之路</div>
+        <div style="background: #A8411A; color: #F1E3C6; padding: 12px 20px; font-size: 14px; letter-spacing: 0.16em;">主持人的说法</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 120px 260px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 18px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 18px;">1967</div><div style="background: #FAF0DB; padding: 15px 18px; font-family: 'Noto Serif SC', serif; font-size: 18px;">如今你已长大</div><div style="background: #FAF0DB; padding: 15px 20px; font-size: 16px; line-height: 1.85; color: #2E2016;">UCLA 毕业作品直接进主竞赛</div></div>
+      <div style="display: grid; grid-template-columns: 120px 260px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 18px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 18px;">1974</div><div style="background: #FAF0DB; padding: 15px 18px; font-family: 'Noto Serif SC', serif; font-size: 18px;">窃听大阴谋</div><div style="background: #FAF0DB; padding: 15px 20px; font-size: 16px; line-height: 1.85; color: #2E2016;">借水门事件的话题性拿下金棕榈；主持人认为它不如同届帕索里尼《一千零一夜》、法斯宾德《恐惧吞噬灵魂》</div></div>
+      <div style="display: grid; grid-template-columns: 120px 260px 1fr; gap: 1px;"><div style="background: rgba(168,65,26,0.1); padding: 15px 18px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 18px; color: #A8411A;">1979</div><div style="background: rgba(168,65,26,0.1); padding: 15px 18px; font-family: 'Noto Serif SC', serif; font-size: 18px; color: #A8411A;">现代启示录</div><div style="background: rgba(168,65,26,0.1); padding: 15px 20px; font-size: 16px; line-height: 1.85; color: #2E2016;">以未完成版参赛。科波拉独自住在海上游艇、在发布会痛骂美国媒体、自租影院放映第二个结局，最终与《铁皮鼓》并列金棕榈</div></div>
+    </div>
+
+    <div style="margin-top: 20px; background: #2A1A12; color: #F1E3C6; padding: 26px 30px;">
+      <p style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px; line-height: 1.8;">《现代启示录》是新好莱坞版的《搜索者》，处理的是美国面对异族文化的母题。</p>
+    </div>
+
+    <sc-if value="{{ showRouteChart }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 46px;">
+      <div style="display: flex; align-items: baseline; gap: 16px;">
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 26px;">两条商业路线</div>
+        <span style="font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">想改造产业 · 只做体制的补充</span>
+      </div>
+      <div style="margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;">
+        <div style="border: 1px solid #A8411A; padding: 26px 28px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #A8411A;">科波拉：想改造产业</div>
+          <div style="margin-top: 20px; display: grid; gap: 0;">
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #A8411A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #A8411A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">美国西洋镜 <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #927A5F;">1969</span></div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">华纳出资，钱花在买设备</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #A8411A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #A8411A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">导演公司 <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #927A5F;">1972</span></div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">派拉蒙牵头，只拍三部</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #A8411A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #A8411A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">西洋镜制片厂 <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 16px; color: #927A5F;">1980</span></div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">电子影院、卫星发行，年息 20%</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #2A1A12; margin-top: 8px;"></div></div>
+              <div><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">《旧爱新欢》惨败</div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">片厂崩盘，官司十余年</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="border: 1px solid #59682A; padding: 26px 28px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #59682A;">卢卡斯：只做体制的补充</div>
+          <div style="margin-top: 20px; display: grid; gap: 0;">
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #59682A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #59682A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">《美国风情画》《星战》</div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">自有现金流，从不借钱</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #59682A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #59682A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">卢卡斯影业 ＝ 乙方</div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">工业光魔、THX、天行者音效</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #59682A; margin-top: 8px;"></div><div style="flex: 1; width: 2px; background: #59682A;"></div></div>
+              <div style="padding-bottom: 22px;"><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">退出导演，专注技术</div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">先收钱再干活</div></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 18px 1fr; gap: 18px;">
+              <div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 12px; height: 12px; background: #2A1A12; margin-top: 8px;"></div></div>
+              <div><div style="font-family: 'Noto Serif SC', serif; font-size: 19px;">高点卖给迪士尼</div><div style="margin-top: 5px; font-size: 16px; line-height: 1.8; color: #2E2016;">40 多亿美元</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 18px; background: #FAF0DB; border: 1px solid rgba(42,26,18,0.14); padding: 20px 26px; font-size: 17px; line-height: 1.9; color: #2E2016;"><span style="letter-spacing: 0.2em; color: #6E5640;">结论　</span>好莱坞历史上「创作者即老板」只有迪士尼一个成功者。</div>
+    </div>
+    </sc-if>
+
+    <div style="margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 24px;">主持人的分析</div>
+        <div style="margin-top: 16px; display: grid; gap: 14px; font-size: 16px; line-height: 1.9; color: #2E2016;">
+          <div>作者论本是艺术概念，科波拉想把它变成经济概念，让导演掌控全链条。</div>
+          <div>发行是重资产、靠规模摊薄成本的生意，一家导演公司养不起发行团队。</div>
+          <div>70 年代片厂让渡给导演的权力，只是「用票房换来的临时授权」。</div>
+        </div>
+        <div style="margin-top: 24px; border: 1px solid #A8411A; padding: 24px 26px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #A8411A;">纠正常见误解</div>
+          <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.9; color: #2E2016;">拖垮科波拉的不是《现代启示录》（它赚了钱、还清了联美的借款），而是《旧爱新欢》。《天堂之门》则是联美因不看好《现代启示录》、急需一部大片而仓促开绿灯的产物。</p>
+        </div>
+      </div>
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 24px;">评审轶事</div>
+        <div style="margin-top: 16px; display: grid; gap: 14px;">
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1989</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">科波拉因开幕片《纽约故事》之争辞任主席，文德斯救场。雅各布因此欠了文德斯人情，1997 年让《暴力的终结》进了主竞赛。</p></div>
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1996</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">科波拉任主席时偏爱侯孝贤《南国再见，南国》，但评委无感，该片空手而归。</p></div>
+          <div style="border-left: 3px solid #6A3550; padding: 2px 0 2px 18px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; color: #6A3550;">1997</div><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #2E2016;">科波拉在尼斯机场冷遇库斯图里卡。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">VI</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">卢卡斯与斯皮尔伯格</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">03:08–03:48</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start;">
+      <div style="display: grid; gap: 22px;">
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">出身与唯一一次戛纳</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">USC 出身，原本搞实验片和纪录片，是科波拉把他拉进主流。唯一一次去戛纳是 1971 年《THX 1138》进导演双周：取光卡里仅剩的 2000 美元穷游过去，连首映票都没买到，只好从后门溜进去。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">与科波拉：师徒反目又和好</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">摩擦一路从账目分摊、1800 美元电话费、《美国风情画》分红，延续到 1988 年《塔克》时的互相甩锅。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 20px;">与斯皮尔伯格：平辈之间惺惺相惜</div>
+          <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">两人对赌 2.5% 的票房分成（《星战》对《第三类接触》），结果斯皮尔伯格多赚了几千万；斯皮尔伯格控制预算的本事也是跟卢卡斯学的（每个镜头别超过四条）。</p>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 22px;">
+        <div style="background: #FAF0DB; border: 1px solid rgba(42,26,18,0.14); padding: 28px 30px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #59682A;">卢卡斯为何不再当导演 · 四种解释</div>
+          <div style="margin-top: 20px; display: grid; gap: 14px;">
+            <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #59682A;">1</span><span style="font-size: 16px; line-height: 1.85; color: #2E2016;">想当单亲爸爸，修补父子关系。</span></div>
+            <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #59682A;">2</span><span style="font-size: 16px; line-height: 1.85; color: #2E2016;">真正爱的是剪辑与技术；拍前传是因为《侏罗纪公园》让他看到了数字特效的可能。</span></div>
+            <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #59682A;">3</span><span style="font-size: 16px; line-height: 1.85; color: #2E2016;">心里要表达的，一部《美国风情画》就够了。</span></div>
+            <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #59682A;">4</span><span style="font-size: 16px; line-height: 1.85; color: #2E2016;">应付不了大片拍摄的压力。</span></div>
+          </div>
+        </div>
+        <div style="background: #2A1A12; color: #F1E3C6; padding: 28px 30px;">
+          <div style="font-size: 13px; letter-spacing: 0.2em; color: #E0B451;">「杀死电影」之争</div>
+          <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.9; color: #D7C39D;">对大卫·汤姆森「卢卡斯与斯皮尔伯格杀死了电影」一说，主持人认为在利润最大化的好莱坞，出现这种分化是合理的。</p>
+          <p style="margin: 14px 0 0; font-family: 'Noto Serif SC', serif; font-size: 21px; line-height: 1.75;">80 年代后下降的是商业片水准（再也拍不出《教父》），而不是艺术片水准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">VII</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">新好莱坞群像</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">03:50–05:39 · 十位</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 30px; display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;">
+        <div style="background: #59682A; color: #F1E3C6; padding: 12px 20px; font-size: 14px; letter-spacing: 0.16em;">人物</div>
+        <div style="background: #59682A; color: #F1E3C6; padding: 12px 22px; font-size: 14px; letter-spacing: 0.16em;">要点</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #FAF0DB; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">马利克</div><div style="background: #FAF0DB; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">哈佛哲学出身、海德格尔译者、博士论文未通过，用现象学拍电影。戛纳片头音乐来自《天堂之日》，但作曲者其实是圣桑（《动物狂欢节》），雅各布一直误以为是莫里康内</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">尼科尔森</div><div style="background: #EBDAB8; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">天生的社交中心。1966 年带赫尔曼的两部西部片混戛纳，被法国影迷的博学震住，从此严肃对待电影；1974 年凭《最后的差事》获戛纳影帝</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #FAF0DB; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">阿什比</div><div style="background: #FAF0DB; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">才华横溢，「造反有理」的主题随时代退潮而被淘汰</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">奥特曼</div><div style="background: #EBDAB8; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">一生解构美国神话。三大电影节大满贯，主持人认为更多是运气和三个节都去得勤；会把粗剪版给影评人看，制造参与感</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #FAF0DB; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">沙茨伯格</div><div style="background: #FAF0DB; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">时尚摄影师出身，美国无人问津，靠里西安与《正片》捧红；《稻草人》获金棕榈</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">斯皮尔伯格</div><div style="background: #EBDAB8; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">性格保守，不适应戛纳的狂欢；1982 年《E.T.》作闭幕片轰动全场；2013 年当主席，把金棕榈同时颁给导演和两位女主演</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #FAF0DB; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">斯科塞斯</div><div style="background: #FAF0DB; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">80 年代靠三件事翻身：用《下班后》证明能拍低成本片；投身胶片修复与世界电影基金会；借《基督最后的诱惑》的宗教风波「洗白」超支形象</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">施拉德</div><div style="background: #EBDAB8; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">编剧大神，但主持人认为他的导演作品「习作感强」，《三岛由纪夫传》表现一般</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #FAF0DB; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">伊斯特伍德</div><div style="background: #FAF0DB; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">戛纳在新好莱坞之后找到的替代者之一（另有贾木许、林奇），是新好莱坞的反面、右派导演的代表；与保琳·凯尔结怨，一路延续到《死亡名单》</div></div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 15px 20px; font-family: 'Noto Serif SC', serif; font-size: 18px;">伍迪·艾伦</div><div style="background: #EBDAB8; padding: 15px 22px; font-size: 16px; line-height: 1.85; color: #2E2016;">在好莱坞不顺时就去戛纳，但不进主竞赛</div></div>
+    </div>
+
+    <div style="margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+      <div>
+        <div style="font-family: 'Noto Serif SC', serif; font-size: 24px;">约 1980 年的集体失败</div>
+        <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.9; color: #2E2016;">几乎每个人都拍出了一部灾难性的巨作，其中好几部是早已过时的歌舞片。</p>
+        <div style="margin-top: 20px; display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+          <div style="display: grid; grid-template-columns: 160px 1fr; gap: 1px;">
+            <div style="background: #6A3550; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">结局</div>
+            <div style="background: #6A3550; color: #F1E3C6; padding: 11px 18px; font-size: 14px; letter-spacing: 0.16em;">代表人物</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-size: 16px; color: #4B3727;">不受影响</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">斯皮尔伯格、卢卡斯</div></div>
+          <div style="display: grid; grid-template-columns: 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-size: 16px; color: #4B3727;">一蹶不振</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">博格达诺维奇、阿什比、弗里德金、沙茨伯格</div></div>
+          <div style="display: grid; grid-template-columns: 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-size: 16px; color: #4B3727;">蛰伏后翻身</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">奥特曼、斯科塞斯</div></div>
+        </div>
+      </div>
+      <div style="background: #2A1A12; color: #F1E3C6; padding: 34px 36px; align-self: stretch; display: flex; flex-direction: column; justify-content: center;">
+        <div style="font-size: 13px; letter-spacing: 0.2em; color: #E0B451;">戛纳的「续命」作用</div>
+        <p style="margin: 18px 0 0; font-family: 'Noto Serif SC', serif; font-size: 26px; line-height: 1.7;">在好莱坞抛弃这批人时，戛纳仍一部接一部地选他们的片子。</p>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showTimeline }}" hint-placeholder-val="{{ true }}">
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">VIII</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">时间轴</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">1967–2024</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 54px;">
+      <div style="display: grid; gap: 0;">
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1967</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">科波拉《如今你已长大》入围主竞赛；安东尼奥尼《放大》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1968</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">五月风暴，戛纳停办</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1969</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《逍遥骑士》获最佳新导演；导演双周创立；《如果……》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1970</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《陆军野战医院》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1971</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">罗西《幽情密使》击败《魂断威尼斯》；卢卡斯《THX 1138》进导演双周</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1972</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">贝西接任总代表，选片权收归电影节</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1973</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《稻草人》获金棕榈（与《雇工》并列）</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1974</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《窃听大阴谋》获金棕榈；尼科尔森获影帝</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1975</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《烽火岁月纪事》获金棕榈，伴随炸弹威胁</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1976</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《出租车司机》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1977</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">罗西里尼任主席，《我父我主》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1978</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">雅各布接任总代表</div></div>
+      </div>
+      <div style="display: grid; gap: 0;">
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #A8411A;">1979</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《现代启示录》与《铁皮鼓》并列金棕榈；《天堂之日》获最佳导演；美国三大电视网首次报道戛纳</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1980</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">柯克·道格拉斯任主席，《爵士春秋》与《影子武士》并列金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1981</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《天堂之门》在戛纳口碑崩盘</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1982</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">《E.T.》作闭幕片轰动全场</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1985</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">伊斯特伍德《苍白骑士》首次入围主竞赛</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1986</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">斯科塞斯凭《下班后》获最佳导演</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #A8411A;">1989</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">科波拉辞任评审主席，文德斯救场</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #A8411A;">1996</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">科波拉任评审主席</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">1997</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #6A3550; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">50 周年，伯格曼获「金棕榈中的金棕榈」</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #2A1A12;">2011</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #59682A; margin-top: 7px;"></div><div style="flex: 1; width: 2px; background: #CDB68D;"></div></div><div style="padding-bottom: 18px; font-size: 16px; line-height: 1.8; color: #2E2016;">马利克《生命之树》获金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 78px 18px 1fr; gap: 14px;"><div style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 19px; text-align: right; color: #A8411A;">2024</div><div style="display: flex; flex-direction: column; align-items: center;"><div style="width: 11px; height: 11px; background: #A8411A; margin-top: 7px;"></div></div><div style="font-size: 16px; line-height: 1.8; color: #2E2016;">科波拉《大都会》、施拉德《噢，加拿大》入围；卢卡斯获荣誉金棕榈</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div style="display: flex; align-items: stretch; height: 16px;">
+        <div style="width: 96px; background: #2A1A12; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 9px; color: #E0B451;">★ ★ ★ ★ ★</div>
+        <div style="flex: 1; background: repeating-linear-gradient(180deg, #A8411A 0 4px, #F1E3C6 4px 8px);"></div>
+      </div>
+      <div style="margin-top: 18px; font-family: 'Noto Serif SC', serif; font-size: 24px;">70 年代的美国金棕榈</div>
+      <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: #6E5640;">5 部，全部出自新好莱坞导演；仅《现代启示录》在戛纳做世界首映。</p>
+      <div style="margin-top: 18px; display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;">
+          <div style="background: #59682A; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">年份</div>
+          <div style="background: #59682A; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">影片</div>
+          <div style="background: #59682A; color: #F1E3C6; padding: 11px 16px; font-size: 14px; letter-spacing: 0.16em;">导演</div>
+          <div style="background: #59682A; color: #F1E3C6; padding: 11px 18px; font-size: 14px; letter-spacing: 0.16em;">备注</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 17px;">1970</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">陆军野战医院</div><div style="background: #FAF0DB; padding: 14px 16px; font-size: 16px;">奥特曼</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">投票 6:3；评委会主席阿斯图里亚斯抵制颁奖</div></div>
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 17px;">1973</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">稻草人</div><div style="background: #FAF0DB; padding: 14px 16px; font-size: 16px;">沙茨伯格</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">与《雇工》并列；主席英格丽·褒曼偏爱两位主演</div></div>
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;"><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 17px; color: #A8411A;">1974</div><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px; color: #A8411A;">窃听大阴谋</div><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-size: 16px;">科波拉</div><div style="background: rgba(168,65,26,0.1); padding: 14px 18px; font-size: 16px; line-height: 1.8;">借水门事件的话题性获奖</div></div>
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;"><div style="background: #EBDAB8; padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 17px;">1976</div><div style="background: #FAF0DB; padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px;">出租车司机</div><div style="background: #FAF0DB; padding: 14px 16px; font-size: 16px;">斯科塞斯</div><div style="background: #FAF0DB; padding: 14px 18px; font-size: 16px; line-height: 1.8;">主席田纳西·威廉斯公开表示讨厌这部片</div></div>
+        <div style="display: grid; grid-template-columns: 110px 230px 160px 1fr; gap: 1px;"><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 17px; color: #A8411A;">1979</div><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-family: 'Noto Serif SC', serif; font-size: 17px; color: #A8411A;">现代启示录</div><div style="background: rgba(168,65,26,0.1); padding: 14px 16px; font-size: 16px;">科波拉</div><div style="background: rgba(168,65,26,0.1); padding: 14px 18px; font-size: 16px; line-height: 1.8;">未完成版参赛，与《铁皮鼓》并列</div></div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <section style="padding: 70px 90px 0;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-style: italic; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: 0.02em; color: #9A6A14;">IX</span>
+      <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 38px; letter-spacing: 0.12em;">总结与引申</h2>
+      <span style="margin-left: auto; font-size: 14px; letter-spacing: 0.18em; color: #6E5640;">05:39–06:00</span>
+    </div>
+    <div style="margin-top: 14px; height: 9px; background: linear-gradient(180deg, #C04F1C 0 3px, #C8901F 3px 6px, #6A3550 6px 9px);"></div>
+
+    <div style="margin-top: 34px; display: grid; grid-template-columns: 560px 1fr; gap: 46px; align-items: start;">
+      <div style="background: #FAF0DB; border: 1px solid rgba(42,26,18,0.14); padding: 28px 30px;">
+        <div style="font-size: 13px; letter-spacing: 0.2em; color: #6A3550;">新好莱坞「文艺复兴」的五个成因</div>
+        <div style="margin-top: 20px; display: grid; gap: 14px;">
+          <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #6A3550;">1</span><span style="font-size: 17px; line-height: 1.85; color: #2E2016;">大片厂制度崩溃，需要重建。</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #6A3550;">2</span><span style="font-size: 17px; line-height: 1.85; color: #2E2016;">欧洲艺术电影输入，改变了观众口味与创作观念。</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #6A3550;">3</span><span style="font-size: 17px; line-height: 1.85; color: #2E2016;">作者论引路。</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #6A3550;">4</span><span style="font-size: 17px; line-height: 1.85; color: #2E2016;">第一代学院派创作者登场。</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 26px; color: #6A3550;">5</span><span style="font-size: 17px; line-height: 1.85; color: #2E2016;">审查被分级制取代。</span></div>
+        </div>
+        <p style="margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(42,26,18,0.14); font-size: 16px; line-height: 1.9; color: #2E2016;">此外还叠加了反文化运动带来的意识形态松动，而这注定不能持久，里根时代一到就画上句号。</p>
+      </div>
+
+      <div style="display: grid; gap: 24px;">
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 22px; color: #6A3550;">局限</div>
+          <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">没有提供一套完整的替代体制（埃尔塞瑟、波德维尔都持此论）。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 22px; color: #6A3550;">吸纳异端人才</div>
+          <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">「文艺复兴」的另一个标志是吸纳异端人才，比如马利克之于新好莱坞、帕索里尼之于意大利。如今电影光环消退，这种吸引力已经下降。</p>
+        </div>
+        <div>
+          <div style="font-family: 'Noto Serif SC', serif; font-size: 22px; color: #6A3550;">电影节的属性</div>
+          <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.95; color: #2E2016; text-wrap: pretty;">法国办戛纳是「文化例外」加软实力外交的延续。电影节不应以票房为成功指标，它的价值在于「创造异端文化、永远怀疑主流」。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 36px; background: #2A1A12; color: #F1E3C6; padding: 44px 48px; display: grid; grid-template-columns: 62px 1fr; gap: 34px; align-items: center;">
+      <svg width="62" height="72" viewBox="0 0 40 46" fill="none" stroke="#E0B451" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 46 L20 15"></path>
+        <path d="M20 20 C12 18 6 22 3 30"></path>
+        <path d="M20 20 C28 18 34 22 37 30"></path>
+        <path d="M20 16 C12 12 8 14 5 20"></path>
+        <path d="M20 16 C28 12 32 14 35 20"></path>
+        <path d="M20 13 C14 7 12 7 9 10"></path>
+        <path d="M20 13 C26 7 28 7 31 10"></path>
+        <path d="M20 12 C19 6 20 4 20 2"></path>
+      </svg>
+      <p style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 32px; line-height: 1.6;">比起全身而退的商人卢卡斯，主持人更钦佩一辈子不信体制的科波拉。</p>
+    </div>
+  </section>
+
+  <sc-if value="{{ showAppendix }}" hint-placeholder-val="{{ true }}">
+  <section style="margin-top: 70px; padding: 40px 90px 54px; background: #E8D5AF;">
+    <div style="display: flex; align-items: baseline; gap: 18px;">
+      <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 18px; color: #927A5F;">X</span>
+      <div style="font-family: 'Noto Serif SC', serif; font-size: 22px;">附录：ASR 勘误对照</div>
+    </div>
+    <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+      <div style="display: grid; gap: 1px; background: rgba(42,26,18,0.16);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;">
+          <div style="background: #927A5F; color: #FAF0DB; padding: 10px 14px; font-size: 13px; letter-spacing: 0.16em;">转录原文</div>
+          <div style="background: #927A5F; color: #FAF0DB; padding: 10px 14px; font-size: 13px; letter-spacing: 0.16em;">更正</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">甘纳 / 嘎那 / 干纳；金钟旅 / 金钟女</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">戛纳；金棕榈</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">科布拉 / 科普拉；保罗斯拉德的「欧加拿大」</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">科波拉；保罗·施拉德《噢，加拿大》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">切听大阴谋；现在几十路 / 现代骑士录</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《窃听大阴谋》；《现代启示录》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">猎路人；龙龟；西塞英雄谱</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《猎鹿人》；《荣归》；《布法罗·比尔与印第安人》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">米歇尔夫东 / 傅东；米歇尔西蒙（正片）</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">让-米歇尔·付东；米歇尔·西门（《正片》）</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">约瑟夫·罗塞《幽情密室》</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">约瑟夫·罗西《幽情密使》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">五副五主；目击数；友善解考</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《我父我主》；《木屐树》；《楢山节考》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">皮埃尔·李森特</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">皮埃尔·里西安（Pierre Rissient）</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">500年后；天降神兵</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《THX 1138》；《天降神兵》（Howard the Duck）</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">独裁黑名单</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《死亡名单》（The Dead Pool）</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">参摆骑士；爵士乐手</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">《苍白骑士》；《菜鸟帕克》（Bird）</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">侯孝杰念影娘；女乐和女儿；寻找小金</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">侯孝贤《刺客聂隐娘》；《尼罗河女儿》；文德斯《寻找小津》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">焦点新闻；盗窃同心</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">科斯塔-加夫拉斯《Z》；《偷孩子的人》</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px;"><div style="background: #F5E7CB; padding: 10px 14px; font-size: 14px; line-height: 1.75; color: #65503B;">动物狂想曲</div><div style="background: #FAF0DB; padding: 10px 14px; font-size: 14px; line-height: 1.75;">圣桑《动物狂欢节》</div></div>
+      </div>
+      <div>
+        <div style="font-size: 13px; letter-spacing: 0.2em; color: #65503B;">存疑</div>
+        <div style="margin-top: 14px; display: grid; gap: 12px; font-size: 15px; line-height: 1.85; color: #3F2D1F;">
+          <div>「巴贝特的九星情缘」应为巴贝特·施罗德的作品，但片名无法确认。</div>
+          <div>罗森鲍姆所说的「长廊」（一部讽刺佛朗哥政权的西班牙片）无法确认是哪一部。</div>
+          <div>转录中称莱斯利·卡伦为以色列演员，她实为法国人，可能是 ASR 错误或主持人口误。</div>
+        </div>
+        <p style="margin: 22px 0 0; font-size: 14px; line-height: 1.9; color: #65503B;">来源：小宇宙《电影巨辩》第 18 期。本页基于 ASR 转录整理，人名、片名已按上下文勘误。</p>
+      </div>
+    </div>
+    <div style="margin-top: 30px; height: 14px; background: repeating-linear-gradient(90deg, #2A1A12 0 40px, #E8D5AF 40px 80px);"></div>
+  </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showMindmap&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;章节开关&quot;},&quot;showTimeCharts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;章节开关&quot;},&quot;showRouteChart&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;章节开关&quot;},&quot;showTimeline&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;章节开关&quot;},&quot;showAppendix&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;章节开关&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showMindmap: this.props.showMindmap ?? true,
+      showTimeCharts: this.props.showTimeCharts ?? true,
+      showRouteChart: this.props.showRouteChart ?? true,
+      showTimeline: this.props.showTimeline ?? true,
+      showAppendix: this.props.showAppendix ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>
