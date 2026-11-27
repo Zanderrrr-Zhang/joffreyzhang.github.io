@@ -1,36 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
 
-    // Smooth anchor scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            e.preventDefault();
-            const t = document.querySelector(a.getAttribute('href'));
-            if (t) window.scrollTo({ top: t.offsetTop - 56, behavior: 'smooth' });
-        });
+    // ---- Theme toggle ----
+    const toggle = document.getElementById('themeToggle');
+    toggle?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
     });
 
-    // Topbar scroll state
-    const bar = document.getElementById('topbar');
-    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 80);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // ---- Year ----
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
 
-    // Active nav link
-    const secs = document.querySelectorAll('section[id]');
-    const links = document.querySelectorAll('.topbar a');
-    const markActive = () => {
-        const y = scrollY + 140;
-        secs.forEach(s => {
-            const id = s.id;
-            const hit = y >= s.offsetTop && y < s.offsetTop + s.offsetHeight;
-            links.forEach(l => {
-                if (l.getAttribute('href') === '#' + id) l.classList.toggle('active', hit);
+    // ---- Cursor spotlight (desktop only) ----
+    const spot = document.querySelector('.spotlight');
+    if (spot && matchMedia('(hover: hover)').matches) {
+        let raf = 0;
+        addEventListener('pointermove', e => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+                spot.style.setProperty('--mx', e.clientX + 'px');
+                spot.style.setProperty('--my', e.clientY + 'px');
             });
-        });
+        }, { passive: true });
+    }
+
+    // ---- Active nav link ----
+    const links = [...document.querySelectorAll('.side-nav a')];
+    const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const setActive = id => links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+
+    const markActive = () => {
+        const probe = innerHeight * 0.35;
+        let current = sections[0]?.id;
+        for (const s of sections) {
+            if (s.getBoundingClientRect().top <= probe) current = s.id;
+        }
+        // bottom of page → last section
+        if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1]?.id;
+        setActive(current);
     };
     addEventListener('scroll', markActive, { passive: true });
+    markActive();
 
-    // Section reveal
+    // ---- Reveal on scroll ----
+    const targets = document.querySelectorAll('.sec-title, .prose, .now, .item, .card, .pub, .edu-item, .split, .hobby-intro, .hobby, .foot');
+    targets.forEach(t => t.classList.add('reveal'));
     const obs = new IntersectionObserver(entries => {
         entries.forEach(e => {
             if (e.isIntersecting) {
@@ -38,19 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 obs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.sec').forEach(s => obs.observe(s));
-
-    // Hero parallax fade
-    const hi = document.querySelector('.hero-inner');
-    if (hi) {
-        addEventListener('scroll', () => {
-            if (scrollY < innerHeight) {
-                hi.style.transform = 'translateY(' + scrollY * 0.3 + 'px)';
-                hi.style.opacity = 1 - scrollY / innerHeight;
-            }
-        }, { passive: true });
-    }
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(t => obs.observe(t));
 });
-
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

@@ -28,17 +28,19 @@ This is a static HTML/CSS/JavaScript academic portfolio website hosted on GitHub
   - Navbar scroll effects (shadow changes on scroll)
   - Intersection Observer for fade-in animations on elements as they scroll into view
 
-### Styling System
-CSS uses custom properties defined in `:root` for:
-- **Colors**: Primary (#2c3e50), secondary (#3498db), accent (#e74c3c)
-- **Gradients**: Purple-to-pink gradients for hero section
-- **Typography**: Inter font family for body, Crimson Pro for headings
-- **Shadows**: Predefined shadow scales (sm, md, lg)
-- **Spacing**: Modular spacing scale (xs–xl)
+### Layout & Styling System
+- Two-column layout: sticky left sidebar (name, tagline, section nav, socials) + scrolling right content. Collapses to one column below 1024px.
+- Sections: About, Experience, Projects, Research, Publications, Education (+ Honors / Skills), Hobbies (side projects, e.g. the 电影巨辩 podcast notes).
+- CSS custom properties in `:root` (light) and `[data-theme="dark"]` (dark). Accent: burnt orange `#c2410c` / `#fb923c`.
+- Fonts (Google Fonts): Fraunces (serif headings), Inter (body), JetBrains Mono (labels/dates), Noto Serif SC (subset, for 张政).
+- Icons: inline SVG sprite at the top of `<body>` (`<use href="#i-...">`) — no icon font dependency.
 
-### Fonts & Icons
-- **Google Fonts**: Inter (sans-serif, weights 300–700), Crimson Pro (serif, weights 400–600)
-- **Font Awesome 6.4.0**: Used for social icons and UI elements
+### JavaScript (`script.js`)
+- Theme toggle persisted in `localStorage` (initial theme set by inline script in `<head>` to avoid flash)
+- Active sidebar link on scroll, reveal-on-scroll animations, cursor spotlight (desktop only)
+
+### Content source
+- Content mirrors the latest CV (`Zhang_Zheng_CV.tex`).
 
 ## Development
 
