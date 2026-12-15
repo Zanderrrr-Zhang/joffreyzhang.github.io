@@ -25,13 +25,13 @@ Static HTML/CSS/JavaScript personal homepage hosted on GitHub Pages at `joffreyz
 ### Stage & Motion Architecture
 - Fixed viewport stage (`position: fixed; inset: 0`) over a `920vh` scroll spacer (`.scroll-track`) driving reversible scroll progress `p` in `[0, 1]`.
 - Shared `16:9` cover-sized overscan canvas (`.stage-canvas`, `~8%` overscan) aligns `z-scene`, `z-mid`, `z-near`, and transition wipes identically across `1440x900`, `1366x768`, and mobile viewports.
-- Scene 1 features a monumental Z-sandwiched cover title (`ZHENG ZHANG`) between `s1-scene` and `s1-mid` with top chrome hidden at `p = 0` and a minimal bar-free corner header revealed once `p > 0.04`.
+- Scene 1 features a monumental Z-sandwiched cover title (`Zheng Zhang`) between `s1-scene` and `s1-mid` with top chrome hidden at `p = 0` and a minimal bar-free corner header revealed once `p > 0.04`.
 - Native `<dialog>` modals (`#dossier-dialog` and `#contact-dialog`) hold the complete CV (mirrored from `Zhang_Zheng_CV.tex`) and contact links.
 - Deterministic QA hooks supported via URL params: `?p=<0..1>`, `?screenshot=1`, and `?reducedMotion=1` (plus `prefers-reduced-motion: reduce`).
 
 ### Design System
 - Palette: deep obsidian-indigo `#111319`, warm cream `#f2ebe0`, soft secondary cream `#d7cdc0`, warm tungsten amber `#e5a659`, and dark crimson velvet `#8c2f24`.
-- Fonts (Google Fonts): `Bodoni Moda` (display), `Plus Jakarta Sans` (body/UI), `JetBrains Mono` (modal dates/tags), and `Noto Serif SC` (subset for `张政电影巨辩`).
+- Fonts (Google Fonts): `Fraunces` (display, tuned with `opsz 36, SOFT 100, WONK 1` in a Woody Allen / Windsor Light Condensed style), `Plus Jakarta Sans` (body/UI), `JetBrains Mono` (modal dates/tags), and `Noto Serif SC` (subset for `张政电影巨辩`).
 
 ## Deployment
 
