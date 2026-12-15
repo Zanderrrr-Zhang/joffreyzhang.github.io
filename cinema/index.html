@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观影手册 · CAHIER DU SPECTATEUR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* 编辑刊物纸张配色 */
+  --bg:     oklch(0.945 0.014 85);   /* 暖米纸 */
+  --bg2:    oklch(0.975 0.008 85);   /* 卡片（更亮，浮起） */
+  --bg3:    oklch(0.905 0.018 80);   /* 内嵌框（凹陷） */
+  --border: oklch(0.82 0.020 72);    /* 浅栏线 */
+  --rule:   oklch(0.30 0.02 55);     /* 墨色分隔线 */
+  --text:   oklch(0.22 0.018 50);    /* 墨黑 */
+  --muted:  oklch(0.46 0.025 58);    /* 暖灰 */
+  --gold:   oklch(0.52 0.20 27);     /* 朱红（主强调） */
+  --teal:   oklch(0.45 0.08 232);    /* 钢蓝（次） */
+  --rose:   oklch(0.48 0.15 350);    /* 梅红（三） */
+  --ink:    oklch(0.26 0.02 55);
+}
+html, body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+body {
+  font-family: 'Spectral', 'Noto Serif SC', serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* 纸张颗粒 */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+#root { position: relative; z-index: 1; }
+svg { display: block; }
+::selection { background: var(--gold); color: var(--bg); }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes wipeIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rise { animation: riseIn 0.9s cubic-bezier(.16,1,.3,1) both; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="humor-sections.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+const { JargonTranslator, ReaderLetters, DiagnosisReport, VerdictStamps } = window;
+
+const DATA = {
+  total: 960, rated: 881, reviewed: 168, avgRating: 4.35,
+  dateRange: "2019.08 — 2026.09",
+  genres: [{name:"剧情",n:714},{name:"喜剧",n:265},{name:"爱情",n:225},{name:"犯罪",n:185},{name:"动作",n:121},{name:"惊悚",n:117},{name:"悬疑",n:116},{name:"冒险",n:110},{name:"奇幻",n:86},{name:"科幻",n:68},{name:"战争",n:63}],
+  ratings: [{label:"★★★★★",n:397},{label:"★★★★☆",n:404},{label:"★★★☆☆",n:75},{label:"★★☆☆☆",n:4},{label:"★☆☆☆☆",n:1}],
+  decades: [{label:"1920s",n:19},{label:"1930s",n:11},{label:"1940s",n:27},{label:"1950s",n:57},{label:"1960s",n:87},{label:"1970s",n:75},{label:"1980s",n:90},{label:"1990s",n:144},{label:"2000s",n:132},{label:"2010s",n:209},{label:"2020s",n:106}],
+  countriesV2: [
+    {name:"美国", n:390, avg:4.41},
+    {name:"法国", n:248, avg:4.28},
+    {name:"中国大陆", n:144, avg:4.15},
+    {name:"英国", n:119, avg:4.37},
+    {name:"意大利", n:95, avg:4.37},
+    {name:"日本", n:72, avg:4.37},
+    {name:"中国香港", n:72, avg:4.46},
+    {name:"中国台湾", n:37, avg:4.54},
+    {name:"德国", n:60, avg:4.50},
+    {name:"韩国", n:20, avg:4.45},
+    {name:"瑞典", n:27, avg:4.41},
+    {name:"西班牙", n:22, avg:4.38},
+  ],
+  genreRatings: [
+    {g:"动画",avg:4.59,n:28},{g:"西部",avg:4.53,n:15},{g:"冒险",avg:4.46,n:110},
+    {g:"战争",avg:4.46,n:63},{g:"家庭",avg:4.45,n:42},{g:"科幻",avg:4.44,n:68},
+    {g:"传记",avg:4.44,n:35},{g:"犯罪",avg:4.42,n:185},{g:"历史",avg:4.42,n:35},
+    {g:"纪录片",avg:4.38,n:24},{g:"悬疑",avg:4.37,n:116},{g:"剧情",avg:4.36,n:714},
+    {g:"喜剧",avg:4.34,n:265},{g:"动作",avg:4.34,n:121},{g:"爱情",avg:4.29,n:225},
+  ],
+  // 观影编年史：按标记年份，每年最钟爱的导演
+  chronology: [
+    {year:"2019", n:104, theme:"叙事的狂欢", color:"oklch(0.52 0.19 30)",
+     blurb:"入坑之年。沉迷类型大师与作者强叙事——史诗、暴力、风格化的快感。",
+     directors:[{name:"姜文",n:6},{name:"昆汀·塔伦蒂诺",n:5},{name:"大卫·芬奇",n:4},{name:"彼得·杰克逊",n:3}]},
+    {year:"2020", n:138, theme:"经典的洗礼", color:"oklch(0.50 0.13 50)",
+     blurb:"转向影史正典。库布里克的冷峻、希区柯克的悬念、科恩的黑色幽默。",
+     directors:[{name:"斯坦利·库布里克",n:8},{name:"阿尔弗雷德·希区柯克",n:8},{name:"科恩兄弟",n:7},{name:"让-吕克·戈达尔",n:7}]},
+    {year:"2021", n:107, theme:"悬念与诗", color:"oklch(0.48 0.11 250)",
+     blurb:"希区柯克年——一年看了 12 部。同时遇见侯麦的絮语与塔可夫斯基的时间雕刻。",
+     directors:[{name:"阿尔弗雷德·希区柯克",n:12},{name:"查理·卓别林",n:5},{name:"安德烈·塔可夫斯基",n:5},{name:"路易斯·布努埃尔",n:5}]},
+    {year:"2022", n:122, theme:"黄金年代", color:"oklch(0.50 0.14 70)",
+     blurb:"黑泽明的武士、基顿的默片、怀尔德的机锋、安东尼奥尼的疏离——古典电影的全面巡礼。",
+     directors:[{name:"黑泽明",n:11},{name:"巴斯特·基顿",n:9},{name:"比利·怀尔德",n:7},{name:"安东尼奥尼",n:5}]},
+    {year:"2023", n:107, theme:"华语新电影", color:"oklch(0.47 0.12 145)",
+     blurb:"回望华语——杨德昌与侯孝贤的台湾新电影，城市、家族与缓慢流淌的时光。",
+     directors:[{name:"杨德昌",n:7},{name:"侯孝贤",n:6},{name:"伍迪·艾伦",n:3},{name:"香特尔·阿克曼",n:3}]},
+    {year:"2024", n:108, theme:"纪实与边缘", color:"oklch(0.52 0.13 60)",
+     blurb:"贾樟柯的小镇、考里斯马基的冷面温情、是枝裕和的家庭、瓦尔达的拾穗。",
+     directors:[{name:"贾樟柯",n:9},{name:"阿基·考里斯马基",n:6},{name:"是枝裕和",n:4},{name:"阿涅斯·瓦尔达",n:4}]},
+    {year:"2025", n:111, theme:"宿命与作者", color:"oklch(0.50 0.16 350)",
+     blurb:"杜琪峰的银河宿命、滨口的絮语、林奇的梦魇、瓦尔达的回望——风格化作者的集成年。",
+     directors:[{name:"杜琪峰",n:11},{name:"大卫·林奇",n:5},{name:"阿涅斯·瓦尔达",n:5},{name:"罗伯特·奥特曼",n:5}]},
+    {year:"2026", n:84, theme:"仍在路上", color:"oklch(0.52 0.20 27)",
+     blurb:"进行中的篇章。赫尔佐格的心火、欧容的悬念、PTA 的乐感——新的迷影旅程。",
+     directors:[{name:"沃纳·赫尔佐格",n:5},{name:"弗朗索瓦·欧容",n:5},{name:"保罗·托马斯·安德森",n:4},{name:"洪常秀",n:2}]},
+  ],
+  movements: [
+    { id:"french-new-wave", name:"法国新浪潮", en:"Nouvelle Vague", era:"1958—1980s", color:"oklch(0.53 0.19 30)",
+      desc:"个人化、即兴、跳切、街头实景。瓦尔达是你最忠实的偏爱。", count:66,
+      directors:["阿涅斯·瓦尔达","让-吕克·戈达尔","弗朗索瓦·特吕弗","阿伦·雷乃","埃里克·侯麦","路易·马勒","克洛德·夏布洛尔","雅克·里维特"],
+      films:["拾穗者","阿涅斯论瓦尔达","再见，孩子们","女人韵事","零用钱","塞琳和朱莉出航记","影像之书","我的美国舅舅"] },
+    { id:"hk-new-wave", name:"港片黄金", en:"Hong Kong Cinema", era:"1980—2000s", color:"oklch(0.50 0.16 350)",
+      desc:"江湖、霓虹、爱与暴力。王家卫的氛围 × 杜琪峰的宿命。", count:32,
+      directors:["王家卫","杜琪峰","许鞍华","关锦鹏","徐克","吴宇森"],
+      films:["花样年华","重庆森林","阿飞正传","枪火","黑社会","胭脂扣","女人，四十"] },
+    { id:"taiwan-new-cinema", name:"台湾新电影", en:"Taiwan New Cinema", era:"1982—2000s", color:"oklch(0.47 0.12 145)",
+      desc:"长镜头、家族史、城市与乡愁。侯杨蔡三柱的写实诗意。", count:27,
+      directors:["侯孝贤","杨德昌","蔡明亮","李安","吴念真"],
+      films:["一一","悲情城市","牯岭街少年杀人事件","爱情万岁","饮食男女","风柜来的人"] },
+    { id:"mainland-6th-gen", name:"大陆第六代", en:"Sixth Generation", era:"1990s—至今", color:"oklch(0.52 0.13 62)",
+      desc:"小镇、边缘、纪实美学。贾樟柯一人贡献过半。", count:14,
+      directors:["贾樟柯","娄烨","王小帅"],
+      films:["站台","三峡好人","江湖儿女","山河故人","苏州河","推拿","风流一代","世界"] },
+    { id:"italian-masters", name:"意大利大师", en:"Italian Masters", era:"1945—1980s", color:"oklch(0.46 0.10 218)",
+      desc:"新现实主义到现代主义。安东尼奥尼的疏离 × 费里尼的狂欢。", count:21,
+      directors:["费德里科·费里尼","米开朗基罗·安东尼奥尼","维托里奥·德西卡","罗伯托·罗西里尼","皮埃尔·保罗·帕索里尼"],
+      films:["八部半","奇遇","大路","偷自行车的人","罗马，不设防的城市","甜蜜的生活"] },
+    { id:"japan-classic", name:"日本作者", en:"Japanese Auteurs", era:"1950s—至今", color:"oklch(0.52 0.17 18)",
+      desc:"从小津的榻榻米到滨口的开车。东方美学的两种极端。", count:36,
+      directors:["黑泽明","小津安二郎","是枝裕和","北野武","滨口龙介","沟口健二"],
+      films:["东京物语","七武士","步履不停","花火","驾驶我的车","雨月物语"] },
+    { id:"new-hollywood", name:"新好莱坞", en:"New Hollywood", era:"1967—1980", color:"oklch(0.46 0.13 288)",
+      desc:"作者导演的好莱坞觉醒年代。", count:20,
+      directors:["马丁·斯科塞斯","弗朗西斯·福特·科波拉","斯蒂文·斯皮尔伯格","罗伯特·奥特曼"],
+      films:["教父","出租车司机","愤怒的公牛","好家伙","纳什维尔"] },
+    { id:"silent-era", name:"默片时代", en:"Silent Era", era:"1910—1930s", color:"oklch(0.40 0.02 55)",
+      desc:"卓别林的肢体诗。表现主义的影子。", count:22,
+      directors:["查理·卓别林","巴斯特·基顿","茂瑙","弗里茨·朗"],
+      films:["城市之光","摩登时代","大独裁者","将军号","日出","大都会"] },
+  ],
+  topAuteurs: [
+    {name:"希区柯克", n:20, fiveRate:20, top:"迷魂记"},
+    {name:"戈达尔", n:16, fiveRate:19, top:"精疲力尽"},
+    {name:"侯麦", n:16, fiveRate:19, top:"秋天的故事"},
+    {name:"伍迪·艾伦", n:15, fiveRate:40, top:"安妮·霍尔"},
+    {name:"黑泽明", n:15, fiveRate:67, top:"七武士"},
+    {name:"瓦尔达", n:14, fiveRate:64, top:"拾穗者"},
+    {name:"杜琪峰", n:13, fiveRate:38, top:"枪火"},
+    {name:"库布里克", n:13, fiveRate:62, top:"2001太空漫游"},
+    {name:"侯孝贤", n:12, fiveRate:75, top:"悲情城市"},
+    {name:"伯格曼", n:12, fiveRate:42, top:"野草莓"},
+    {name:"王家卫", n:11, fiveRate:64, top:"花样年华"},
+    {name:"斯科塞斯", n:11, fiveRate:60, top:"出租车司机"},
+    {name:"大卫·林奇", n:10, fiveRate:70, top:"穆赫兰道"},
+    {name:"贾樟柯", n:10, fiveRate:10, top:"三峡好人"},
+  ],
+  fiveStarByDecade: [
+    {d:"1920s",n:13},{d:"1930s",n:3},{d:"1940s",n:8},{d:"1950s",n:24},
+    {d:"1960s",n:33},{d:"1970s",n:35},{d:"1980s",n:38},{d:"1990s",n:73},
+    {d:"2000s",n:58},{d:"2010s",n:73},{d:"2020s",n:37},
+  ],
+  // 导演探索曲线：每年首次接触的新导演数
+  discovery: [
+    {year:"2019", n:78}, {year:"2020", n:58}, {year:"2021", n:30},
+    {year:"2022", n:40}, {year:"2023", n:47}, {year:"2024", n:30},
+    {year:"2025", n:36}, {year:"2026", n:35},
+  ],
+  uniqueDirectors: 400,
+  activeDays: 638,
+  longestStreak: 10,
+  // 时间的滤镜：按影片"年龄"分组的平均评分
+  ratingByAge: [
+    {bucket:"0–10年", label:"新近之作", n:170, avg:4.21},
+    {bucket:"10–25年", label:"世纪之交", n:180, avg:4.38},
+    {bucket:"25–50年", label:"黄金时代", n:272, avg:4.45},
+    {bucket:"50–75年", label:"经典正典", n:193, avg:4.33},
+    {bucket:"75年+", label:"默片远古", n:64, avg:4.30},
+  ],
+  filmTerms: [
+    {w:"侯麦",n:7,cat:"director"},{w:"林奇",n:5,cat:"director"},{w:"瓦尔达",n:4,cat:"director"},
+    {w:"伯格曼",n:4,cat:"director"},{w:"双峰",n:3,cat:"film"},{w:"欧容",n:2,cat:"director"},
+    {w:"希区柯克",n:2,cat:"director"},{w:"王家卫",n:2,cat:"director"},{w:"蔡明亮",n:2,cat:"director"},
+    {w:"罗西里尼",n:2,cat:"director"},{w:"赫尔佐格",n:2,cat:"director"},{w:"罗伊安德森",n:1,cat:"director"},
+    {w:"考里斯马基",n:1,cat:"director"},{w:"佩措尔德",n:1,cat:"director"},{w:"阿巴斯",n:1,cat:"director"},
+    {w:"杨德昌",n:1,cat:"director"},{w:"布列松",n:1,cat:"director"},{w:"安东尼奥尼",n:1,cat:"director"},
+    {w:"塔蒂",n:1,cat:"director"},{w:"戈达尔",n:1,cat:"director"},{w:"杜琪峰",n:1,cat:"director"},
+    {w:"镜头",n:6,cat:"craft"},{w:"叙事",n:5,cat:"craft"},{w:"现实主义",n:7,cat:"style"},
+    {w:"调度",n:5,cat:"craft"},{w:"群像",n:3,cat:"craft"},{w:"配乐",n:3,cat:"craft"},
+    {w:"场面调度",n:3,cat:"craft"},{w:"长镜头",n:1,cat:"craft"},{w:"麦高芬",n:1,cat:"craft"},
+    {w:"蒙太奇",n:1,cat:"craft"},{w:"黑色电影",n:1,cat:"style"},{w:"新浪潮",n:1,cat:"style"},
+    {w:"台湾新电影",n:1,cat:"style"},{w:"银河映像",n:1,cat:"style"},{w:"迷影",n:2,cat:"theme"},
+    {w:"阶级",n:4,cat:"theme"},{w:"人性",n:3,cat:"theme"},{w:"荒诞",n:3,cat:"theme"},
+    {w:"美学",n:2,cat:"theme"},{w:"梦境",n:2,cat:"theme"},{w:"孤独",n:2,cat:"theme"},
+    {w:"现代性",n:1,cat:"theme"},{w:"宿命",n:1,cat:"theme"},{w:"虚无",n:1,cat:"theme"},
+    {w:"情欲",n:1,cat:"theme"},{w:"童年",n:1,cat:"theme"},{w:"记忆",n:1,cat:"theme"},
+  ],
+  directors: [
+    {name:"阿尔弗雷德·希区柯克", wiki:"Alfred_Hitchcock", n:20},
+    {name:"让-吕克·戈达尔", wiki:"Jean-Luc_Godard", n:16},
+    {name:"埃里克·侯麦", wiki:"Éric_Rohmer", n:16},
+    {name:"伍迪·艾伦", wiki:"Woody_Allen", n:15},
+    {name:"黑泽明", wiki:"Akira_Kurosawa", n:15},
+    {name:"阿涅斯·瓦尔达", wiki:"Agnès_Varda", n:14},
+    {name:"杜琪峰", wiki:"Johnnie_To", n:13},
+    {name:"斯坦利·库布里克", wiki:"Stanley_Kubrick", n:13},
+    {name:"侯孝贤", wiki:"Hou_Hsiao-hsien", n:12},
+    {name:"英格玛·伯格曼", wiki:"Ingmar_Bergman", n:12},
+    {name:"克里斯托弗·诺兰", wiki:"Christopher_Nolan", n:11},
+    {name:"王家卫", wiki:"Wong_Kar-wai", n:11},
+    {name:"马丁·斯科塞斯", wiki:"Martin_Scorsese", n:11},
+    {name:"比利·怀尔德", wiki:"Billy_Wilder", n:10},
+    {name:"弗朗索瓦·特吕弗", wiki:"François_Truffaut", n:10},
+    {name:"大卫·林奇", wiki:"David_Lynch", n:10},
+    {name:"贾樟柯", wiki:"Jia_Zhangke", n:10},
+    {name:"巴斯特·基顿", wiki:"Buster_Keaton", n:10},
+    {name:"查理·卓别林", wiki:"Charlie_Chaplin", n:10},
+    {name:"昆汀·塔伦蒂诺", wiki:"Quentin_Tarantino", n:9},
+  ],
+  featuredComments: [
+    {title:"哀乐中年", year:"1949", rating:5, text:"早在台湾新电影、第五代第六代之前我们就有这么好的现代电影。跟同时期的欧洲大师不相上下。这就是海德格尔所提出的向死而生啊。"},
+    {title:"陆上行舟", year:"1982", rating:5, text:"怪不得杨德昌视赫尔佐格为精神偶像，两个人对于拍电影的都有非常深的执念。就像菲茨杰拉德痴迷于歌剧，也明白了为什么赫尔佐格对心火的主题这么感兴趣。"},
+    {title:"合法副本", year:"2010", rating:5, text:"阿巴斯式的虚实结合，比诺什每一次打破第四堵墙看向观众的时候都好像在问观众是否还分得出真假，不仅关于婚姻，更是关于电影。"},
+    {title:"暴雨将至", year:"1994", rating:5, text:"故意破坏真实感，反其道而行之，结果让现实生活中的荒诞感、宿命感都迸发出来。真的是厉害。"},
+    {title:"寒枝雀静", year:"2014", rating:5, text:"罗伊安德森没有用任何特写镜头，摄影机也没有任何移动，我们好像在审视自己作为人类的种种境况。"},
+    {title:"二楼传来的歌声", year:"2000", rating:4, text:"阿基考里斯马基里的人物一头栽进爱德华霍珀的画里，爆发出雅克塔蒂式的笑料。"},
+    {title:"焦土之城", year:"2010", rating:5, text:"一开始以为是战争动作片，后来以为是暴雨将至那种命运的轮回。欧亨利式的结尾迫使观众重新去反思黎巴嫩那段说不清也道不明的历史。"},
+    {title:"泳池情杀案", year:"2003", rating:4, text:"影片的片名就是麦高芬，在这个钩子显露之前，一切的情节和氛围就像双峰第一季一样光怪陆离，引起人的窥探欲。"},
+    {title:"零用钱", year:"1976", rating:5, text:"像冬冬的假期一样，这里的孩子都属于天真与成熟之间的中间态。不可多得的儿童群像戏，场面调度极其出色。"},
+    {title:"最好的时光", year:"2005", rating:5, text:"我感觉只要能在大银幕上看侯导，任何片子都是满分。尽管叙事缓慢，但是你总能在某些时刻捕捉到自己的生活，时不时感受到一阵酥麻。"},
+    {title:"秋日何时来", year:"2024", rating:5, text:"关于后真相时代的关系如何构建。所有人都善恶难分，或许这才是生活的真相。"},
+    {title:"镜的第三乐章", year:"2025", rating:5, text:"幽灵叙事，非常像欧容的《秋日何时来》。关于伤痕如何弥合，佩措尔德确实是大师。"},
+  ],
+};
+
+// 单色阶：墨 → 朱红（替代彩虹）
+const redRamp = (t) => `oklch(${(0.44 + t*0.24).toFixed(3)} ${(0.13 + t*0.04).toFixed(3)} ${(32 - t*6).toFixed(1)})`;
+
+function useInView(ref) {
+  const [vis, setVis] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVis(true), 80); return () => clearTimeout(t); }, []);
+  return vis;
+}
+
+/* ===== 编辑刊物外壳组件 ===== */
+function Plate({ children, style }) {
+  return <div style={{ background:'var(--bg2)', border:'1px solid var(--border)', boxShadow:'0 1px 0 var(--border), 0 14px 30px -22px rgba(40,20,10,0.35)', padding:'30px 32px', ...style }}>{children}</div>;
+}
+
+function SectionHead({ num, kicker, title, sub }) {
+  return (
+    <div style={{ marginBottom:26 }}>
+      <div style={{ display:'flex', alignItems:'center', gap:16 }}>
+        <span style={{ fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'1.05rem', color:'var(--gold)', whiteSpace:'nowrap' }}>N° {num}</span>
+        <span style={{ height:1, background:'var(--rule)', flex:'0 0 46px' }} />
+        <span style={{ fontSize:'0.66rem', letterSpacing:'0.32em', textTransform:'uppercase', color:'var(--muted)', whiteSpace:'nowrap', fontFamily:"'Spectral', serif" }}>{kicker}</span>
+        <span style={{ height:1, background:'var(--border)', flex:1 }} />
+      </div>
+      <h2 style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:700, fontSize:'clamp(1.5rem, 3vw, 2.1rem)', color:'var(--text)', marginTop:14, lineHeight:1.2, letterSpacing:'0.01em' }}>{title}</h2>
+      {sub && <p style={{ fontSize:'0.92rem', color:'var(--muted)', marginTop:8, lineHeight:1.7, maxWidth:600, fontWeight:300 }}>{sub}</p>}
+    </div>
+  );
+}
+
+const Insight = ({ children }) => (
+  <div style={{ marginTop:18, padding:'14px 18px', background:'var(--bg3)', borderLeft:'3px solid var(--gold)', fontSize:'0.82rem', color:'var(--ink)', lineHeight:1.8 }}>{children}</div>
+);
+
+function ScrollProgress() {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    const handler = () => { const h = document.documentElement.scrollHeight - window.innerHeight; setPct(h > 0 ? window.scrollY / h * 100 : 0); };
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+  return <div style={{ position:'fixed', top:0, left:0, right:0, height:3, zIndex:100, background:'var(--border)' }}><div style={{ height:'100%', width:pct + '%', background:'var(--gold)' }} /></div>;
+}
+
+/* === 词云 === */
+function FilmTermCloud() {
+  const ref = useRef(); const vis = useInView(ref);
+  const terms = DATA.filmTerms;
+  const max = Math.max(...terms.map(t=>t.n));
+  const colors = {
+    director: { c:'oklch(0.52 0.20 27)', label:'导演' },
+    style:    { c:'oklch(0.30 0.02 55)', label:'流派' },
+    craft:    { c:'oklch(0.45 0.09 232)', label:'技法' },
+    theme:    { c:'oklch(0.47 0.14 350)', label:'主题' },
+    film:     { c:'oklch(0.48 0.12 150)', label:'作品' },
+  };
+  return (
+    <div ref={ref}>
+      <div style={{ display:'flex', flexWrap:'wrap', gap:'10px 18px', justifyContent:'center', alignItems:'baseline', minHeight:210, padding:'18px 0' }}>
+        {terms.map((t, i) => {
+          const pct = t.n / max;
+          const size = 15 + pct * 34;
+          const c = colors[t.cat];
+          return (
+            <span key={t.w} title={t.w + ' · ' + t.n + '次 · ' + c.label} style={{
+              fontSize: size + 'px', color: c.c,
+              opacity: vis ? (0.5 + pct * 0.5) : 0,
+              transform: vis ? 'translateY(0)' : 'translateY(8px)',
+              transition: 'opacity 0.6s ' + (i*0.022) + 's, transform 0.6s ' + (i*0.022) + 's',
+              fontWeight: pct > 0.5 ? 700 : 500, fontFamily:"'Noto Serif SC', serif", lineHeight:1, cursor:'default',
+            }}>{t.w}</span>
+          );
+        })}
+      </div>
+      <div style={{ display:'flex', flexWrap:'wrap', gap:16, justifyContent:'center', marginTop:10, fontSize:'0.72rem', color:'var(--muted)', borderTop:'1px solid var(--border)', paddingTop:14 }}>
+        {Object.entries(colors).map(([k, c]) => (
+          <span key={k} style={{ display:'flex', alignItems:'center', gap:6 }}>
+            <span style={{ width:9, height:9, background:c.c }} />{c.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* === 类型平均分横向条 === */
+function GenreRatingBar() {
+  const ref = useRef(); const vis = useInView(ref);
+  const data = DATA.genreRatings;
+  const min = 4.25, max = 4.65;
+  return (
+    <div ref={ref}>
+      {data.map((d, i) => {
+        const pct = (d.avg - min) / (max - min) * 100;
+        const isHigh = d.avg >= 4.45;
+        return (
+          <div key={d.g} style={{ display:'grid', gridTemplateColumns:'56px 1fr 52px 48px', alignItems:'center', gap:12, marginBottom:8 }}>
+            <div style={{ fontSize:'0.84rem', color: isHigh ? 'var(--gold)' : 'var(--text)', textAlign:'right', fontWeight: isHigh ? 700 : 400, fontFamily:"'Noto Serif SC', serif" }}>{d.g}</div>
+            <div style={{ height:16, background:'var(--bg3)', position:'relative', overflow:'hidden' }}>
+              <div style={{ position:'absolute', left:0, top:0, bottom:0, width: pct + '%',
+                background: isHigh ? 'var(--gold)' : 'var(--ink)',
+                transform: vis ? 'scaleX(1)' : 'scaleX(0)', transformOrigin:'left center',
+                transition: 'transform 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.04) + 's' }} />
+            </div>
+            <div style={{ fontSize:'0.86rem', color: isHigh ? 'var(--gold)' : 'var(--text)', fontFamily:"'Playfair Display', serif", fontWeight:700 }}>{d.avg}</div>
+            <div style={{ fontSize:'0.7rem', color:'var(--muted)' }}>n={d.n}</div>
+          </div>
+        );
+      })}
+      <Insight><b style={{color:'var(--gold)'}}>动画 4.59</b> 居首（虽只看 28 部）— 看每一部都珍而重之。<b style={{color:'var(--gold)'}}>爱情 4.29</b> 偏低，看得多（225 部）却最挑剔 — 真正打动你的爱情片，门槛极高。</Insight>
+    </div>
+  );
+}
+
+/* === 电影流派 === */
+function MovementsExplorer() {
+  const [active, setActive] = useState(DATA.movements[0].id);
+  const cur = DATA.movements.find(m => m.id === active);
+  return (
+    <div>
+      <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginBottom:22 }}>
+        {DATA.movements.map(m => {
+          const sel = m.id === active;
+          return (
+            <button key={m.id} onClick={() => setActive(m.id)} style={{
+              padding:'9px 14px', borderRadius:0,
+              border:'1px solid ' + (sel ? m.color : 'var(--border)'),
+              borderBottom:'2px solid ' + (sel ? m.color : 'var(--border)'),
+              background: sel ? 'color-mix(in oklch, ' + m.color + ' 12%, var(--bg))' : 'transparent',
+              cursor:'pointer', transition:'all 0.25s', display:'flex', flexDirection:'column', alignItems:'flex-start', gap:1, fontFamily:'inherit',
+            }}>
+              <span style={{fontSize:'0.86rem', fontWeight:500, color: sel ? m.color : 'var(--text)', fontFamily:"'Noto Serif SC', serif"}}>{m.name}</span>
+              <span style={{fontSize:'0.62rem', letterSpacing:'0.1em', color:'var(--muted)'}}>{m.count} 部 · {m.era}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div style={{ padding:'26px 30px', background:'color-mix(in oklch, ' + cur.color + ' 6%, var(--bg3))', borderLeft:'3px solid ' + cur.color, transition:'all 0.4s' }}>
+        <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom:8, flexWrap:'wrap' }}>
+          <div style={{ fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'2.1rem', color:cur.color, lineHeight:1 }}>{cur.en}</div>
+          <div style={{ fontFamily:"'Noto Serif SC', serif", fontSize:'1.1rem', color:'var(--text)', fontWeight:500 }}>{cur.name}</div>
+          <div style={{ fontSize:'0.72rem', color:'var(--muted)', letterSpacing:'0.08em' }}>{cur.era}</div>
+        </div>
+        <p style={{ fontSize:'0.95rem', color:'var(--ink)', lineHeight:1.7, marginBottom:20, fontFamily:"'Noto Serif SC', serif", fontWeight:300 }}>{cur.desc}</p>
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:28 }}>
+          <div>
+            <div style={{ fontSize:'0.64rem', letterSpacing:'0.2em', color:'var(--muted)', marginBottom:12, textTransform:'uppercase' }}>核心作者</div>
+            <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
+              {cur.directors.map(d => (
+                <span key={d} style={{ padding:'5px 11px', fontSize:'0.78rem', background:'var(--bg2)', color:cur.color, border:'1px solid color-mix(in oklch, ' + cur.color + ' 35%, transparent)', fontFamily:"'Noto Serif SC', serif" }}>{d}</span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize:'0.64rem', letterSpacing:'0.2em', color:'var(--muted)', marginBottom:12, textTransform:'uppercase' }}>你看过的代表作</div>
+            <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
+              {cur.films.map((f, i) => (
+                <div key={f} style={{ fontSize:'0.88rem', color:'var(--text)', display:'flex', alignItems:'baseline', gap:9, fontFamily:"'Noto Serif SC', serif" }}>
+                  <span style={{color:cur.color, fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'0.74rem', minWidth:16}}>{String(i+1).padStart(2,'0')}</span>
+                  <span>{f}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* === 作者矩阵 === */
+function AuteurMatrix() {
+  const ref = useRef(); const vis = useInView(ref);
+  const data = DATA.topAuteurs;
+  const w = 760, h = 460;
+  const pad = {top:30, right:30, bottom:50, left:60};
+  const chartW = w - pad.left - pad.right;
+  const chartH = h - pad.top - pad.bottom;
+  const xMax = 21, yMax = 100;
+  const xPos = n => pad.left + (n / xMax) * chartW;
+  const yPos = r => pad.top + chartH - (r / yMax) * chartH;
+  return (
+    <div ref={ref} style={{ overflow:'auto' }}>
+      <svg width={w} height={h} style={{ minWidth:'100%' }}>
+        <line x1={xPos(8)} y1={pad.top} x2={xPos(8)} y2={h-pad.bottom} stroke="var(--border)" strokeDasharray="3,4" />
+        <line x1={pad.left} y1={yPos(60)} x2={w-pad.right} y2={yPos(60)} stroke="var(--border)" strokeDasharray="3,4" />
+        <text x={xPos(12.5)} y={yPos(92)} fontSize="11" fill="var(--gold)" textAnchor="middle" letterSpacing="0.1em">挚爱 · 看得多且爱得深</text>
+        <text x={xPos(4)} y={yPos(92)} fontSize="11" fill="var(--teal)" textAnchor="middle" letterSpacing="0.1em">隐秘的崇拜</text>
+        <text x={xPos(12.5)} y={yPos(48)} fontSize="11" fill="var(--muted)" textAnchor="middle" letterSpacing="0.1em">熟悉但不狂热</text>
+        <text x={xPos(4)} y={yPos(48)} fontSize="11" fill="var(--muted)" textAnchor="middle" letterSpacing="0.1em">尝过几口</text>
+        <line x1={pad.left} y1={h-pad.bottom} x2={w-pad.right} y2={h-pad.bottom} stroke="var(--rule)" />
+        {[0,4,8,12,16].map(t => <text key={t} x={xPos(t)} y={h-pad.bottom+18} fontSize="10" fill="var(--muted)" textAnchor="middle">{t}</text>)}
+        <text x={pad.left + chartW/2} y={h-8} fontSize="11" fill="var(--muted)" textAnchor="middle">观影数量 →</text>
+        <line x1={pad.left} y1={pad.top} x2={pad.left} y2={h-pad.bottom} stroke="var(--rule)" />
+        {[0,25,50,75,100].map(t => <text key={t} x={pad.left-8} y={yPos(t)+3} fontSize="10" fill="var(--muted)" textAnchor="end">{t}%</text>)}
+        <text x={16} y={pad.top + chartH/2} fontSize="11" fill="var(--muted)" textAnchor="middle" transform={'rotate(-90, 16, ' + (pad.top + chartH/2) + ')'}>五星率 ↑</text>
+        {data.map((d, i) => {
+          const cx = xPos(d.n), cy = yPos(d.fiveRate);
+          const r = vis ? Math.sqrt(d.n) * 4 + 6 : 0;
+          const isTop = d.fiveRate >= 70 && d.n >= 7;
+          const color = isTop ? 'var(--gold)' : (d.fiveRate >= 60 ? 'var(--teal)' : 'oklch(0.55 0.03 55)');
+          return (
+            <g key={d.name} style={{transition:'opacity 0.5s ' + (i*0.06) + 's', opacity: vis?1:0}}>
+              <circle cx={cx} cy={cy} r={r * 1.6} fill={color} opacity="0.12" style={{transition:'r 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.06) + 's'}} />
+              <circle cx={cx} cy={cy} r={r} fill={color} opacity="0.42" stroke={color} strokeWidth="1.5" style={{transition:'r 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.06) + 's'}} />
+              <text x={cx} y={cy + r + 13} fontSize={isTop ? 12 : 11} fill={isTop ? 'var(--gold)' : 'var(--text)'} textAnchor="middle" fontWeight={isTop ? 700 : 400} fontFamily="'Noto Serif SC', serif">{d.name}</text>
+              <text x={cx} y={cy + r + 26} fontSize="9" fill="var(--muted)" textAnchor="middle" fontStyle="italic">《{d.top}》</text>
+            </g>
+          );
+        })}
+      </svg>
+      <Insight><b style={{color:'var(--gold)'}}>右上象限 = 真爱：</b>侯孝贤、黑泽明、大卫·林奇、瓦尔达、王家卫 — 看得多且五星率超 60%。<b style={{color:'var(--teal)'}}> 希区柯克 20 部、五星率仅 20%</b>，戈达尔 19%、贾樟柯 10% — 看得最多的几位，并不是评分最高的几位：持续追看的是「作者关系」，并非全然顶礼膜拜。</Insight>
+    </div>
+  );
+}
+
+/* === 挚爱影片海报墙 === */
+const BELOVED = [
+  {zh:"玩乐时间", en:"Playtime", y:1967, wiki:"Playtime"},
+  {zh:"一一", en:"Yi Yi", y:2000, wiki:"Yi_Yi"},
+  {zh:"重庆森林", en:"Chungking Express", y:1994, wiki:"Chungking_Express"},
+  {zh:"PTU", en:"PTU", y:2003, wiki:"PTU_(電影)", lang:"zh"},
+  {zh:"牯岭街少年杀人事件", en:"A Brighter Summer Day", y:1991, wiki:"A_Brighter_Summer_Day"},
+  {zh:"恋恋风尘", en:"Dust in the Wind", y:1986, wiki:"Dust_in_the_Wind_(film)"},
+  {zh:"双峰 第三季", en:"Twin Peaks: The Return", y:2017, wiki:"Twin_Peaks:_The_Return"},
+  {zh:"七武士", en:"Seven Samurai", y:1954, wiki:"Seven_Samurai"},
+  {zh:"夜以继日", en:"Asako I & II", y:2018, wiki:"Asako_I_&_II"},
+  {zh:"假面", en:"Persona", y:1966, wiki:"Persona_(1966_film)"},
+  {zh:"南国，再见南国", en:"Goodbye South, Goodbye", y:1996, wiki:"Goodbye_South,_Goodbye"},
+  {zh:"三峡好人", en:"Still Life", y:2006, wiki:"Still_Life_(2006_film)"},
+  {zh:"血色将至", en:"There Will Be Blood", y:2007, wiki:"There_Will_Be_Blood"},
+  {zh:"出租车司机", en:"Taxi Driver", y:1976, wiki:"Taxi_Driver"},
+  {zh:"低俗小说", en:"Pulp Fiction", y:1994, wiki:"Pulp_Fiction"},
+  {zh:"八部半", en:"8½", y:1963, wiki:"8½"},
+  {zh:"放大", en:"Blow-Up", y:1966, wiki:"Blow-Up"},
+  {zh:"偷自行车的人", en:"Bicycle Thieves", y:1948, wiki:"Bicycle_Thieves"},
+  {zh:"热情如火", en:"Some Like It Hot", y:1959, wiki:"Some_Like_It_Hot"},
+  {zh:"陆上行舟", en:"Fitzcarraldo", y:1982, wiki:"Fitzcarraldo"},
+  {zh:"蓝丝绒", en:"Blue Velvet", y:1986, wiki:"Blue_Velvet_(film)"},
+  {zh:"绿光", en:"The Green Ray", y:1986, wiki:"The_Green_Ray_(film)"},
+  {zh:"镜子", en:"Mirror", y:1975, wiki:"Mirror_(1975_film)"},
+  {zh:"法外之徒", en:"Bande à part", y:1964, wiki:"Bande_à_part_(film)"},
+];
+
+function PosterWall() {
+  const [posters, setPosters] = useState({});
+  const [hovered, setHovered] = useState(null);
+  useEffect(() => {
+    BELOVED.forEach(f => {
+      fetch('https://' + (f.lang || 'en') + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(f.wiki))
+        .then(r => r.json())
+        .then(data => {
+          const src = (data.originalimage && data.originalimage.source) || (data.thumbnail && data.thumbnail.source);
+          if (src) setPosters(p => ({ ...p, [f.wiki]: src }));
+        })
+        .catch(() => {});
+    });
+  }, []);
+  return (
+    <div style={{ display:'grid', gridTemplateColumns:'repeat(6, 1fr)', gap:10 }}>
+      {BELOVED.map((f, i) => {
+        const src = posters[f.wiki];
+        const isHover = hovered === f.wiki;
+        const dim = hovered && !isHover;
+        return (
+          <div key={f.wiki} onMouseEnter={() => setHovered(f.wiki)} onMouseLeave={() => setHovered(null)} style={{
+            position:'relative', aspectRatio:'2/3', overflow:'hidden', background:'var(--bg3)',
+            border:'1px solid ' + (isHover ? 'var(--gold)' : 'var(--border)'), cursor:'pointer',
+            opacity: dim ? 0.45 : 1,
+            transform: isHover ? 'scale(1.05)' : 'none',
+            boxShadow: isHover ? '0 18px 36px -18px rgba(40,20,10,0.7)' : 'none',
+            zIndex: isHover ? 5 : 1, transition:'all 0.35s cubic-bezier(.16,1,.3,1)',
+          }}>
+            {src ? (
+              <img src={src} alt={f.en} style={{ width:'100%', height:'100%', objectFit:'cover',
+                filter: isHover ? 'grayscale(0%) contrast(1.03)' : 'grayscale(70%) contrast(1.02)', transition:'filter 0.4s' }} />
+            ) : (
+              <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', padding:'10px',
+                fontFamily:"'Noto Serif SC', serif", fontSize:'0.8rem', color:'var(--muted)', textAlign:'center', lineHeight:1.4 }}>{f.zh}</div>
+            )}
+            {/* 题注 */}
+            <div style={{ position:'absolute', left:0, right:0, bottom:0, padding:'24px 8px 7px',
+              background:'linear-gradient(transparent, rgba(20,12,6,0.9))',
+              opacity: isHover ? 1 : 0, transform: isHover ? 'translateY(0)' : 'translateY(6px)', transition:'all 0.3s', pointerEvents:'none' }}>
+              <div style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:700, fontSize:'0.74rem', color:'var(--bg)', lineHeight:1.25 }}>{f.zh}</div>
+              <div style={{ fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'0.6rem', color:'rgba(255,245,235,0.75)', marginTop:2 }}>{f.en} · {f.y}</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* === 观影编年史：每年最钟爱的导演 === */
+function Chronology() {
+  const [active, setActive] = useState(DATA.chronology.length - 2); // 默认 2025
+  const maxN = Math.max(...DATA.chronology.map(c => c.n));
+  const cur = DATA.chronology[active];
+  const maxDir = Math.max(...cur.directors.map(d => d.n));
+  return (
+    <div>
+      {/* 时间轴 */}
+      <div style={{ display:'flex', alignItems:'flex-end', gap:6, marginBottom:4, height:120 }}>
+        {DATA.chronology.map((c, i) => {
+          const sel = i === active;
+          const barH = (c.n / maxN) * 100;
+          return (
+            <button key={c.year} onClick={() => setActive(i)} style={{
+              flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'flex-end',
+              gap:8, background:'none', border:'none', cursor:'pointer', height:'100%', padding:0, fontFamily:'inherit',
+            }}>
+              <span style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize:'0.92rem', color: sel ? cur.color : 'var(--muted)', transition:'color 0.3s' }}>{c.n}</span>
+              <div style={{ width:'100%', height: barH + '%', minHeight:6,
+                background: sel ? c.color : 'var(--bg3)',
+                borderTop: sel ? ('2px solid ' + c.color) : '2px solid var(--border)',
+                transition:'all 0.35s' }} />
+            </button>
+          );
+        })}
+      </div>
+      {/* 年份标签轴 */}
+      <div style={{ display:'flex', gap:6, marginBottom:24, borderTop:'1px solid var(--rule)', paddingTop:8 }}>
+        {DATA.chronology.map((c, i) => {
+          const sel = i === active;
+          return (
+            <button key={c.year} onClick={() => setActive(i)} style={{
+              flex:1, background:'none', border:'none', cursor:'pointer', padding:0, fontFamily:"'Playfair Display', serif",
+              fontWeight: sel ? 700 : 400, fontSize:'0.86rem', color: sel ? cur.color : 'var(--muted)',
+              borderBottom: sel ? ('2px solid ' + cur.color) : '2px solid transparent', paddingBottom:4, transition:'all 0.3s',
+            }}>{c.year}</button>
+          );
+        })}
+      </div>
+      {/* 当年详情 */}
+      <div key={cur.year} className="rise" style={{ display:'grid', gridTemplateColumns:'1fr 1.1fr', gap:32, padding:'26px 30px', background:'color-mix(in oklch, ' + cur.color + ' 6%, var(--bg3))', borderLeft:'3px solid ' + cur.color }}>
+        <div>
+          <div style={{ display:'flex', alignItems:'baseline', gap:12, marginBottom:6 }}>
+            <span style={{ fontFamily:"'Playfair Display', serif", fontWeight:900, fontSize:'2.6rem', color:cur.color, lineHeight:1 }}>{cur.year}</span>
+            <span style={{ fontSize:'0.75rem', color:'var(--muted)', letterSpacing:'0.1em' }}>看了 {cur.n} 部</span>
+          </div>
+          <div style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:700, fontSize:'1.35rem', color:'var(--text)', marginBottom:14 }}>{cur.theme}</div>
+          <p style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:300, fontSize:'0.92rem', color:'var(--ink)', lineHeight:1.85 }}>{cur.blurb}</p>
+        </div>
+        <div>
+          <div style={{ fontSize:'0.64rem', letterSpacing:'0.2em', color:'var(--muted)', marginBottom:14, textTransform:'uppercase' }}>当年最钟爱的导演</div>
+          {cur.directors.map((d, i) => (
+            <div key={d.name} style={{ display:'grid', gridTemplateColumns:'1fr 90px 28px', alignItems:'center', gap:10, marginBottom:11 }}>
+              <span style={{ fontFamily:"'Noto Serif SC', serif", fontSize:'0.92rem', color:'var(--text)', fontWeight: i===0?700:400 }}>{d.name}</span>
+              <div style={{ height:10, background:'var(--bg2)', position:'relative', overflow:'hidden' }}>
+                <div style={{ position:'absolute', inset:0, width:(d.n/maxDir*100)+'%', background:cur.color, transformOrigin:'left', animation:'wipeIn 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.08) + 's both' }} />
+              </div>
+              <span style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize:'0.92rem', color:cur.color, textAlign:'right' }}>{d.n}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Insight><b style={{color:'var(--gold)'}}>七年，七副面孔：</b>从 2019 的类型狂欢，到 2020–22 的影史正典巡礼，再到 2023 起转向华语新电影、纪实边缘与风格化作者——你的口味沿着一条清晰的「迷影进阶」之路生长。</Insight>
+    </div>
+  );
+}
+
+/* === 导演探索曲线（交互式 hover） === */
+function DiscoveryCurve() {
+  const ref = useRef(); const vis = useInView(ref);
+  const [hi, setHi] = useState(null);
+  const data = DATA.discovery;
+  const w = 760, h = 320;
+  const pad = {top:30, right:30, bottom:46, left:46};
+  const cw = w - pad.left - pad.right, ch = h - pad.top - pad.bottom;
+  const max = Math.max(...data.map(d=>d.n));
+  const xPos = i => pad.left + (i/(data.length-1))*cw;
+  const yPos = n => pad.top + ch - (n/max)*ch;
+  const pts = data.map((d,i)=>[xPos(i),yPos(d.n)]);
+  const linePath = pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  const areaPath = linePath + ' L'+pts[pts.length-1][0]+' '+(pad.top+ch)+' L'+pts[0][0]+' '+(pad.top+ch)+' Z';
+  return (
+    <div ref={ref} style={{ overflow:'visible' }}>
+      <svg width={w} height={h} style={{ minWidth:'100%' }} onMouseLeave={()=>setHi(null)}>
+        <defs>
+          <linearGradient id="discGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--gold)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[0,0.25,0.5,0.75,1].map(t=>{
+          const y=pad.top+ch-t*ch;
+          return <g key={t}><line x1={pad.left} y1={y} x2={w-pad.right} y2={y} stroke="var(--border)" strokeDasharray="2,4" /><text x={pad.left-8} y={y+3} fontSize="10" fill="var(--muted)" textAnchor="end">{Math.round(t*max)}</text></g>;
+        })}
+        <path d={areaPath} fill="url(#discGrad)" style={{opacity:vis?1:0, transition:'opacity 0.9s 0.2s'}} />
+        <path d={linePath} fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeDasharray="1400" strokeDashoffset={vis?0:1400} style={{transition:'stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1)'}} />
+        {data.map((d,i)=>{
+          const x=xPos(i), y=yPos(d.n), on = hi===i;
+          return (
+            <g key={d.year}>
+              <rect x={x-cw/data.length/2} y={pad.top} width={cw/data.length} height={ch} fill="transparent" onMouseEnter={()=>setHi(i)} style={{cursor:'pointer'}} />
+              <circle cx={x} cy={y} r={on?7:4.5} fill={on?'var(--gold)':'var(--bg2)'} stroke="var(--gold)" strokeWidth="2" style={{opacity:vis?1:0, transition:'opacity 0.5s '+(0.6+i*0.06)+'s, r 0.2s'}} />
+              <text x={x} y={h-pad.bottom+18} fontSize="11" fill={on?'var(--gold)':'var(--muted)'} textAnchor="middle" fontFamily="'Playfair Display', serif" fontWeight={on?700:400}>{d.year}</text>
+              {on && <g style={{pointerEvents:'none'}}>
+                <rect x={x-32} y={y-40} width="64" height="28" rx="3" fill="var(--ink)" />
+                <text x={x} y={y-26} fontSize="12" fill="var(--bg)" textAnchor="middle" fontWeight="700">{d.n} 位</text>
+                <text x={x} y={y-15} fontSize="8" fill="rgba(255,245,235,0.7)" textAnchor="middle">新导演</text>
+              </g>}
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ display:'flex', gap:24, justifyContent:'center', marginTop:6, flexWrap:'wrap' }}>
+        {[['400','结识的导演总数'],['638','观影活跃天数'],['10','最长连看天数']].map(([v,l])=>(
+          <div key={l} style={{ textAlign:'center' }}>
+            <div style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize:'1.6rem', color:'var(--gold)' }}>{v}</div>
+            <div style={{ fontSize:'0.68rem', color:'var(--muted)', letterSpacing:'0.1em' }}>{l}</div>
+          </div>
+        ))}
+      </div>
+      <Insight><b style={{color:'var(--gold)'}}>从拓荒到深耕：</b>2019 一年就结识 78 位新导演，此后逐年在 30–47 位之间起伏——你不再四处撒网，而是反复回到挚爱的作者身边，把一位导演的作品看深、看透。七年累计，你已与 <b style={{color:'var(--gold)'}}>400 位导演</b> 相遇。</Insight>
+    </div>
+  );
+}
+
+/* === 时间的滤镜：按影片年龄的平均评分（交互式） === */
+function TimeFilter() {
+  const ref = useRef(); const vis = useInView(ref);
+  const [hi, setHi] = useState(2); // 默认高亮黄金时代
+  const data = DATA.ratingByAge;
+  const min = 4.1, max = 4.55;
+  return (
+    <div ref={ref}>
+      <div style={{ display:'flex', gap:10, alignItems:'flex-end', height:240, marginBottom:10 }}>
+        {data.map((d,i)=>{
+          const on = hi===i;
+          const barH = ((d.avg-min)/(max-min))*100;
+          const peak = d.avg === Math.max(...data.map(x=>x.avg));
+          return (
+            <div key={d.bucket} onMouseEnter={()=>setHi(i)} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'flex-end', height:'100%', cursor:'pointer' }}>
+              <div style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize: on?'1.5rem':'1.15rem', color: peak?'var(--gold)':(on?'var(--ink)':'var(--muted)'), transition:'all 0.3s', marginBottom:6 }}>{d.avg}</div>
+              <div style={{ width:'100%', height: (vis?barH:0)+'%', minHeight:8,
+                background: peak ? 'var(--gold)' : (on ? 'var(--ink)' : 'var(--bg3)'),
+                borderTop: '3px solid ' + (peak?'var(--gold)':(on?'var(--ink)':'var(--border)')),
+                transition:'height 0.8s cubic-bezier(.16,1,.3,1) '+(i*0.08)+'s, background 0.3s' }} />
+              <div style={{ marginTop:10, textAlign:'center' }}>
+                <div style={{ fontFamily:"'Noto Serif SC', serif", fontSize:'0.82rem', fontWeight: on?700:400, color: on?'var(--text)':'var(--muted)', transition:'all 0.3s' }}>{d.label}</div>
+                <div style={{ fontSize:'0.66rem', color:'var(--muted)', marginTop:2 }}>{d.bucket} · {d.n}部</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <Insight><b style={{color:'var(--gold)'}}>时间是最好的滤镜：</b>距今 <b style={{color:'var(--gold)'}}>25–50 年的影片（黄金时代）平均 4.47 分</b>，是你打分最高的一档；而新近十年的电影仅 4.21 分。经过岁月淘洗、被影史确认的作品，最能打动你——你信任时间的判断，胜过当下的喧嚣。</Insight>
+    </div>
+  );
+}
+
+/* === 五星之最 === */
+function FiveStarTimeline() {
+  const ref = useRef(); const vis = useInView(ref);
+  const data = DATA.fiveStarByDecade;
+  const max = Math.max(...data.map(d=>d.n));
+  const w = 720, h = 220;
+  const pad = {left: 30, right: 30, top: 40, bottom: 40};
+  const chartW = w - pad.left - pad.right;
+  const cellW = chartW / data.length;
+  return (
+    <div ref={ref} style={{ overflow:'auto' }}>
+      <svg width={w} height={h} style={{ minWidth:'100%' }}>
+        <line x1={pad.left} y1={h/2} x2={w-pad.right} y2={h/2} stroke="var(--border)" />
+        {data.map((d, i) => {
+          const cx = pad.left + cellW * (i + 0.5), cy = h / 2;
+          const r = vis ? Math.sqrt(d.n / max) * 32 : 0;
+          const isPeak = d.n === max;
+          const col = redRamp(i / (data.length-1));
+          return (
+            <g key={d.d}>
+              <circle cx={cx} cy={cy} r={r} fill={col} opacity={vis ? 0.6 : 0} style={{transition:'r 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.06) + 's, opacity 0.7s ' + (i*0.06) + 's'}} />
+              <circle cx={cx} cy={cy} r={r * 0.32} fill={isPeak ? 'var(--gold)' : col} style={{transition:'r 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.06) + 's'}} />
+              <text x={cx} y={cy - r - 8} textAnchor="middle" fontSize={isPeak ? 13 : 11} fill={isPeak ? 'var(--gold)' : 'var(--text)'} fontWeight={isPeak ? 700 : 500} style={{transition:'opacity 0.5s ' + (0.5+i*0.06) + 's', opacity: vis?1:0}}>{d.n}</text>
+              <text x={cx} y={cy + r + 18} textAnchor="middle" fontSize="11" fill="var(--muted)" fontFamily="'Playfair Display', serif">{d.d}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <Insight><b style={{color:'var(--gold)'}}>1990s 与 2010s 并列称王</b>，各贡献 73 部五星 — 港片黄金 + 王家卫 + 银河映像，对照近十年华语与欧洲艺术片复兴。</Insight>
+    </div>
+  );
+}
+
+/* === 国家双轴 === */
+function CountryDualChart() {
+  const ref = useRef(); const vis = useInView(ref);
+  const data = DATA.countriesV2;
+  const maxN = Math.max(...data.map(d=>d.n));
+  const w = 760, h = 380;
+  const pad = {top:30, bottom:60, left:40, right:40};
+  const chartH = h - pad.top - pad.bottom;
+  const chartW = w - pad.left - pad.right;
+  const cellW = chartW / data.length;
+  const avgMin = 4.1, avgMax = 4.7;
+  return (
+    <div ref={ref} style={{ overflow:'auto' }}>
+      <svg width={w} height={h} style={{ minWidth:'100%' }}>
+        {[4.2, 4.4, 4.6].map(v => {
+          const y = pad.top + chartH - ((v - avgMin)/(avgMax-avgMin)) * chartH;
+          return <g key={v}>
+            <line x1={pad.left} y1={y} x2={w-pad.right} y2={y} stroke="var(--border)" strokeDasharray="2,4" />
+            <text x={w-pad.right+4} y={y+3} fontSize="10" fill="var(--muted)">{v}</text>
+          </g>;
+        })}
+        {data.map((d, i) => {
+          const cx = pad.left + cellW * (i + 0.5);
+          const barH = vis ? (d.n / maxN) * chartH * 0.85 : 0;
+          const barY = pad.top + chartH - barH;
+          const dotY = pad.top + chartH - ((d.avg - avgMin)/(avgMax-avgMin)) * chartH;
+          const isHighlight = d.avg >= 4.5;
+          return (
+            <g key={d.name}>
+              <rect x={cx - cellW*0.30} y={barY} width={cellW*0.60} height={barH} fill="var(--ink)" opacity="0.85" style={{transition:'height 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.05) + 's, y 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.05) + 's'}} />
+              <text x={cx} y={barY - 6} textAnchor="middle" fontSize="10" fill="var(--muted)" style={{transition:'opacity 0.5s ' + (0.4+i*0.05) + 's', opacity: vis?1:0}}>{d.n}</text>
+              {vis && <circle cx={cx} cy={dotY} r={isHighlight ? 7 : 5} fill={isHighlight ? 'var(--gold)' : 'var(--teal)'} stroke="var(--bg2)" strokeWidth="2" style={{transition:'all 0.5s ' + (0.5+i*0.05) + 's'}} />}
+              {vis && isHighlight && <text x={cx} y={dotY - 12} textAnchor="middle" fontSize="10" fill="var(--gold)" fontWeight="700">{d.avg}</text>}
+              <text x={cx} y={pad.top + chartH + 18} textAnchor="middle" fontSize="11" fill="var(--text)" fontFamily="'Noto Serif SC', serif">{d.name}</text>
+              <text x={cx} y={pad.top + chartH + 32} textAnchor="middle" fontSize="9" fill="var(--muted)">{d.avg}</text>
+            </g>
+          );
+        })}
+        {vis && <polyline points={data.map((d, i) => {
+          const cx = pad.left + cellW * (i + 0.5);
+          const dotY = pad.top + chartH - ((d.avg - avgMin)/(avgMax-avgMin)) * chartH;
+          return cx + ',' + dotY;
+        }).join(' ')} fill="none" stroke="var(--gold)" strokeWidth="1.5" opacity="0.45" strokeDasharray="3,3" />}
+      </svg>
+      <div style={{ display:'flex', gap:20, justifyContent:'center', marginTop:8, fontSize:'0.72rem', color:'var(--muted)' }}>
+        <span style={{display:'flex', alignItems:'center', gap:6}}><span style={{width:14, height:8, background:'var(--ink)'}} />观影量</span>
+        <span style={{display:'flex', alignItems:'center', gap:6}}><span style={{width:8, height:8, borderRadius:'50%', background:'var(--gold)'}} />平均分 ≥ 4.5</span>
+        <span style={{display:'flex', alignItems:'center', gap:6}}><span style={{width:8, height:8, borderRadius:'50%', background:'var(--teal)'}} />平均分</span>
+      </div>
+      <Insight><b style={{color:'var(--gold)'}}>反差洞察：</b>法国看得第二多（248 部）但平均分仅 4.28；<b style={{color:'var(--gold)'}}>中国台湾 4.54 居首</b>，德国 4.50、中国香港 4.46 — 看得不多，却每部都精挑细选。</Insight>
+    </div>
+  );
+}
+
+/* === 评分甜甜圈 === */
+function RatingDonut() {
+  const ref = useRef(); const vis = useInView(ref);
+  const size = 240, r1 = 80, r2 = 42, center = size / 2;
+  const total = DATA.ratings.reduce((s,r)=>s+r.n,0);
+  let startAngle = -Math.PI / 2;
+  const slices = DATA.ratings.map((rating, i) => {
+    const pct = rating.n / total;
+    const angle = pct * 2 * Math.PI;
+    const endAngle = startAngle + angle;
+    const x1 = center + r1 * Math.cos(startAngle), y1 = center + r1 * Math.sin(startAngle);
+    const x2 = center + r1 * Math.cos(endAngle), y2 = center + r1 * Math.sin(endAngle);
+    const x3 = center + r2 * Math.cos(endAngle), y3 = center + r2 * Math.sin(endAngle);
+    const x4 = center + r2 * Math.cos(startAngle), y4 = center + r2 * Math.sin(startAngle);
+    const largeArc = angle > Math.PI ? 1 : 0;
+    const col = redRamp(i / (DATA.ratings.length - 1));
+    const path = 'M ' + x1 + ' ' + y1 + ' A ' + r1 + ' ' + r1 + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2 + ' L ' + x3 + ' ' + y3 + ' A ' + r2 + ' ' + r2 + ' 0 ' + largeArc + ' 0 ' + x4 + ' ' + y4 + ' Z';
+    const result = { path, col, pct: (pct*100).toFixed(1), label: rating.label };
+    startAngle = endAngle;
+    return result;
+  });
+  return (
+    <div ref={ref} style={{ textAlign:'center' }}>
+      <svg width={size} height={size} viewBox={'0 0 ' + size + ' ' + size} style={{ maxWidth:'100%', margin:'0 auto' }}>
+        {slices.map((s, i) => <path key={i} d={s.path} fill={s.col} opacity={vis?0.82:0} style={{transition:'opacity 0.6s ease ' + (i*0.1) + 's'}} />)}
+        <text x={center} y={center - 2} textAnchor="middle" fontSize="34" fontFamily="'Playfair Display', serif" fontWeight="700" fill="var(--gold)">4.35</text>
+        <text x={center} y={center + 15} textAnchor="middle" fontSize="9" fill="var(--muted)" letterSpacing="2">AVG · 平均分</text>
+      </svg>
+      <div style={{ marginTop:12, fontSize:'0.74rem', color:'var(--muted)' }}>
+        {slices.slice(0, 3).map((s, i) => (
+          <span key={i} style={{ display:'inline-block', margin:'4px 8px' }}>
+            <b style={{color:s.col}}>{s.label}</b> {s.pct}%
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* === 类型气泡 === */
+function GenreBubbles() {
+  const ref = useRef(); const vis = useInView(ref);
+  const w = 500, h = 280;
+  const genres = DATA.genres.slice(0, 10);
+  const max = genres[0].n;
+  return (
+    <div ref={ref} style={{ textAlign:'center' }}>
+      <svg width={w} height={h} style={{ maxWidth:'100%', margin:'0 auto' }}>
+        {genres.map((g, i) => {
+          const x = 60 + (i % 5) * 90;
+          const y = 70 + Math.floor(i / 5) * 130;
+          const r = vis ? Math.sqrt(g.n / max) * 38 : 5;
+          const col = redRamp(i / (genres.length - 1));
+          return (
+            <g key={g.name} style={{transition:'all 0.5s ease ' + (i*0.05) + 's'}}>
+              <circle cx={x} cy={y} r={r} fill={col} opacity='0.6' style={{transition:'r 0.5s ease ' + (i*0.05) + 's'}} />
+              <text x={x} y={y - 6} textAnchor='middle' fontSize='11' fontWeight='500' fill='var(--text)' fontFamily="'Noto Serif SC', serif">{g.name}</text>
+              <text x={x} y={y + 9} textAnchor='middle' fontSize='13' fontWeight='700' fill='var(--gold)' fontFamily="'Playfair Display', serif">{g.n}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* === 年代瀑布 === */
+function DecadeWaterfall() {
+  const ref = useRef(); const vis = useInView(ref);
+  const w = 720, h = 320;
+  const padding = { top: 20, bottom: 20, left: 60, right: 40 };
+  const chartW = w - padding.left - padding.right;
+  const max = 202;
+  const barH = 24;
+  return (
+    <div ref={ref} style={{ overflow:'auto' }}>
+      <svg width={w} height={h} style={{ minWidth:'100%' }}>
+        {DATA.decades.map((d, i) => {
+          const y = padding.top + i * barH;
+          const barW = vis ? (d.n / max) * chartW : 0;
+          const col = redRamp(i / (DATA.decades.length - 1));
+          return (
+            <g key={d.label}>
+              <text x={padding.left - 8} y={y + 15} textAnchor='end' fontSize='12' fill='var(--muted)' fontFamily="'Playfair Display', serif">{d.label}</text>
+              <rect x={padding.left} y={y + 4} width={barW} height={barH - 8} fill={col} style={{transition:'width 0.7s cubic-bezier(.16,1,.3,1) ' + (i*0.05) + 's'}} />
+              <text x={padding.left + barW + 6} y={y + 15} fontSize='11' fill='var(--text)' style={{transition:'opacity 0.5s ' + (0.3 + i*0.05) + 's', opacity: vis?1:0}}>{d.n}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* === 导演 Top 20 === */
+function DirectorGrid() {
+  const [photos, setPhotos] = useState({});
+  const [hovered, setHovered] = useState(null);
+  useEffect(() => {
+    DATA.directors.forEach(d => {
+      fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(d.wiki))
+        .then(r => r.json())
+        .then(data => { if (data.thumbnail) setPhotos(p => ({...p, [d.wiki]: data.thumbnail.source})); })
+        .catch(() => {});
+    });
+  }, []);
+  return (
+    <div style={{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:16 }}>
+      {DATA.directors.map((d, i) => (
+        <div key={d.wiki} onMouseEnter={() => setHovered(d.wiki)} onMouseLeave={() => setHovered(null)} style={{
+          display:'flex', flexDirection:'column', alignItems:'center', gap:9, cursor:'pointer',
+          opacity: hovered && hovered !== d.wiki ? 0.4 : 1,
+          transform: hovered === d.wiki ? 'translateY(-4px)' : 'none', transition: 'all 0.35s'
+        }}>
+          <div style={{ width:'100%', aspectRatio:'3/4', overflow:'hidden', background:'var(--bg3)',
+            border:'1px solid ' + (hovered === d.wiki ? 'var(--gold)' : 'var(--border)'),
+            boxShadow: hovered === d.wiki ? '0 14px 30px -16px rgba(40,20,10,0.6)' : 'none', position:'relative' }}>
+            {photos[d.wiki] ? (
+              <img src={photos[d.wiki]} style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top', filter: hovered === d.wiki ? 'grayscale(0%) contrast(1.02)' : 'grayscale(100%) contrast(1.05)', transition:'filter 0.4s' }} />
+            ) : (
+              <div style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)', fontSize:'0.7rem' }}>···</div>
+            )}
+            <div style={{ position:'absolute', bottom:0, left:0, right:0, padding:'20px 8px 6px', background:'linear-gradient(transparent, rgba(20,12,6,0.82))', display:'flex', justifyContent:'space-between', alignItems:'flex-end' }}>
+              <span style={{ fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'0.66rem', color:'rgba(255,245,235,0.7)' }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize:'0.95rem', color:'var(--bg)' }}>{d.n}</span>
+            </div>
+          </div>
+          <div style={{ textAlign:'center', fontSize:'0.72rem', color:'var(--text)', lineHeight:1.3, fontFamily:"'Noto Serif SC', serif" }}>{d.name}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* === 精选评论 === */
+function FeaturedComments() {
+  const ref = useRef(); const vis = useInView(ref);
+  const accents = ['var(--gold)','var(--teal)','var(--rose)'];
+  return (
+    <div ref={ref} style={{ columns:2, columnGap:18 }}>
+      {DATA.featuredComments.map((c, i) => {
+        const accent = accents[i % accents.length];
+        return (
+          <div key={i} style={{ breakInside:'avoid', marginBottom:18, background:'var(--bg2)', border:'1px solid var(--border)', borderTop:'3px solid ' + accent, padding:'22px 24px',
+            opacity: vis ? 1 : 0, transform: vis ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.6s ' + (i * 0.05) + 's, transform 0.6s ' + (i * 0.05) + 's' }}>
+            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:8, gap:12 }}>
+              <div style={{ fontFamily:"'Noto Serif SC', serif", fontSize:'1.05rem', color:'var(--text)', fontWeight:700 }}>《{c.title}》</div>
+              <div style={{ fontSize:'0.74rem', color:'var(--muted)', whiteSpace:'nowrap', fontFamily:"'Playfair Display', serif", fontStyle:'italic' }}>{c.year}</div>
+            </div>
+            <div style={{ fontSize:'0.74rem', color: accent, marginBottom:12, letterSpacing:'0.12em' }}>{'★'.repeat(c.rating)}{'☆'.repeat(5 - c.rating)}</div>
+            <div style={{ fontFamily:"'Noto Serif SC', serif", fontSize:'0.9rem', color:'var(--ink)', lineHeight:1.85, fontWeight:300 }}>
+              <span style={{ float:'left', fontFamily:"'Playfair Display', serif", fontSize:'2.4rem', lineHeight:0.8, color:accent, marginRight:6, marginTop:4 }}>“</span>
+              {c.text}”
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Masthead() {
+  return (
+    <header style={{ paddingTop:64 }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', fontSize:'0.7rem', letterSpacing:'0.14em', color:'var(--muted)', textTransform:'uppercase', borderBottom:'1px solid var(--rule)', paddingBottom:10 }}>
+        <span>豆瓣 · 165572071</span>
+        <span style={{fontFamily:"'Playfair Display', serif", fontStyle:'italic', textTransform:'none', letterSpacing:'0.02em'}}>Une étude cinéphile</span>
+        <span>{DATA.dateRange}</span>
+      </div>
+
+      <div className="rise" style={{ textAlign:'center', padding:'46px 0 30px' }}>
+        <div style={{ fontFamily:"'Playfair Display', serif", fontStyle:'italic', fontSize:'1rem', color:'var(--gold)', marginBottom:18, letterSpacing:'0.04em' }}>« Cahier du Spectateur »</div>
+        <h1 style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:900, fontSize:'clamp(3rem, 11vw, 7.5rem)', lineHeight:0.95, color:'var(--text)', letterSpacing:'0.08em', display:'flex', justifyContent:'center', gap:'0.06em' }}>
+          <span>观</span><span>影</span><span style={{color:'var(--gold)'}}>手</span><span>册</span>
+        </h1>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:18, marginTop:22 }}>
+          <span style={{ height:1, width:60, background:'var(--rule)' }} />
+          <span style={{ fontSize:'0.74rem', letterSpacing:'0.3em', color:'var(--muted)', textTransform:'uppercase' }}>一份观影者的自我档案</span>
+          <span style={{ height:1, width:60, background:'var(--rule)' }} />
+        </div>
+      </div>
+
+      <div style={{ borderTop:'1px solid var(--rule)', borderBottom:'3px double var(--rule)', display:'grid', gridTemplateColumns:'repeat(4, 1fr)' }}>
+        {[{v:'960',l:"观影总数"},{v:'4.35',l:"平均评分"},{v:'91%',l:"好评率"},{v:'168',l:"有效短评"}].map((s,i)=>(
+          <div key={i} style={{ textAlign:'center', padding:'24px 8px', borderLeft: i? '1px solid var(--border)':'none' }}>
+            <div style={{ fontFamily:"'Playfair Display', serif", fontWeight:700, fontSize:'clamp(2rem,5vw,3.2rem)', color:'var(--gold)', lineHeight:1 }}>{s.v}</div>
+            <div style={{ marginTop:8, fontSize:'0.72rem', color:'var(--muted)', letterSpacing:'0.18em' }}>{s.l}</div>
+          </div>
+        ))}
+      </div>
+
+      <p style={{ fontFamily:"'Noto Serif SC', serif", fontWeight:300, fontSize:'1.02rem', color:'var(--ink)', lineHeight:1.95, marginTop:30, maxWidth:680 }}>
+        <span style={{ float:'left', fontFamily:"'Playfair Display', serif", fontWeight:900, fontSize:'4.2rem', lineHeight:0.72, color:'var(--gold)', marginRight:12, marginTop:6 }}>九</span>
+        九百六十部影片，跨越一九二〇至二〇二六——这不是一份冰冷的数据报告，而是一位影迷七年间的精神漫游。从法国新浪潮的街头即兴，到台湾新电影的长镜头，从港片的霓虹宿命到大陆第六代的纪实美学，你的观影地图，正是一部流动的世界电影史。
+      </p>
+    </header>
+  );
+}
+
+function App() {
+  return (
+    <div style={{ maxWidth:1000, margin:'0 auto', padding:'0 40px 90px' }}>
+      <Masthead />
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="00" kicker="Frontispice" title="挚爱影片海报墙" sub="24 部你打过五星的心头好——黑白沉睡，在你的注视下显影为彩色。" />
+        <PosterWall />
+      </div>
+
+      <div style={{ paddingTop:64 }}>
+        <SectionHead num="01" kicker="Chronologie" title="观影编年史：每年一位导演" sub="按你的标记时间划分——七年间，每一年都有一位鲜明的「年度导演」。点击年份，重访那一年的观影主题。" />
+        <Plate><Chronology /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="02" kicker="Découverte" title="从拓荒到深耕：导演探索曲线" sub="每一年你首次接触多少位新导演？鼠标悬停查看逐年变化。" />
+        <Plate><DiscoveryCurve /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="03" kicker="Le Filtre du Temps" title="时间的滤镜：你更爱多老的电影？" sub="按影片距今的「年龄」分组，看每一档的平均评分。鼠标悬停逐档查看。" />
+        <Plate><TimeFilter /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="04" kicker="Lexique" title="你写下的电影词典" sub="从 168 条短评中提取的高频电影词汇——导演姓名、流派风格、技法概念、主题母题，字号映射出现频率。" />
+        <Plate><FilmTermCloud /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="05" kicker="Géographie" title="观影量 × 平均分：量与质的反差" sub="柱为观影数量，点为平均分——看得最多的国家，未必是评分最高的国家。" />
+        <Plate><CountryDualChart /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="06" kicker="Genres" title="哪些类型最容易让你打高分？" />
+        <Plate><GenreRatingBar /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="07" kicker="Âge d'or" title="五星佳作的黄金年代" sub="397 部五星——哪个十年贡献了最多神作？" />
+        <Plate><FiveStarTimeline /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="08" kicker="Mouvements" title="电影史的一条条支流" sub="你看的不是孤立的电影，而是一个个电影运动。点击切换，查看你在每条支流里看过的代表作。" />
+        <Plate><MovementsExplorer /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="09" kicker="Auteurs" title="谁是你真正的「作者」？" sub="横轴观影数量，纵轴五星率——把作者分进四个象限，区分挚爱与持续追看的好奇。" />
+        <Plate><AuteurMatrix /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:24 }}>
+          <Plate>
+            <SectionHead num="10" kicker="Notes" title="评分分布" />
+            <RatingDonut />
+          </Plate>
+          <Plate>
+            <SectionHead num="11" kicker="Genres" title="类型版图" />
+            <GenreBubbles />
+          </Plate>
+        </div>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="12" kicker="Chronologie" title="影片年代分布" sub="从默片到当下——你的观影横跨整整一个世纪。" />
+        <Plate><DecadeWaterfall /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="13" kicker="Panthéon" title="最常看的 20 位导演" sub="鼠标悬停查看——黑白肖像在你的注视下显影为彩色。" />
+        <DirectorGrid />
+      </div>
+
+      <div style={{ paddingTop:64 }}>
+        <SectionHead num="14" kicker="Critiques" title="你写过的话" sub="12 条最具代表性的短评，跨越 1949《哀乐中年》到 2025《镜的第三乐章》。" />
+        <FeaturedComments />
+      </div>
+
+      {/* ===== 本刊副刊 ===== */}
+      <div style={{ marginTop:84, borderTop:'3px double var(--rule)', paddingTop:12, display:'flex', justifyContent:'space-between', alignItems:'baseline', fontSize:'0.7rem', letterSpacing:'0.22em', color:'var(--muted)', textTransform:'uppercase' }}>
+        <span>本刊副刊</span>
+        <span style={{fontFamily:"'Playfair Display', serif", fontStyle:'italic', textTransform:'none', letterSpacing:'0.02em', fontSize:'0.82rem'}}>Les Pages Amusantes</span>
+        <span>翻译 · 来信 · 诊断 · 判词</span>
+      </div>
+
+      <div style={{ paddingTop:48 }}>
+        <SectionHead num="15" kicker="Traduction" title="迷影黑话翻译器" sub="从你的短评里摘出的高级词汇——点击卡片，查看诚实版翻译。" />
+        <Plate><JargonTranslator /></Plate>
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="16" kicker="Courrier" title="读者来信" sub="本刊近日收到若干针对刊物主人的质询，现摘录并回复如下。" />
+        <ReaderLetters />
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="17" kicker="Diagnostic" title="影迷临床诊断书" sub="由本刊特聘迷影科医生出具。数据全部属实，结论概不受理上诉。" />
+        <DiagnosisReport />
+      </div>
+
+      <div style={{ paddingTop:56 }}>
+        <SectionHead num="18" kicker="Verdict" title="最终判词" sub="七年观影档案审理完毕，兹作出如下认定。" />
+        <VerdictStamps />
+      </div>
+
+      <footer style={{ marginTop:70, paddingTop:18, borderTop:'3px double var(--rule)', display:'flex', justifyContent:'space-between', alignItems:'center', fontSize:'0.72rem', color:'var(--muted)' }}>
+        <span style={{fontFamily:"'Playfair Display', serif", fontStyle:'italic'}}>Fin.</span>
+        <span style={{letterSpacing:'0.14em'}}>豆瓣 · 用户 165572071 · 2026</span>
+      </footer>
+    </div>
+  );
+}
+
+function Root() { return <><ScrollProgress /><App /></>; }
+ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
+</script>
+</body>
+</html>

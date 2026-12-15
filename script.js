@@ -14,36 +14,42 @@
   const COARSE_MQ = window.matchMedia('(pointer: coarse)');
   let isReducedMotion = params.get('reducedMotion') === '1' || REDUCED_MQ.matches;
 
-  // Scroll timeline boundaries (matched to QA chapters & transition seams)
+  // Scroll timeline boundaries (6 acts + 5 transitions, matched to QA chapters & seams)
   const TIMELINE = {
-    s1End: 0.16,
-    t1Start: 0.16, t1End: 0.22,
-    s2Start: 0.22, s2End: 0.38,
-    t2Start: 0.38, t2End: 0.44,
-    s3Start: 0.44, s3End: 0.60,
-    t3Start: 0.60, t3End: 0.66,
-    s4Start: 0.66, s4End: 0.82,
-    t4Start: 0.82, t4End: 0.88,
-    s5Start: 0.88, s5End: 1.00,
+    s1End: 0.13,
+    t1Start: 0.13, t1End: 0.18,
+    s2Start: 0.18, s2End: 0.30,
+    t2Start: 0.30, t2End: 0.35,
+    s3Start: 0.35, s3End: 0.47,
+    t3Start: 0.47, t3End: 0.52,
+    s4Start: 0.52, s4End: 0.64,
+    t4Start: 0.64, t4End: 0.69,
+    s5Start: 0.69, s5End: 0.81,
+    t5Start: 0.81, t5End: 0.86,
+    s6Start: 0.86, s6End: 1.00,
   };
 
-  // Calibrated alpha bounds (% of 16:9 canvas) from inspect-alpha reports (#18 & #20)
+  // Calibrated alpha bounds (% of 16:9 canvas) from inspect-alpha reports
   const LAYER_BOUNDS = {
-    s1Mid:   { anchors: ['bottom'], visL: 17.89, visR: 82.08, visT: 46.06, visB: 99.95 },
-    s1Near:  { anchors: ['left', 'right', 'top', 'bottom'], visL: 0.00, visR: 99.97, visT: 0.00, visB: 99.95 },
-    t1Left:  { anchors: ['left', 'top', 'bottom'], visL: 0.00, visR: 49.97, solL: 0.00, solR: 49.97 },
-    t1Right: { anchors: ['right', 'top', 'bottom'], visL: 50.00, visR: 99.97, solL: 50.00, solR: 99.97 },
-    s2Mid:   { anchors: ['bottom', 'right'], visL: 57.55, visR: 99.97, visT: 76.71, visB: 99.95 },
-    s2Near:  { anchors: ['right', 'top', 'bottom'], visL: 64.11, visR: 99.97, visT: 0.00, visB: 99.95 },
-    t2Col:   { anchors: ['top', 'bottom'], visL: 33.80, visR: 66.17, solL: 34.48, solR: 65.49 },
-    s3Mid:   { anchors: ['bottom', 'left'], visL: 0.00, visR: 54.69, visT: 70.05, visB: 99.95 },
-    s3Near:  { anchors: ['left', 'top', 'bottom'], visL: 0.00, visR: 26.90, visT: 0.00, visB: 99.95 },
-    t3Beam:  { anchors: ['left', 'right'], visT: 32.87, visB: 67.55, solT: 35.37, solB: 65.09 },
-    s4Mid:   { anchors: ['bottom', 'right'], visL: 57.42, visR: 99.97, visT: 66.99, visB: 99.95 },
-    s4Near:  { anchors: ['right', 'top', 'bottom'], visL: 83.26, visR: 99.97, visT: 0.00, visB: 99.95 },
-    t4Pier:  { anchors: ['top', 'bottom'], visL: 35.03, visR: 64.82, solL: 35.21, solR: 64.74 },
-    s5Mid:   { anchors: ['bottom', 'left', 'right'], visL: 0.00, visR: 99.97, visT: 78.61, visB: 99.95 },
-    s5Near:  { anchors: ['left', 'right', 'top', 'bottom'], visL: 0.00, visR: 99.97, visT: 0.00, visB: 100.00 },
+    s1Mid:     { anchors: ['bottom'], visL: 17.89, visR: 82.08, visT: 46.06, visB: 99.95 },
+    s1Near:    { anchors: ['left', 'right', 'top', 'bottom'], visL: 0.00, visR: 99.97, visT: 0.00, visB: 99.95 },
+    t1Left:    { anchors: ['left', 'top', 'bottom'], visL: 0.00, visR: 49.97, solL: 0.00, solR: 49.97 },
+    t1Right:   { anchors: ['right', 'top', 'bottom'], visL: 50.00, visR: 99.97, solL: 50.00, solR: 99.97 },
+    s2Mid:     { anchors: ['bottom', 'right'], visL: 57.55, visR: 99.97, visT: 76.71, visB: 99.95 },
+    s2Near:    { anchors: ['right', 'top', 'bottom'], visL: 64.11, visR: 99.97, visT: 0.00, visB: 99.95 },
+    t2Col:     { anchors: ['top', 'bottom'], visL: 33.80, visR: 66.17, solL: 34.48, solR: 65.49 },
+    s3Mid:     { anchors: ['bottom', 'left'], visL: 0.00, visR: 54.69, visT: 70.05, visB: 99.95 },
+    s3Near:    { anchors: ['left', 'top', 'bottom'], visL: 0.00, visR: 26.90, visT: 0.00, visB: 99.95 },
+    t3Beam:    { anchors: ['left', 'right'], visT: 32.87, visB: 67.55, solT: 35.37, solB: 65.09 },
+    s4Mid:     { anchors: ['bottom', 'right'], visL: 57.42, visR: 99.97, visT: 66.99, visB: 99.95 },
+    s4Near:    { anchors: ['right', 'top', 'bottom'], visL: 83.26, visR: 99.97, visT: 0.00, visB: 99.95 },
+    t4Pier:    { anchors: ['top', 'bottom'], visL: 35.03, visR: 64.82, solL: 35.21, solR: 64.74 },
+    // Calibrated bounds for Scene 5 & Transition 5 from fan-art inspect-alpha (#38)
+    s5FanMid:  { anchors: ['bottom', 'left'], visL: 0.00, visR: 30.26, visT: 73.01, visB: 99.95 },
+    s5FanNear: { anchors: ['left', 'top', 'bottom'], visL: 0.00, visR: 7.73, visT: 0.00, visB: 99.95 },
+    t5Lintel:  { anchors: ['left', 'right'], visT: 33.29, visB: 66.67, solT: 33.52, solB: 66.44 },
+    s6Mid:     { anchors: ['bottom', 'left', 'right'], visL: 0.00, visR: 99.97, visT: 78.61, visB: 99.95 },
+    s6Near:    { anchors: ['left', 'right', 'top', 'bottom'], visL: 0.00, visR: 99.97, visT: 0.00, visB: 100.00 },
   };
 
   // DOM References
@@ -86,17 +92,26 @@
     t3Beam: document.getElementById('t3-beam'),
 
     scene5: document.getElementById('scene-5'),
-    s5Scene: document.getElementById('s5-scene'),
-    s5Mid: document.getElementById('s5-mid'),
-    s5Near: document.getElementById('s5-near'),
+    s5FanScene: document.getElementById('s5-fan-scene'),
+    s5FanMid: document.getElementById('s5-fan-mid'),
+    s5FanNear: document.getElementById('s5-fan-near'),
 
     wipeT4: document.getElementById('wipe-t4'),
     t4Pier: document.getElementById('t4-pier'),
+
+    scene6: document.getElementById('scene-6'),
+    s6Scene: document.getElementById('s6-scene'),
+    s6Mid: document.getElementById('s6-mid'),
+    s6Near: document.getElementById('s6-near'),
+
+    wipeT5: document.getElementById('wipe-t5'),
+    t5Lintel: document.getElementById('t5-lintel'),
 
     copy2: document.getElementById('copy-2'),
     copy3: document.getElementById('copy-3'),
     copy4: document.getElementById('copy-4'),
     copy5: document.getElementById('copy-5'),
+    copy6: document.getElementById('copy-6'),
 
     dossierDialog: document.getElementById('dossier-dialog'),
     dossierScroll: document.getElementById('dossier-scroll'),
@@ -270,14 +285,14 @@
   }
 
   function updateHeader(p) {
-    const show = p > 0.036;
+    const show = p > 0.035;
     if (!show) {
       dom.header.style.opacity = '0';
       dom.header.classList.remove('is-visible');
       dom.header.setAttribute('inert', '');
       return;
     }
-    const op = smoothstep(0.038, 0.054, p);
+    const op = smoothstep(0.035, 0.048, p);
     dom.header.style.opacity = op.toFixed(4);
     dom.header.classList.add('is-visible');
     if (op >= 0.4) {
@@ -313,9 +328,9 @@
 
   function beatOpacity(p, start, end, keepAtEnd) {
     if (p < start || (!keepAtEnd && p > end)) return 0;
-    const fadeIn = smoothstep(start, start + 0.016, p);
+    const fadeIn = smoothstep(start, start + 0.014, p);
     if (keepAtEnd) return fadeIn;
-    const fadeOut = 1 - smoothstep(end - 0.016, end, p);
+    const fadeOut = 1 - smoothstep(end - 0.014, end, p);
     return fadeIn * fadeOut;
   }
 
@@ -326,6 +341,7 @@
       t2Active: false, t2U: 0, t2SeamX: 105, t2Tx: 0,
       t3Active: false, t3U: 0, t3SeamY: 105, t3Ty: 0,
       t4Active: false, t4U: 0, t4SeamX: 105, t4Tx: 0,
+      t5Active: false, t5U: 0, t5SeamY: 105, t5Ty: 0,
     };
 
     if (p >= TIMELINE.t1Start && p <= TIMELINE.t1End) {
@@ -374,6 +390,24 @@
       out.t4SeamX = spineX + tx;
     }
 
+    if (p >= TIMELINE.t5Start && p <= TIMELINE.t5End) {
+      const u = invLerp(TIMELINE.t5Start, TIMELINE.t5End, p);
+      const b = LAYER_BOUNDS.t5Lintel;
+      const s = 1.02;
+      const effVisT = 50 + (b.visT - 50) * s;
+      const effVisB = 50 + (b.visB - 50) * s;
+      const effSolT = 50 + (b.solT - 50) * s;
+      const effSolB = 50 + (b.solB - 50) * s;
+      const spineY = (effSolT + effSolB) * 0.5;
+      const tyStart = 101 - effVisT;
+      const tyEnd = -effVisB - 1;
+      const ty = lerp(tyStart, tyEnd, u);
+      out.t5Active = u > 0.0001 && u < 0.9999;
+      out.t5U = u;
+      out.t5Ty = ty;
+      out.t5SeamY = spineY + ty;
+    }
+
     return out;
   }
 
@@ -383,7 +417,7 @@
     const motion = isReducedMotion ? 0 : 1;
 
     // ------------------------------------------------------------------
-    // SCENE 1: Opening Cover (visible until T1 midpoint swap at p = 0.19)
+    // SCENE 1: Opening Cover (visible until T1 midpoint swap at p = 0.155)
     // ------------------------------------------------------------------
     const s1Visible = p < TIMELINE.t1Start || (p <= TIMELINE.t1End && !w.t1Swapped);
     if (s1Visible) {
@@ -418,8 +452,8 @@
       });
 
       // Z-sandwiched monumental cover title & lower cinema billing subtitle
-      const titleOp = p <= 0.085 ? 1 : 1 - smoothstep(0.085, 0.145, p);
-      const subOp = p <= 0.08 ? 1 : 1 - smoothstep(0.08, 0.135, p);
+      const titleOp = p <= 0.070 ? 1 : 1 - smoothstep(0.070, 0.122, p);
+      const subOp = p <= 0.065 ? 1 : 1 - smoothstep(0.065, 0.115, p);
       const px = isReducedMotion ? 0 : pointerX;
       const py = isReducedMotion ? 0 : pointerY;
 
@@ -456,7 +490,7 @@
     }
 
     // ------------------------------------------------------------------
-    // TRANSITION 1: Parting Velvet Curtains (p = 0.16 .. 0.22)
+    // TRANSITION 1: Parting Velvet Curtains (p = 0.13 .. 0.18)
     // ------------------------------------------------------------------
     if (w.t1Active && !isReducedMotion) {
       dom.wipeT1.style.visibility = 'visible';
@@ -496,7 +530,7 @@
     }
 
     // ------------------------------------------------------------------
-    // SCENE 2: Live Vision & Engineering (p = 0.19 .. 0.44 while seamX > 0)
+    // SCENE 2: Live Vision & Engineering (p = 0.155 .. 0.35 while seamX > 0)
     // ------------------------------------------------------------------
     const s2DuringT1 = p >= TIMELINE.t1Start && p <= TIMELINE.t1End && w.t1Swapped;
     const s2Rest = p > TIMELINE.t1End && p < TIMELINE.t2Start;
@@ -545,7 +579,7 @@
     }
 
     // ------------------------------------------------------------------
-    // TRANSITION 2: Lateral Concrete Pier Wipe (Right -> Left, p = 0.38 .. 0.44)
+    // TRANSITION 2: Lateral Concrete Pier Wipe (Right -> Left, p = 0.30 .. 0.35)
     // ------------------------------------------------------------------
     if (w.t2Active && !isReducedMotion) {
       dom.wipeT2.style.visibility = 'visible';
@@ -558,7 +592,7 @@
     }
 
     // ------------------------------------------------------------------
-    // SCENE 3: Real2Sim2Real & Research (p = 0.38..0.66)
+    // SCENE 3: Real2Sim2Real & Research (p = 0.30 .. 0.52)
     // Activated STRICTLY inside T2 once seamX < 100 (zero pre-wipe flash)
     // ------------------------------------------------------------------
     const s3DuringT2 = p >= TIMELINE.t2Start && p <= TIMELINE.t2End && (isReducedMotion ? w.t2U >= 0.5 : w.t2SeamX < 100);
@@ -621,7 +655,7 @@
     }
 
     // ------------------------------------------------------------------
-    // TRANSITION 3: Vertical Tilt Beam Wipe (Bottom -> Top, p = 0.60 .. 0.66)
+    // TRANSITION 3: Vertical Film-Gate Beam Wipe (Bottom -> Top, p = 0.47 .. 0.52)
     // ------------------------------------------------------------------
     if (w.t3Active && !isReducedMotion) {
       dom.wipeT3.style.visibility = 'visible';
@@ -634,7 +668,7 @@
     }
 
     // ------------------------------------------------------------------
-    // SCENE 4: 35mm Editing Suite & Dianying Jubian (p = 0.60..0.88)
+    // SCENE 4: 35mm Editing Suite & Cinephile Archive (p = 0.47 .. 0.69)
     // Activated STRICTLY inside T3 once seamY < 100 (zero pre-wipe flash)
     // ------------------------------------------------------------------
     const s4DuringT3 = p >= TIMELINE.t3Start && p <= TIMELINE.t3End && (isReducedMotion ? w.t3U >= 0.5 : w.t3SeamY < 100);
@@ -680,7 +714,7 @@
         clipVal,
       });
 
-      // Right-anchored film strips glide outward past the right border by p = 0.82
+      // Right-anchored film strips glide outward past the right border by p = 0.64
       // keeping Scene 4 -> Scene 5 wipe strictly <= 6 active 4K textures
       const s4NearOut = Math.max(0, 101 - LAYER_BOUNDS.s4Near.visL);
       const s4NearTx = lerp(0, Math.min(24, s4NearOut + 2), smoothstep(0.55, 1.0, t)) + lerp(0, 4.0, t);
@@ -699,7 +733,7 @@
     }
 
     // ------------------------------------------------------------------
-    // TRANSITION 4: Lateral Mahogany Pier Wipe (Right -> Left, p = 0.82 .. 0.88)
+    // TRANSITION 4: Lateral Mahogany Pier Wipe (Right -> Left, p = 0.64 .. 0.69)
     // ------------------------------------------------------------------
     if (w.t4Active && !isReducedMotion) {
       dom.wipeT4.style.visibility = 'visible';
@@ -712,12 +746,13 @@
     }
 
     // ------------------------------------------------------------------
-    // SCENE 5: Midnight Rooftop Credits & Contact (p = 0.82..1.00)
+    // SCENE 5: Match Nights & Team Colors (p = 0.64 .. 0.86)
     // Activated STRICTLY inside T4 once seamX < 100 (zero pre-wipe flash)
     // ------------------------------------------------------------------
     const s5DuringT4 = p >= TIMELINE.t4Start && p <= TIMELINE.t4End && (isReducedMotion ? w.t4U >= 0.5 : w.t4SeamX < 100);
-    const s5Rest = p > TIMELINE.t4End;
-    const s5Visible = s5DuringT4 || s5Rest;
+    const s5Rest = p > TIMELINE.t4End && p < TIMELINE.t5Start;
+    const s5DuringT5 = p >= TIMELINE.t5Start && p <= TIMELINE.t5End && (isReducedMotion ? w.t5U < 0.5 : w.t5SeamY > 0);
+    const s5Visible = s5DuringT4 || s5Rest || s5DuringT5;
 
     if (s5Visible) {
       const t = invLerp(TIMELINE.s5Start, TIMELINE.s5End, p) * motion;
@@ -732,9 +767,86 @@
         clipVal = insetL;
       } else {
         dom.scene5.style.clipPath = 'none';
+        if (!isReducedMotion && s5DuringT5 && w.t5SeamY < 100) {
+          clipMode = 'occludedBelow';
+          clipVal = w.t5SeamY;
+        }
       }
 
-      setPlaneTransform(dom.s5Scene, {
+      setPlaneTransform(dom.s5FanScene, {
+        tx: lerp(-1.2, 1.8, t),
+        ty: lerp(0.8, -1.0, t),
+        scale: lerp(1.05, 1.12, t),
+        pMulX: 0.65,
+        pMulY: 0.35,
+      });
+
+      setPlaneTransform(dom.s5FanMid, {
+        tx: lerp(5.0, 7.6, t),
+        ty: lerp(-4.2, -2.0, t),
+        scale: lerp(1.12, 1.18, t),
+        bounds: LAYER_BOUNDS.s5FanMid,
+        pMulX: -1.35,
+        pMulY: -0.7,
+        clipMode,
+        clipVal,
+      });
+
+      // Far-left framing edge glides outward past the left border by p = 0.81
+      // keeping Scene 5 -> Scene 6 vertical wipe strictly <= 6 active 4K textures
+      const s5NearOut = Math.max(0, LAYER_BOUNDS.s5FanNear.visR + 8);
+      const s5NearTx = lerp(3.8, 0.8, t) - lerp(0, Math.min(24, s5NearOut), smoothstep(0.60, 1.0, t));
+      setPlaneTransform(dom.s5FanNear, {
+        tx: s5NearTx,
+        ty: lerp(0, -1.2, t),
+        scale: lerp(1.09, 1.16, t),
+        bounds: LAYER_BOUNDS.s5FanNear,
+        pMulX: -2.15,
+        pMulY: -1.0,
+        clipMode,
+        clipVal,
+      });
+    } else {
+      hideContainer(dom.scene5, [dom.s5FanScene, dom.s5FanMid, dom.s5FanNear]);
+    }
+
+    // ------------------------------------------------------------------
+    // TRANSITION 5: Vertical Terrace Lintel Wipe (Bottom -> Top, p = 0.81 .. 0.86)
+    // ------------------------------------------------------------------
+    if (w.t5Active && !isReducedMotion) {
+      dom.wipeT5.style.visibility = 'visible';
+      dom.t5Lintel.style.visibility = 'visible';
+      dom.t5Lintel.style.transform = `translate3d(0, ${w.t5Ty.toFixed(3)}%, 0) scale(1.02)`;
+      dom.t5Lintel.style.willChange = IS_SCREENSHOT ? 'auto' : 'transform';
+      active4KLayers.push(dom.t5Lintel.id);
+    } else {
+      hideContainer(dom.wipeT5, [dom.t5Lintel]);
+    }
+
+    // ------------------------------------------------------------------
+    // SCENE 6: Midnight Rooftop Finale (p = 0.81 .. 1.00)
+    // Activated STRICTLY inside T5 once seamY < 100 (zero pre-wipe flash)
+    // ------------------------------------------------------------------
+    const s6DuringT5 = p >= TIMELINE.t5Start && p <= TIMELINE.t5End && (isReducedMotion ? w.t5U >= 0.5 : w.t5SeamY < 100);
+    const s6Rest = p > TIMELINE.t5End;
+    const s6Visible = s6DuringT5 || s6Rest;
+
+    if (s6Visible) {
+      const t = invLerp(TIMELINE.s6Start, TIMELINE.s6End, p) * motion;
+      let clipMode = null;
+      let clipVal = 0;
+
+      dom.scene6.style.visibility = 'visible';
+      if (!isReducedMotion && s6DuringT5 && w.t5SeamY > 0) {
+        const insetT = clamp(w.t5SeamY, 0, 100);
+        dom.scene6.style.clipPath = `inset(${insetT.toFixed(3)}% 0 0 0)`;
+        clipMode = 'clipBelow';
+        clipVal = insetT;
+      } else {
+        dom.scene6.style.clipPath = 'none';
+      }
+
+      setPlaneTransform(dom.s6Scene, {
         tx: 0,
         ty: lerp(1.4, -1.4, t),
         scale: lerp(1.05, 1.11, t),
@@ -742,29 +854,29 @@
         pMulY: 0.35,
       });
 
-      setPlaneTransform(dom.s5Mid, {
+      setPlaneTransform(dom.s6Mid, {
         tx: 0,
         ty: lerp(0, 4.2, t),
         scale: lerp(1.04, 1.10, t),
-        bounds: LAYER_BOUNDS.s5Mid,
+        bounds: LAYER_BOUNDS.s6Mid,
         pMulX: -1.25,
         pMulY: -0.65,
         clipMode,
         clipVal,
       });
 
-      setPlaneTransform(dom.s5Near, {
+      setPlaneTransform(dom.s6Near, {
         tx: 0,
         ty: lerp(0, -1.8, t),
         scale: lerp(1.05, 1.13, t),
-        bounds: LAYER_BOUNDS.s5Near,
+        bounds: LAYER_BOUNDS.s6Near,
         pMulX: -2.0,
         pMulY: -0.95,
         clipMode,
         clipVal,
       });
     } else {
-      hideContainer(dom.scene5, [dom.s5Scene, dom.s5Mid, dom.s5Near]);
+      hideContainer(dom.scene6, [dom.s6Scene, dom.s6Mid, dom.s6Near]);
     }
 
     // ------------------------------------------------------------------
@@ -784,9 +896,13 @@
     const dy4 = lerp(18, -14, invLerp(TIMELINE.s4Start, TIMELINE.s4End, p));
     updateBeat(dom.copy4, op4, dy4);
 
-    const op5 = beatOpacity(p, TIMELINE.s5Start, TIMELINE.s5End, true);
-    const dy5 = lerp(16, 0, invLerp(TIMELINE.s5Start, TIMELINE.s5Start + 0.05, p));
+    const op5 = beatOpacity(p, TIMELINE.s5Start, TIMELINE.s5End, false);
+    const dy5 = lerp(18, -14, invLerp(TIMELINE.s5Start, TIMELINE.s5End, p));
     updateBeat(dom.copy5, op5, dy5);
+
+    const op6 = beatOpacity(p, TIMELINE.s6Start, TIMELINE.s6End, true);
+    const dy6 = lerp(16, 0, invLerp(TIMELINE.s6Start, TIMELINE.s6Start + 0.045, p));
+    updateBeat(dom.copy6, op6, dy6);
 
     window.__STAGE_DEBUG__ = {
       p: Number(p.toFixed(4)),
@@ -860,7 +976,10 @@
       if (sectionId) {
         const target = document.getElementById(sectionId);
         if (target) {
-          requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }));
+          requestAnimationFrame(() => target.scrollIntoView({
+            behavior: (isReducedMotion || IS_SCREENSHOT) ? 'auto' : 'smooth',
+            block: 'start',
+          }));
         }
       } else {
         dom.dossierScroll.scrollTop = 0;
@@ -955,7 +1074,9 @@
       dom.t3Beam,
       dom.s4Scene, dom.s4Mid, dom.s4Near,
       dom.t4Pier,
-      dom.s5Scene, dom.s5Mid, dom.s5Near,
+      dom.s5FanScene, dom.s5FanMid, dom.s5FanNear,
+      dom.t5Lintel,
+      dom.s6Scene, dom.s6Mid, dom.s6Near,
     ];
     let idx = 0;
     const step = () => {

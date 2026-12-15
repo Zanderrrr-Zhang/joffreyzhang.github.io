@@ -126,7 +126,7 @@ html.is-screenshot .stage-loader {
 }
 
 /* ==========================================================================
-   Minimal Bar-Free Corner Header (hidden at p = 0, revealed once p > 0.04)
+   Minimal Bar-Free Corner Header (hidden at p = 0, revealed once p > 0.035)
    ========================================================================== */
 
 .site-header {
@@ -253,6 +253,8 @@ html.is-screenshot .stage-loader {
 .wipe-t3 { z-index: 45; }
 .scene-5 { z-index: 50; }
 .wipe-t4 { z-index: 55; }
+.scene-6 { z-index: 60; }
+.wipe-t5 { z-index: 65; }
 
 .plane {
   position: absolute;
@@ -371,7 +373,7 @@ html.is-screenshot .grain-svg {
 }
 
 /* ==========================================================================
-   Viewport-Aligned Story Copy Overlay (Scenes 2, 3, 4, 5)
+   Viewport-Aligned Story Copy Overlay (Scenes 2, 3, 4, 5, 6)
    ========================================================================== */
 
 .copy-stage {
@@ -405,7 +407,7 @@ html.is-screenshot .grain-svg {
 }
 
 .beat-s4 {
-  top: clamp(5.1rem, 14.5dvh, 9.2rem);
+  top: clamp(4.8rem, 13.4dvh, 8.8rem);
 }
 
 .beat-right {
@@ -415,12 +417,16 @@ html.is-screenshot .grain-svg {
   text-align: left;
 }
 
+.beat-s5 {
+  top: clamp(4.6rem, 12.2dvh, 8rem);
+}
+
 .beat-finale {
-  top: clamp(4.8rem, 13.5dvh, 8.6rem);
+  top: clamp(4.6rem, 12.8dvh, 8.2rem);
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: min(44rem, 86vw);
-  max-width: min(44rem, 86vw);
+  width: min(50rem, 88vw);
+  max-width: min(50rem, 88vw);
   text-align: center;
 }
 
@@ -438,6 +444,8 @@ html.is-screenshot .grain-svg {
 }
 
 .beat-headline-finale {
+  max-width: 44rem;
+  margin-inline: auto;
   font-size: clamp(2.1rem, min(4.1vw, 6.1dvh), 4.1rem);
   margin-bottom: clamp(0.75rem, 1.6dvh, 1.2rem);
 }
@@ -453,7 +461,7 @@ html.is-screenshot .grain-svg {
 }
 
 .beat-body-finale {
-  max-width: 36rem;
+  max-width: 38rem;
   margin-inline: auto;
 }
 
@@ -467,6 +475,11 @@ html.is-screenshot .grain-svg {
 
 .beat-actions-center {
   justify-content: center;
+  gap: 0.65rem;
+}
+
+.beat-actions-center .cta-btn {
+  padding: clamp(0.64rem, 1.15dvh, 0.82rem) clamp(1.05rem, 1.45vw, 1.38rem);
 }
 
 .cta-btn {
@@ -551,13 +564,13 @@ html.is-screenshot .grain-svg {
 }
 
 /* ==========================================================================
-   Scroll Spacer Track (~900vh)
+   Scroll Spacer Track (~1050vh)
    ========================================================================== */
 
 .scroll-track {
   position: relative;
   width: 100%;
-  height: 920vh;
+  height: 1050vh;
   pointer-events: none;
 }
 
@@ -990,8 +1003,20 @@ html.is-screenshot .grain-svg {
   border-radius: 3px;
 }
 
+.cinema-card-journal {
+  align-items: flex-start;
+  background: rgba(229, 166, 89, 0.08);
+  border-color: rgba(229, 166, 89, 0.38);
+}
+
+.cinema-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .cinema-card h4 {
-  margin: 0 0 0.3rem;
+  margin: 0;
   font-size: 1rem;
   color: var(--ink);
 }
@@ -1000,11 +1025,114 @@ html.is-screenshot .grain-svg {
   margin: 0;
   font-size: 0.88rem;
   color: var(--ink-soft);
-  line-height: 1.55;
+  line-height: 1.58;
+}
+
+.archive-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.archive-stats span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 2px;
+  background: rgba(17, 19, 25, 0.72);
+  border: 1px solid rgba(229, 166, 89, 0.34);
+  color: var(--amber);
+}
+
+.cinema-card .archive-footnote {
+  font-style: italic;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
 }
 
 .cinema-card .cta-btn {
   flex-shrink: 0;
+}
+
+.teams-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.2rem;
+  background: rgba(17, 19, 25, 0.58);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.teams-head h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.teams-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.team-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.team-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  border-radius: 1px;
+  flex-shrink: 0;
+  border: 1px solid rgba(242, 235, 224, 0.18);
+}
+
+.swatch-taishan {
+  background: #d96b27;
+}
+
+.swatch-milan {
+  background: linear-gradient(90deg, #9e2a2b 0% 50%, #1b1d24 50% 100%);
+}
+
+.swatch-lakers {
+  background: linear-gradient(90deg, #5c3a7a 0% 50%, #d4a24c 50% 100%);
+}
+
+.team-card h5 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.team-card p {
+  margin: 0.12rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--ink-soft);
 }
 
 /* Contact Modal */
@@ -1113,7 +1241,8 @@ html.is-screenshot .grain-svg {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .edu-grid {
+  .edu-grid,
+  .teams-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1173,7 +1302,8 @@ html.is-screenshot .grain-svg {
 
   .beat-left,
   .beat-s4,
-  .beat-right {
+  .beat-right,
+  .beat-s5 {
     top: 13dvh;
     text-align: left;
   }

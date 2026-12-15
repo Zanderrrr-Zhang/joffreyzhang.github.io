@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zheng Zhang - AI Systems Engineer</title>
-  <meta name="description" content="Zheng Zhang - AI Systems Engineer building real-time multimodal agent systems, trustworthy autonomous driving simulation, and illustrated cinema notes.">
+  <meta name="description" content="Zheng Zhang - AI Systems Engineer building real-time multimodal agent systems, trustworthy autonomous driving simulation, and a 960-film cinema archive.">
   <meta property="og:title" content="Zheng Zhang - AI Systems Engineer">
-  <meta property="og:description" content="Multimodal AI systems, trustworthy autonomous driving simulation, and cinema notes.">
+  <meta property="og:description" content="Multimodal AI systems, trustworthy autonomous driving simulation, match nights, and a 960-film cinema archive.">
   <meta property="og:image" content="figures/profile.jpg">
   <script>
     (function () {
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,100,1;1,9..144,300..500,100,1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&text=%E5%BC%A0%E6%94%BF%E7%94%B5%E5%BD%B1%E5%B7%A8%E8%BE%A9&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&text=%E5%BC%A0%E6%94%BF%E7%94%B5%E5%BD%B1%E5%B7%A8%E8%BE%A9%E8%A7%82%E6%89%8B%E5%86%8C&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <!-- Minimal bar-free corner header: hidden at p = 0, revealed smoothly once p > 0.04 -->
+  <!-- Minimal bar-free corner header: hidden at p = 0, revealed smoothly once p > 0.035 -->
   <header class="site-header" id="site-header" inert>
     <a href="#top" class="brand-mark" id="brand-home" data-qa-label="Header brand: Zheng Zhang">Zheng Zhang</a>
     <div class="header-actions">
@@ -46,7 +46,7 @@
   <!-- Fixed 2.5D parallax stage with shared 16:9 overscan canvas -->
   <div class="stage-viewport" id="top" aria-hidden="false">
     <div class="stage-canvas" id="stage-canvas">
-      <!-- SCENE 1: Opening Cover (p = 0.00 .. 0.16) -->
+      <!-- SCENE 1: Opening Cover (p = 0.00 .. 0.13) -->
       <div class="scene-layer scene-1" id="scene-1">
         <img id="s1-scene" class="plane plane-scene" src="assets/layers/s1-scene-3840.webp" alt="Nocturnal classic cinema hall with warm projection beam" fetchpriority="high">
         <div class="cover-title-layer" id="cover-title-layer">
@@ -59,53 +59,65 @@
         </div>
       </div>
 
-      <!-- SCENE 2: Live Vision & Engineering (p = 0.22 .. 0.38) -->
+      <!-- SCENE 2: Live Vision & Engineering (p = 0.18 .. 0.30) -->
       <div class="scene-layer scene-2" id="scene-2">
         <img id="s2-scene" class="plane plane-scene" src="assets/layers/s2-scene-3840.webp" alt="Nocturnal broadcast control room overlooking a floodlit sports stadium">
         <img id="s2-mid" class="plane plane-mid" src="assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true">
         <img id="s2-near" class="plane plane-near" src="assets/layers/s2-near-3840.webp" alt="" aria-hidden="true">
       </div>
 
-      <!-- TRANSITION 1: Parting Velvet Curtains (p = 0.16 .. 0.22) -->
+      <!-- TRANSITION 1: Parting Velvet Curtains (p = 0.13 .. 0.18) -->
       <div class="wipe-layer wipe-t1" id="wipe-t1" aria-hidden="true">
         <img id="t1-left" class="plane wipe-plane wipe-curtain-left" src="assets/layers/t1-curtain-left-3840.webp" alt="">
         <img id="t1-right" class="plane wipe-plane wipe-curtain-right" src="assets/layers/t1-curtain-right-3840.webp" alt="">
       </div>
 
-      <!-- SCENE 3: Real2Sim2Real & Research (p = 0.44 .. 0.60) -->
+      <!-- SCENE 3: Real2Sim2Real & Research (p = 0.35 .. 0.47) -->
       <div class="scene-layer scene-3" id="scene-3">
         <img id="s3-scene" class="plane plane-scene" src="assets/layers/s3-scene-3840.webp" alt="Rain-slick nocturnal Tokyo expressway receding under amber lamps">
         <img id="s3-mid" class="plane plane-mid" src="assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true">
         <img id="s3-near" class="plane plane-near" src="assets/layers/s3-near-3840.webp" alt="" aria-hidden="true">
       </div>
 
-      <!-- TRANSITION 2: Lateral Concrete Pier Wipe (p = 0.38 .. 0.44) -->
+      <!-- TRANSITION 2: Lateral Concrete Pier Wipe (p = 0.30 .. 0.35) -->
       <div class="wipe-layer wipe-t2" id="wipe-t2" aria-hidden="true">
         <img id="t2-column" class="plane wipe-plane" src="assets/layers/t2-column-3840.webp" alt="">
       </div>
 
-      <!-- SCENE 4: 35mm Editing Suite & Dianying Jubian (p = 0.66 .. 0.82) -->
+      <!-- SCENE 4: 35mm Editing Suite & Cinephile Archive (p = 0.52 .. 0.64) -->
       <div class="scene-layer scene-4" id="scene-4">
         <img id="s4-scene" class="plane plane-scene" src="assets/layers/s4-scene-3840.webp" alt="Intimate nocturnal 35mm film editing suite lit by a warm desk lamp">
         <img id="s4-mid" class="plane plane-mid" src="assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true">
         <img id="s4-near" class="plane plane-near" src="assets/layers/s4-near-3840.webp" alt="" aria-hidden="true">
       </div>
 
-      <!-- TRANSITION 3: Vertical Tilt Beam Wipe (p = 0.60 .. 0.66) -->
+      <!-- TRANSITION 3: Vertical Film-Gate Beam Wipe (p = 0.47 .. 0.52) -->
       <div class="wipe-layer wipe-t3" id="wipe-t3" aria-hidden="true">
         <img id="t3-beam" class="plane wipe-plane" src="assets/layers/t3-beam-3840.webp" alt="">
       </div>
 
-      <!-- SCENE 5: Midnight Rooftop Credits & Contact (p = 0.88 .. 1.00) -->
+      <!-- SCENE 5: Match Nights & Team Colors (p = 0.69 .. 0.81) -->
       <div class="scene-layer scene-5" id="scene-5">
-        <img id="s5-scene" class="plane plane-scene" src="assets/layers/s5-scene-3840.webp" alt="Nocturnal high rooftop overlooking distant Beijing and Hong Kong city lights">
-        <img id="s5-mid" class="plane plane-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true">
-        <img id="s5-near" class="plane plane-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true">
+        <img id="s5-fan-scene" class="plane plane-scene" src="assets/layers/s5-fan-scene-3840.webp" alt="Nocturnal study with walnut bookcase, warm tungsten floor lamp, rain-streaked window, and leather armchair with red-black scarf">
+        <img id="s5-fan-mid" class="plane plane-mid" src="assets/layers/s5-fan-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s5-fan-near" class="plane plane-near" src="assets/layers/s5-fan-near-3840.webp" alt="" aria-hidden="true">
       </div>
 
-      <!-- TRANSITION 4: Lateral Mahogany Pier Wipe (p = 0.82 .. 0.88) -->
+      <!-- TRANSITION 4: Lateral Mahogany Pier Wipe (p = 0.64 .. 0.69) -->
       <div class="wipe-layer wipe-t4" id="wipe-t4" aria-hidden="true">
         <img id="t4-pier" class="plane wipe-plane" src="assets/layers/t4-pier-3840.webp" alt="">
+      </div>
+
+      <!-- SCENE 6: Midnight Rooftop Finale (p = 0.86 .. 1.00) -->
+      <div class="scene-layer scene-6" id="scene-6">
+        <img id="s6-scene" class="plane plane-scene" src="assets/layers/s5-scene-3840.webp" alt="Nocturnal high rooftop overlooking distant Beijing and Hong Kong city lights">
+        <img id="s6-mid" class="plane plane-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s6-near" class="plane plane-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true">
+      </div>
+
+      <!-- TRANSITION 5: Vertical Terrace Lintel Wipe (p = 0.81 .. 0.86) -->
+      <div class="wipe-layer wipe-t5" id="wipe-t5" aria-hidden="true">
+        <img id="t5-lintel" class="plane wipe-plane" src="assets/layers/t5-lintel-3840.webp" alt="">
       </div>
     </div>
 
@@ -122,7 +134,7 @@
     </div>
   </div>
 
-  <!-- Viewport-aligned story copy beats for Scenes 2, 3, 4, and 5 -->
+  <!-- Viewport-aligned story copy beats for Scenes 2, 3, 4, 5, and 6 -->
   <main class="copy-stage" id="copy-stage">
     <!-- Scene 2: Live Vision & Engineering (Upper-Left Pocket) -->
     <section class="story-beat beat-left" id="copy-2" aria-labelledby="h-s2" inert>
@@ -143,28 +155,39 @@
       </div>
     </section>
 
-    <!-- Scene 4: 35mm Editing Suite & Dianying Jubian (Left Pocket) -->
+    <!-- Scene 4: 35mm Editing Suite & Cinephile Archive (Left Pocket) -->
     <section class="story-beat beat-left beat-s4" id="copy-4" aria-labelledby="h-s4" inert>
-      <h2 class="beat-headline" id="h-s4" data-qa-label="Scene 4 headline">Twenty-four nights of cinema notes</h2>
-      <p class="beat-body" data-qa-label="Scene 4 body">Off the clock I watch films and listen to long debates about how they are made. I built an illustrated reading archive for the Chinese film podcast Dianying Jubian, covering 24 deep-dive episodes from Edward Yang and Wong Kar-wai to David Lynch and Ang Lee.</p>
+      <h2 class="beat-headline" id="h-s4" data-qa-label="Scene 4 headline">Nine hundred sixty films and counting</h2>
+      <p class="beat-body" data-qa-label="Scene 4 body">Since 2019 I have logged 960 films across 400 directors, from Hitchcock, Rohmer, and Woody Allen to Hou Hsiao-hsien, Wong Kar-wai, and David Lynch. Alongside my film journal, I built 24 illustrated reading guides for the cinema podcast Dianying Jubian.</p>
       <div class="beat-actions">
-        <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 4 link: Open Dianying Jubian">Open Dianying Jubian</a>
+        <a class="cta-btn cta-crimson" href="cinema/" target="_blank" rel="noopener" data-qa-label="Scene 4 link: Open Film Journal">Open Film Journal</a>
+        <a class="cta-btn cta-secondary" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 4 link: Open Dianying Jubian">Open Dianying Jubian</a>
       </div>
     </section>
 
-    <!-- Scene 5: Midnight Rooftop Credits & Contact (Centered in Open Night Sky) -->
-    <section class="story-beat beat-finale" id="copy-5" aria-labelledby="h-s5" inert>
-      <h2 class="beat-headline beat-headline-finale" id="h-s5" data-qa-label="Scene 5 headline">Let's make something worth watching</h2>
-      <p class="beat-body beat-body-finale" data-qa-label="Scene 5 body">Based between Beijing and Hong Kong. Always glad to talk about multimodal AI systems, trustworthy autonomous driving, or great cinema.</p>
+    <!-- Scene 5: Match Nights & Team Colors (Right Pocket) -->
+    <section class="story-beat beat-right beat-s5" id="copy-5" aria-labelledby="h-s5" inert>
+      <h2 class="beat-headline" id="h-s5" data-qa-label="Scene 5 headline">Orange, red-black, and purple-gold</h2>
+      <p class="beat-body" data-qa-label="Scene 5 body">Away from code and cinema, match nights belong to three colors: Shandong Taishan in orange, AC Milan in red and black (yes, the 13 in my links is for Nesta), and the Los Angeles Lakers in purple and gold. Watching games the way I watch films is half the reason I build live sports AI.</p>
+      <div class="beat-actions">
+        <button type="button" class="cta-btn cta-primary" data-open-dialog="dossier" data-section="dossier-cinema" data-qa-label="Scene 5 button: Cinema and match nights">Cinema and match nights</button>
+      </div>
+    </section>
+
+    <!-- Scene 6: Midnight Rooftop Finale (Centered in Open Night Sky) -->
+    <section class="story-beat beat-finale" id="copy-6" aria-labelledby="h-s6" inert>
+      <h2 class="beat-headline beat-headline-finale" id="h-s6" data-qa-label="Scene 6 headline">Let's make something worth watching</h2>
+      <p class="beat-body beat-body-finale" data-qa-label="Scene 6 body">Based between Beijing and Hong Kong. Always glad to talk about multimodal AI systems, trustworthy autonomous driving, match nights, or great cinema.</p>
       <div class="beat-actions beat-actions-center">
-        <a class="cta-btn cta-primary" href="mailto:zhangznesta@gmail.com" data-qa-label="Scene 5 link: Email Zheng">Email Zheng</a>
-        <button type="button" class="cta-btn cta-secondary" data-open-dialog="dossier" data-qa-label="Scene 5 button: Full CV and Dossier">Full CV and Dossier</button>
-        <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 5 link: Dianying Jubian">Dianying Jubian</a>
+        <a class="cta-btn cta-primary" href="mailto:zhangznesta@gmail.com" data-qa-label="Scene 6 link: Email Zheng">Email Zheng</a>
+        <button type="button" class="cta-btn cta-secondary" data-open-dialog="dossier" data-qa-label="Scene 6 button: Full CV and Dossier">Full CV and Dossier</button>
+        <a class="cta-btn cta-crimson" href="cinema/" target="_blank" rel="noopener" data-qa-label="Scene 6 link: Film Journal">Film Journal</a>
+        <a class="cta-btn cta-secondary" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 6 link: Dianying Jubian">Dianying Jubian</a>
       </div>
       <div class="finale-links">
-        <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener" data-qa-label="Scene 5 link: GitHub">GitHub</a>
-        <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener" data-qa-label="Scene 5 link: LinkedIn">LinkedIn</a>
-        <span class="finale-motto" data-qa-label="Scene 5 motto">Valar Morghulis, Valar Dohaeris</span>
+        <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener" data-qa-label="Scene 6 link: GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener" data-qa-label="Scene 6 link: LinkedIn">LinkedIn</a>
+        <span class="finale-motto" data-qa-label="Scene 6 motto">Valar Morghulis, Valar Dohaeris</span>
       </div>
     </section>
   </main>
@@ -193,17 +216,18 @@
         <a href="#dossier-education">Education</a>
         <a href="#dossier-honors">Honors</a>
         <a href="#dossier-skills">Skills</a>
-        <a href="#dossier-cinema">Cinema Archive</a>
+        <a href="#dossier-cinema">Cinema and Match Nights</a>
       </nav>
 
       <div class="dialog-body" id="dossier-scroll">
         <section class="dossier-intro">
-          <p>AI systems engineer focused on taking multimodal agent architectures from zero to production. Currently building real-time sports broadcast agents at KNQ Technology, collaborating with Prof. Lei Ma's M-Lab at the University of Tokyo on Real2Sim2Real autonomous driving safety, and maintaining an illustrated archive for the cinema podcast <span class="cn-serif">电影巨辩</span>.</p>
+          <p>AI systems engineer focused on taking multimodal agent architectures from zero to production. Currently building real-time sports broadcast agents at KNQ Technology, collaborating with Prof. Lei Ma's M-Lab at the University of Tokyo on Real2Sim2Real autonomous driving safety, and maintaining a 960-film journal (<span class="cn-serif">观影手册</span>) alongside an illustrated archive for the cinema podcast <span class="cn-serif">电影巨辩</span>.</p>
           <div class="dossier-quick-links">
             <a href="mailto:zhangznesta@gmail.com">zhangznesta@gmail.com</a>
             <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">IEEE TSE Paper</a>
+            <a href="cinema/" target="_blank" rel="noopener">Film Journal</a>
           </div>
         </section>
 
@@ -445,15 +469,65 @@
           </dl>
         </section>
 
-        <!-- Cinema Archive -->
+        <!-- Cinema and Match Nights -->
         <section class="dossier-section" id="dossier-cinema">
-          <h3 class="dossier-heading">Cinema Reading Archive</h3>
+          <h3 class="dossier-heading">Cinema and Match Nights</h3>
+
+          <div class="cinema-card cinema-card-journal">
+            <div class="cinema-card-copy">
+              <h4>Cahier du Spectateur (<span class="cn-serif">观影手册</span>) - 960 Films Archive</h4>
+              <div class="archive-stats">
+                <span>960 films</span>
+                <span>400 directors</span>
+                <span>168 reviews</span>
+                <span>4.35 avg</span>
+                <span>2019-2026</span>
+              </div>
+              <p>Seven years of film logging spanning French New Wave, Hong Kong Golden Age, Taiwan New Cinema, Japanese Auteurs, Italian Masters, Mainland 6th Gen, New Hollywood, and the Silent Era. Most-watched auteurs include Hitchcock (20), Godard (16), Rohmer (16), Woody Allen (15), Kurosawa (15), Varda (14), Johnnie To (13), Kubrick (13), Hou Hsiao-hsien (12), Bergman (12), Wong Kar-wai (11), Scorsese (11), David Lynch (10), and Jia Zhangke (10).</p>
+              <p class="archive-footnote">Across 960 logged titles, only one ever earned a single star: Game of Thrones Season 8 (even while keeping the motto Valar Morghulis, Valar Dohaeris).</p>
+            </div>
+            <a class="cta-btn cta-primary" href="cinema/" target="_blank" rel="noopener">Open Film Journal</a>
+          </div>
+
           <div class="cinema-card">
-            <div>
+            <div class="cinema-card-copy">
               <h4>Dianying Jubian (<span class="cn-serif">电影巨辩</span>) - Podcast Notes</h4>
               <p>An illustrated reading companion covering 24 deep-dive episodes on East Asian and world cinema, from Edward Yang and Wong Kar-wai to David Lynch and Ang Lee.</p>
             </div>
             <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener">Open Archive</a>
+          </div>
+
+          <div class="teams-block">
+            <div class="teams-head">
+              <h4>Match Nights</h4>
+              <p>Three teams followed across time zones, and half the reason I build live sports broadcast AI.</p>
+            </div>
+            <div class="teams-grid">
+              <article class="team-card">
+                <div class="team-title-row">
+                  <span class="team-swatch swatch-taishan" aria-hidden="true"></span>
+                  <h5>Shandong Taishan</h5>
+                </div>
+                <span class="mono-meta">Orange - Chinese Super League</span>
+                <p>Home-province orange nights and lifelong Jinan roots.</p>
+              </article>
+              <article class="team-card">
+                <div class="team-title-row">
+                  <span class="team-swatch swatch-milan" aria-hidden="true"></span>
+                  <h5>AC Milan</h5>
+                </div>
+                <span class="mono-meta">Red and Black - #13 Nesta</span>
+                <p>Rossoneri stripes, and yes, the 13 in my links is for Alessandro Nesta.</p>
+              </article>
+              <article class="team-card">
+                <div class="team-title-row">
+                  <span class="team-swatch swatch-lakers" aria-hidden="true"></span>
+                  <h5>Los Angeles Lakers</h5>
+                </div>
+                <span class="mono-meta">Purple and Gold - NBA</span>
+                <p>Late-night tip-offs, buzzer-beaters, and playoff runs.</p>
+              </article>
+            </div>
           </div>
         </section>
       </div>
@@ -472,7 +546,7 @@
       </div>
 
       <div class="dialog-body contact-body">
-        <p class="contact-lead">Always glad to connect about multimodal AI engineering, trustworthy autonomous driving simulation, or great films.</p>
+        <p class="contact-lead">Always glad to connect about multimodal AI engineering, trustworthy autonomous driving simulation, match nights, or great films.</p>
 
         <div class="contact-email-box">
           <div>
@@ -494,6 +568,10 @@
           <a class="contact-row" href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">
             <span>IEEE TSE Publication</span>
             <span class="mono-meta">CosFormer (2025)</span>
+          </a>
+          <a class="contact-row" href="cinema/" target="_blank" rel="noopener">
+            <span>Film Journal (<span class="cn-serif">观影手册</span>)</span>
+            <span class="mono-meta">960 Films</span>
           </a>
           <a class="contact-row" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener">
             <span>Dianying Jubian (<span class="cn-serif">电影巨辩</span>)</span>
