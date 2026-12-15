@@ -4,68 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a static HTML/CSS/JavaScript academic portfolio website hosted on GitHub Pages at `joffreyzhang.github.io`. The site showcases Zheng Zhang's academic background, research interests, publications, and provides contact information for PhD applications.
+Static HTML/CSS/JavaScript personal homepage hosted on GitHub Pages at `joffreyzhang.github.io`, designed as a scroll-driven 4K multi-plane 2.5D parallax cinema journey for Zheng Zhang (AI Systems Engineer and trustworthy AI researcher).
 
 ## File Structure
 
 ```
 .
-├── index.html          # Main page with all content sections (About, Experience, Projects, Research, Publications, Education, Hobbies)
-├── script.js           # Client-side JavaScript for theme toggle, active nav, spotlight, and reveal animations
-├── style.css           # Responsive styling with CSS custom properties for light/dark theming
-├── figures/            # Directory containing images/assets (photos, diagrams, etc.)
-├── dianyingjubian/     # Hosted static build of the 电影巨辩 podcast notes site (linked from Hobbies)
-├── .nojekyll           # Disables Jekyll processing on GitHub Pages (preserves dotfiles & static files)
-├── README.md           # Minimal project description
-└── .git/               # Git repository
+├── index.html          # 5-scene fixed 2.5D stage, story beats, and native Dossier/Contact <dialog> modals
+├── style.css           # Obsidian-indigo & warm cream cinema styling, shared 16:9 overscan canvas, height-aware typography
+├── script.js           # Scroll-driven parallax, one-way/curtain wipes, <=6 active 4K layer culling, and QA hooks
+├── assets/layers/      # 4K (3840x2160) WebP scene plates, RGBA midground/near-lens planes, and transition wipes
+├── figures/            # Profile portrait and supporting figures
+├── dianyingjubian/     # Hosted static build of the Dianying Jubian (电影巨辩) podcast reading archive
+├── .nojekyll           # Disables Jekyll processing on GitHub Pages
+└── README.md           # Repository summary
 ```
 
 ## Key Technical Details
 
-### Technologies
-- **HTML5** — Semantic markup with proper meta tags (charset, viewport, description)
-- **CSS3** — Custom properties (CSS variables) for theming, flexbox/grid layouts, responsive design
-- **Vanilla JavaScript** — No frameworks; implements:
-  - Smooth anchor link scrolling with offset for sticky navbar
-  - Navbar scroll effects (shadow changes on scroll)
-  - Intersection Observer for fade-in animations on elements as they scroll into view
+### Stage & Motion Architecture
+- Fixed viewport stage (`position: fixed; inset: 0`) over a `920vh` scroll spacer (`.scroll-track`) driving reversible scroll progress `p` in `[0, 1]`.
+- Shared `16:9` cover-sized overscan canvas (`.stage-canvas`, `~8%` overscan) aligns `z-scene`, `z-mid`, `z-near`, and transition wipes identically across `1440x900`, `1366x768`, and mobile viewports.
+- Scene 1 features a monumental Z-sandwiched cover title (`ZHENG ZHANG`) between `s1-scene` and `s1-mid` with top chrome hidden at `p = 0` and a minimal bar-free corner header revealed once `p > 0.04`.
+- Native `<dialog>` modals (`#dossier-dialog` and `#contact-dialog`) hold the complete CV (mirrored from `Zhang_Zheng_CV.tex`) and contact links.
+- Deterministic QA hooks supported via URL params: `?p=<0..1>`, `?screenshot=1`, and `?reducedMotion=1` (plus `prefers-reduced-motion: reduce`).
 
-### Layout & Styling System
-- Two-column layout: sticky left sidebar (name, tagline, section nav, socials) + scrolling right content. Collapses to one column below 1024px.
-- Sections: About, Experience, Projects, Research, Publications, Education (+ Honors / Skills), Hobbies (side projects, e.g. the 电影巨辩 podcast notes).
-- CSS custom properties in `:root` (light) and `[data-theme="dark"]` (dark). Accent: burnt orange `#c2410c` / `#fb923c`.
-- Fonts (Google Fonts): Fraunces (serif headings), Inter (body), JetBrains Mono (labels/dates), Noto Serif SC (subset, for 张政).
-- Icons: inline SVG sprite at the top of `<body>` (`<use href="#i-...">`) — no icon font dependency.
-
-### JavaScript (`script.js`)
-- Theme toggle persisted in `localStorage` (initial theme set by inline script in `<head>` to avoid flash)
-- Active sidebar link on scroll, reveal-on-scroll animations, cursor spotlight (desktop only)
-
-### Content source
-- Content mirrors the latest CV (`Zhang_Zheng_CV.tex`).
-
-## Development
-
-Since this is a static site, there are **no build steps, no package manager, and no test suite**:
-
-1. **Edit content**: Modify HTML structure in `index.html`, update text/links as needed
-2. **Adjust styling**: Edit `style.css` directly; CSS variables at the top make theming and spacing adjustments easy
-3. **Add interactivity**: Add or modify event listeners in `script.js`
-4. **Testing**: Open `index.html` in a browser to verify changes locally
-
-### Common Tasks
-
-- **Update social links**: Edit `<a>` tags in the hero-links section in `index.html` (lines 22–25)
-- **Add a new section**: Add a new `<section>` in the main container, include navigation link in navbar
-- **Change color scheme**: Modify CSS custom properties in `style.css` `:root` block
-- **Smooth scroll offset**: The offset for navbar height is set in `script.js` (line 14, currently 80px)
+### Design System
+- Palette: deep obsidian-indigo `#111319`, warm cream `#f2ebe0`, soft secondary cream `#d7cdc0`, warm tungsten amber `#e5a659`, and dark crimson velvet `#8c2f24`.
+- Fonts (Google Fonts): `Bodoni Moda` (display), `Plus Jakarta Sans` (body/UI), `JetBrains Mono` (modal dates/tags), and `Noto Serif SC` (subset for `张政电影巨辩`).
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages when changes are pushed to the `main` branch. No additional build or deployment steps are needed.
-
-## Known Quirks
-
-- The HTML file may appear to have unusual spacing when viewed in a text editor; this is a display artifact of how the file is encoded
-- The navbar scroll effect (shadow change at scroll position 100px) is a visual feedback mechanism—adjust threshold in `script.js` if needed
-- Intersection Observer animations use a 0.1 threshold; elements fade in as they become 10% visible
+Pure static bundle with zero build steps or runtime API calls; GitHub Pages publishes directly from the repository root.

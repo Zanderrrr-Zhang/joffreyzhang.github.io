@@ -1,316 +1,514 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zheng (Zander) Zhang — AI Systems Engineer</title>
-    <meta name="description" content="Zheng (Zander) Zhang — AI Systems Engineer building real-time multimodal agent systems, and researcher in trustworthy AI and software engineering.">
-    <meta property="og:title" content="Zheng (Zander) Zhang">
-    <meta property="og:description" content="AI Systems Engineer · Multimodal agents · Trustworthy AI & Software Engineering">
-    <meta property="og:image" content="figures/profile.jpg">
-    <script>
-        (function () {
-            var t = localStorage.getItem('theme');
-            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E5%BC%A0%E6%94%BF%E5%BD%B1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zheng Zhang - AI Systems Engineer</title>
+  <meta name="description" content="Zheng Zhang - AI Systems Engineer building real-time multimodal agent systems, trustworthy autonomous driving simulation, and illustrated cinema notes.">
+  <meta property="og:title" content="Zheng Zhang - AI Systems Engineer">
+  <meta property="og:description" content="Multimodal AI systems, trustworthy autonomous driving simulation, and cinema notes.">
+  <meta property="og:image" content="figures/profile.jpg">
+  <script>
+    (function () {
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get('screenshot') === '1') {
+        document.documentElement.classList.add('is-screenshot');
+      }
+      if (sp.get('reducedMotion') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-reduced-motion');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&text=%E5%BC%A0%E6%94%BF%E7%94%B5%E5%BD%B1%E5%B7%A8%E8%BE%A9&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Icon sprite (Lucide / Simple Icons) -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
-        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></symbol>
-        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-        <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
-        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
-    </svg>
-    <div class="spotlight" aria-hidden="true"></div>
+  <!-- Boot loader gated strictly on Scene 1 images; hidden immediately in ?screenshot=1 -->
+  <div id="stage-loader" class="stage-loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-mark">ZHENG ZHANG</span>
+      <span class="loader-rule" aria-hidden="true"></span>
+    </div>
+  </div>
 
-    <div class="layout">
+  <!-- Minimal bar-free corner header: hidden at p = 0, revealed smoothly once p > 0.04 -->
+  <header class="site-header" id="site-header" inert>
+    <a href="#top" class="brand-mark" id="brand-home" data-qa-label="Header brand: ZHENG ZHANG">ZHENG ZHANG</a>
+    <div class="header-actions">
+      <button type="button" class="hdr-btn hdr-btn-ghost" data-open-dialog="dossier" data-qa-label="Header button: Dossier">Dossier</button>
+      <button type="button" class="hdr-btn hdr-btn-accent" data-open-dialog="contact" data-qa-label="Header button: Contact">Contact</button>
+    </div>
+  </header>
 
-        <!-- ============ SIDEBAR ============ -->
-        <header class="sidebar">
-            <div class="side-top">
-                <div class="id-row">
-                    <span class="avatar"><img src="figures/profile.jpg" alt="Zheng Zhang"></span>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <svg class="ic tt-moon"><use href="#i-moon"/></svg><svg class="ic tt-sun"><use href="#i-sun"/></svg>
-                    </button>
-                </div>
+  <!-- Fixed 2.5D parallax stage with shared 16:9 overscan canvas -->
+  <div class="stage-viewport" id="top" aria-hidden="false">
+    <div class="stage-canvas" id="stage-canvas">
+      <!-- SCENE 1: Opening Cover (p = 0.00 .. 0.16) -->
+      <div class="scene-layer scene-1" id="scene-1">
+        <img id="s1-scene" class="plane plane-scene" src="assets/layers/s1-scene-3840.webp" alt="Nocturnal classic cinema hall with warm projection beam" fetchpriority="high">
+        <div class="cover-title-layer" id="cover-title-layer">
+          <h1 class="cover-title" id="cover-title" data-qa-label="Cover title: ZHENG ZHANG">ZHENG ZHANG</h1>
+        </div>
+        <img id="s1-mid" class="plane plane-mid" src="assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" fetchpriority="high">
+        <img id="s1-near" class="plane plane-near" src="assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" fetchpriority="high">
+        <div class="cover-subtitle-layer" id="cover-subtitle-layer">
+          <p class="cover-subtitle" id="cover-subtitle" data-qa-label="Cover subtitle: AI Systems Engineer">AI Systems Engineer - Cinema and Software</p>
+        </div>
+      </div>
 
-                <h1 class="name">Zheng Zhang <span class="name-cn">张政</span></h1>
-                <p class="role">AI Systems Engineer <span class="at">@</span> KNQ Technology</p>
-                <p class="tagline">I build real-time multimodal agent systems, and study how to make AI-driven software <em>trustworthy</em>.</p>
+      <!-- SCENE 2: Live Vision & Engineering (p = 0.22 .. 0.38) -->
+      <div class="scene-layer scene-2" id="scene-2">
+        <img id="s2-scene" class="plane plane-scene" src="assets/layers/s2-scene-3840.webp" alt="Nocturnal broadcast control room overlooking a floodlit sports stadium">
+        <img id="s2-mid" class="plane plane-mid" src="assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s2-near" class="plane plane-near" src="assets/layers/s2-near-3840.webp" alt="" aria-hidden="true">
+      </div>
 
-                <p class="status"><span class="dot"></span>Beijing &amp; Hong Kong · Open to research collaboration</p>
+      <!-- TRANSITION 1: Parting Velvet Curtains (p = 0.16 .. 0.22) -->
+      <div class="wipe-layer wipe-t1" id="wipe-t1" aria-hidden="true">
+        <img id="t1-left" class="plane wipe-plane wipe-curtain-left" src="assets/layers/t1-curtain-left-3840.webp" alt="">
+        <img id="t1-right" class="plane wipe-plane wipe-curtain-right" src="assets/layers/t1-curtain-right-3840.webp" alt="">
+      </div>
 
-                <nav class="side-nav" aria-label="Sections">
-                    <a href="#about"><span class="ln"></span>About</a>
-                    <a href="#experience"><span class="ln"></span>Experience</a>
-                    <a href="#projects"><span class="ln"></span>Projects</a>
-                    <a href="#research"><span class="ln"></span>Research</a>
-                    <a href="#publications"><span class="ln"></span>Publications</a>
-                    <a href="#education"><span class="ln"></span>Education</a>
-                    <a href="#hobbies"><span class="ln"></span>Hobbies</a>
-                </nav>
-            </div>
+      <!-- SCENE 3: Real2Sim2Real & Research (p = 0.44 .. 0.60) -->
+      <div class="scene-layer scene-3" id="scene-3">
+        <img id="s3-scene" class="plane plane-scene" src="assets/layers/s3-scene-3840.webp" alt="Rain-slick nocturnal Tokyo expressway receding under amber lamps">
+        <img id="s3-mid" class="plane plane-mid" src="assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s3-near" class="plane plane-near" src="assets/layers/s3-near-3840.webp" alt="" aria-hidden="true">
+      </div>
 
-            <div class="socials">
-                <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-                <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-                <a href="mailto:zhangznesta@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
-                <a href="mailto:zhangznesta@gmail.com" class="mail-text">zhangznesta@gmail.com</a>
-            </div>
-        </header>
+      <!-- TRANSITION 2: Lateral Concrete Pier Wipe (p = 0.38 .. 0.44) -->
+      <div class="wipe-layer wipe-t2" id="wipe-t2" aria-hidden="true">
+        <img id="t2-column" class="plane wipe-plane" src="assets/layers/t2-column-3840.webp" alt="">
+      </div>
 
-        <!-- ============ MAIN ============ -->
-        <main class="content">
+      <!-- SCENE 4: 35mm Editing Suite & Dianying Jubian (p = 0.66 .. 0.82) -->
+      <div class="scene-layer scene-4" id="scene-4">
+        <img id="s4-scene" class="plane plane-scene" src="assets/layers/s4-scene-3840.webp" alt="Intimate nocturnal 35mm film editing suite lit by a warm desk lamp">
+        <img id="s4-mid" class="plane plane-mid" src="assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s4-near" class="plane plane-near" src="assets/layers/s4-near-3840.webp" alt="" aria-hidden="true">
+      </div>
 
-            <!-- ABOUT -->
-            <section id="about" class="sec">
-                <h2 class="sec-title"><span class="num">01</span>About</h2>
-                <div class="prose">
-                    <p>I'm an AI systems engineer who likes taking ideas from <strong>zero to production</strong>. At <a href="#experience">KNQ Technology</a>, I build multimodal agent systems for live sports — understanding the broadcast feed, recognizing in-game events, and turning them into real-time spoken commentary with LLMs and TTS.</p>
-                    <p>Before that I was CTO at <strong>Kuran Games</strong>, leading an AI-native interactive narrative platform from an early MVP to a serverless production system. I also worked on RAG and NL2SQL with LLMs at <strong>Volkswagen Group China</strong>.</p>
-                    <p>On the research side, I collaborate with <a href="https://www.malei.org/" target="_blank" rel="noopener">Prof. Lei Ma</a>'s M-Lab at the University of Tokyo on <strong>Real2Sim2Real</strong> — reconstructing real-world safety-critical traffic scenes for trustworthy autonomous-driving simulation. My earlier work spans vulnerability detection (<em>CosFormer</em>, IEEE TSE), NLP for animal communication, and AI-based testing for aerospace software.</p>
-                </div>
+      <!-- TRANSITION 3: Vertical Tilt Beam Wipe (p = 0.60 .. 0.66) -->
+      <div class="wipe-layer wipe-t3" id="wipe-t3" aria-hidden="true">
+        <img id="t3-beam" class="plane wipe-plane" src="assets/layers/t3-beam-3840.webp" alt="">
+      </div>
 
-                <dl class="now">
-                    <div><dt>Now</dt><dd>AI Systems Engineer, KNQ Technology</dd></div>
-                    <div><dt>Research</dt><dd>Real2Sim2Real · UTokyo M-Lab</dd></div>
-                    <div><dt>Interests</dt><dd>Multimodal agents · AI for SE · Trustworthy AI · NLP</dd></div>
-                    <div><dt>Daily tools</dt><dd>OpenAI Codex · Claude Code · Cursor · Antigravity</dd></div>
-                </dl>
-            </section>
+      <!-- SCENE 5: Midnight Rooftop Credits & Contact (p = 0.88 .. 1.00) -->
+      <div class="scene-layer scene-5" id="scene-5">
+        <img id="s5-scene" class="plane plane-scene" src="assets/layers/s5-scene-3840.webp" alt="Nocturnal high rooftop overlooking distant Beijing and Hong Kong city lights">
+        <img id="s5-mid" class="plane plane-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true">
+        <img id="s5-near" class="plane plane-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true">
+      </div>
 
-            <!-- EXPERIENCE -->
-            <section id="experience" class="sec">
-                <h2 class="sec-title"><span class="num">02</span>Experience</h2>
-                <ol class="list">
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Mar 2026 — Present</span>
-                            <span class="loc">Beijing · Hong Kong</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>AI Systems Engineer <span class="org">· KNQ Technology</span></h3>
-                            <ul>
-                                <li>Built a multimodal sports-agent system from 0 to 1 that understands match footage and recognizes in-game events, providing live context for commentary.</li>
-                                <li>Developed a real-time AI commentary pipeline chaining OCR scoreboard recognition, LLM commentary generation and TTS — narrating game flow and tactical analysis.</li>
-                                <li>Optimize end-to-end latency, audio–video sync and stability for live broadcasts; designed agentic workflows deployable on cloud and on-prem servers.</li>
-                                <li>Use OpenAI Codex daily for feature work, iteration, debugging and system maintenance.</li>
-                            </ul>
-                            <div class="tags"><span>Multimodal Agents</span><span>OCR</span><span>LLM</span><span>TTS</span><span>Live Streaming</span></div>
-                        </div>
-                    </li>
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Aug 2025 — Jan 2026</span>
-                            <span class="loc">Beijing</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>CTO / AI Application Engineer <span class="org">· Kuran Games</span></h3>
-                            <ul>
-                                <li>Led the full lifecycle of an AI-native interactive narrative game platform, evolving a Node.js/Express MVP into a high-performance serverless architecture.</li>
-                                <li>Built a multi-provider model adapter layer for stable, controllable generation of NPC personas and world-building metadata.</li>
-                                <li>Implemented agentic workflows and reinforcement-learning mechanisms to enrich gameplay and capture player preferences.</li>
-                            </ul>
-                            <div class="tags"><span>Serverless</span><span>Node.js</span><span>Multi-LLM</span><span>Agents</span><span>RL</span></div>
-                        </div>
-                    </li>
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Oct 2024 — Jan 2025</span>
-                            <span class="loc">Beijing</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>LLM RAG Engineer (Intern) <span class="org">· Volkswagen Group China</span></h3>
-                            <ul>
-                                <li>Built a knowledge graph from internal enterprise documents and combined it with RAG to improve LLM use of internal knowledge.</li>
-                                <li>Fine-tuned Qwen2.5 with LoRA for NL2SQL over structured data from English, German and Chinese standards documents.</li>
-                            </ul>
-                            <div class="tags"><span>RAG</span><span>Knowledge Graph</span><span>LoRA</span><span>Qwen2.5</span><span>NL2SQL</span></div>
-                        </div>
-                    </li>
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Jul — Aug 2020</span>
-                            <span class="loc">Jinan</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>Java Backend Engineer (Intern) <span class="org">· Inspur Software</span></h3>
-                            <ul>
-                                <li>Developed backend features for a government information-management system with Spring Boot, MyBatis and Vue.js.</li>
-                            </ul>
-                            <div class="tags"><span>Spring Boot</span><span>MyBatis</span><span>Vue.js</span></div>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-
-            <!-- PROJECTS -->
-            <section id="projects" class="sec">
-                <h2 class="sec-title"><span class="num">03</span>Projects</h2>
-
-                <div class="cards">
-                    <article class="card">
-                        <div class="card-icon"><svg class="ic"><use href="#i-mic"/></svg></div>
-                        <h3>Real-time AI Sports Commentary</h3>
-                        <p>Live pipeline from broadcast video to spoken play-by-play: OCR scoreboard tracking, event recognition, LLM narration and TTS, tuned for low latency and A/V sync.</p>
-                        <div class="tags"><span>Multimodal</span><span>LLM</span><span>TTS</span></div>
-                    </article>
-                    <article class="card">
-                        <div class="card-icon"><svg class="ic"><use href="#i-book"/></svg></div>
-                        <h3>AI-native Narrative Game Platform</h3>
-                        <p>Interactive storytelling where NPCs and worlds are generated on the fly — serverless backend, multi-provider LLM adapter and agentic gameplay loops.</p>
-                        <div class="tags"><span>Serverless</span><span>Agents</span><span>GenAI</span></div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- RESEARCH -->
-            <section id="research" class="sec">
-                <h2 class="sec-title"><span class="num">04</span>Research</h2>
-                <ol class="list">
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Feb 2026 — Present</span>
-                            <span class="loc">Tokyo</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>Real2Sim2Real: Trustworthy Simulation Testing for Autonomous Driving</h3>
-                            <p class="sub">Core researcher · with <a href="https://www.malei.org/" target="_blank" rel="noopener">Prof. Lei Ma</a>, M-Lab, The University of Tokyo (industry–academia collaboration)</p>
-                            <p class="goal">Reconstruct real safety-critical traffic scenarios from monocular dashcam video to narrow the sim-to-real gap and make pre-deployment ADS safety evaluation more credible.</p>
-                            <ul>
-                                <li>Designed a dashcam-to-CARLA reconstruction pipeline that recovers BEV trajectories of traffic participants from ego-view crash videos and exports simulator-executable waypoints.</li>
-                                <li>Built a three-part evaluation covering reconstruction fidelity, scenario executability and residual reality gap — testing whether real reconstructed scenarios expose more ADS violations than synthetic ones.</li>
-                                <li>Identified and quantified key limits of monocular reconstruction: scene-dependent perspective scale factors and calibration bounded by the camera's field of view.</li>
-                            </ul>
-                            <div class="tags"><span>Autonomous Driving</span><span>CARLA</span><span>Scene Reconstruction</span><span>Testing</span></div>
-                        </div>
-                    </li>
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">May — Jul 2024</span>
-                            <span class="loc">Arlington, TX</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>REU-SITE: Animal Language Processing &amp; Understanding</h3>
-                            <p class="sub">Graduate mentor · <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2349713" target="_blank" rel="noopener">NSF-funded</a> · with <a href="https://kenzhu2000.github.io/" target="_blank" rel="noopener">Prof. Kenny Q. Zhu</a>, <a href="https://uta-acl2.github.io/" target="_blank" rel="noopener">ACL² Lab</a>, UT Arlington</p>
-                            <ul>
-                                <li>Mentored undergraduates on modern NLP methods and their use in cross-species communication research.</li>
-                                <li>Developed BERT-based models to extract and classify bird-song features and phonemes.</li>
-                                <li>Contributed to a survey exploring shared patterns across animal communication systems.</li>
-                            </ul>
-                            <div class="tags"><span>Bioacoustics</span><span>NLP</span><span>BERT</span></div>
-                        </div>
-                    </li>
-                    <li class="item">
-                        <div class="item-meta">
-                            <span class="date">Sep 2022 — Mar 2024</span>
-                            <span class="loc">Beijing</span>
-                        </div>
-                        <div class="item-body">
-                            <h3>Intelligent &amp; AI-based Software Testing for Aerospace</h3>
-                            <p class="sub">Core member · with <a href="https://scholar.google.com.hk/citations?user=SiDDwsMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Qiuping Yi</a>, BUPT · partner: aerospace research institute</p>
-                            <ul>
-                                <li>Surveyed state-of-the-art testing techniques and drafted a technical roadmap tailored to aerospace software.</li>
-                                <li>Compared traditional and AI-driven testing with a focus on safety-testing mechanisms for mission-critical systems.</li>
-                            </ul>
-                            <div class="tags"><span>Software Testing</span><span>AI4SE</span><span>Safety</span></div>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-
-            <!-- PUBLICATIONS -->
-            <section id="publications" class="sec">
-                <h2 class="sec-title"><span class="num">05</span>Publications</h2>
-                <article class="pub">
-                    <div class="pub-venue"><span>TSE</span><small>2025</small></div>
-                    <div class="pub-body">
-                        <h3><a href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">CosFormer: A Code Semantic-Aware Transformer for Vulnerability Detection</a></h3>
-                        <p class="authors"><u>Zheng Zhang</u>, Qiuping Yi, Zongcheng Ji, Hongliang Liang</p>
-                        <p class="venue-full">IEEE Transactions on Software Engineering, 2025</p>
-                        <a class="pub-link" href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">IEEE Xplore <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-                    </div>
-                </article>
-            </section>
-
-            <!-- EDUCATION -->
-            <section id="education" class="sec">
-                <h2 class="sec-title"><span class="num">06</span>Education</h2>
-                <div class="edu">
-                    <div class="edu-item">
-                        <span class="date">2022 — 2025</span>
-                        <h3>M.S. Computer Science</h3>
-                        <p>Beijing University of Posts and Telecommunications</p>
-                        <p class="muted">TSIS Lab · Advisor: Qiuping Yi</p>
-                    </div>
-                    <div class="edu-item">
-                        <span class="date">2023 — 2024</span>
-                        <h3>M.S. Software Engineering</h3>
-                        <p>The University of Texas at Arlington</p>
-                        <p class="muted">ACL² Lab · Advisor: Kenny Q. Zhu</p>
-                    </div>
-                    <div class="edu-item">
-                        <span class="date">2018 — 2022</span>
-                        <h3>B.S. Intelligence Science &amp; Technology</h3>
-                        <p>University of Science and Technology Beijing</p>
-                    </div>
-                </div>
-
-                <div class="split">
-                    <div>
-                        <h4 class="mini-title">Honors</h4>
-                        <ul class="plain">
-                            <li><span>First-Class Graduate Scholarship, BUPT <em>(three consecutive years)</em></span><time>2022 – 2024</time></li>
-                            <li><span>Second Prize, iCAN International Innovation &amp; Entrepreneurship Contest</span><time>2021</time></li>
-                            <li><span>Second Prize, China Collegiate Computing Design Contest</span><time>2020</time></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="mini-title">Skills</h4>
-                        <div class="skills">
-                            <p><b>Languages</b>Python · TypeScript · JavaScript · C · Java · Shell</p>
-                            <p><b>Stack</b>PyTorch · Node.js · Cloudflare · AWS · K3s · PostgreSQL · Prometheus · Grafana</p>
-                            <p><b>AI coding</b>OpenAI Codex · Claude Code · Cursor · Antigravity</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- HOBBIES -->
-            <section id="hobbies" class="sec">
-                <h2 class="sec-title"><span class="num">07</span>Hobbies</h2>
-                <p class="hobby-intro">Off the clock I watch a lot of films — and listen to people argue about them.</p>
-                <a class="hobby" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener">
-                    <span class="hobby-mark" aria-hidden="true">影</span>
-                    <span class="hobby-body">
-                        <span class="hobby-title">电影巨辩 · Podcast Notes</span>
-                        <span class="hobby-desc">A small side project: AI-summarized, illustrated notes for episodes of the Chinese film podcast <em>电影巨辩</em> — from Edward Yang and Jia Zhangke to David Lynch and Billy Wilder.</span>
-                    </span>
-                    <svg class="ic hobby-arrow"><use href="#i-arrow-up-right"/></svg>
-                </a>
-            </section>
-
-            <footer class="foot">
-                <p class="cta">Have an interesting problem or a research idea? <a href="mailto:zhangznesta@gmail.com">Let's talk →</a></p>
-                <p class="small">&copy; <span id="year">2026</span> Zheng Zhang · Designed &amp; vibe-coded with AI · <span class="quote">“Valar Morghulis, Valar Dohaeris”</span></p>
-            </footer>
-        </main>
+      <!-- TRANSITION 4: Lateral Mahogany Pier Wipe (p = 0.82 .. 0.88) -->
+      <div class="wipe-layer wipe-t4" id="wipe-t4" aria-hidden="true">
+        <img id="t4-pier" class="plane wipe-plane" src="assets/layers/t4-pier-3840.webp" alt="">
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Subtle 35mm film grain & delicate edge vignette -->
+    <div class="cinema-atmosphere" aria-hidden="true">
+      <svg class="grain-svg" width="100%" height="100%" preserveAspectRatio="none">
+        <filter id="cinema-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#cinema-grain)"/>
+      </svg>
+      <div class="cinema-vignette"></div>
+    </div>
+  </div>
+
+  <!-- Viewport-aligned story copy beats for Scenes 2, 3, 4, and 5 -->
+  <main class="copy-stage" id="copy-stage">
+    <!-- Scene 2: Live Vision & Engineering (Upper-Left Pocket) -->
+    <section class="story-beat beat-left" id="copy-2" aria-labelledby="h-s2" inert>
+      <h2 class="beat-headline" id="h-s2" data-qa-label="Scene 2 headline">Systems that see and speak live</h2>
+      <p class="beat-body" data-qa-label="Scene 2 body">At KNQ Technology I build multimodal sports agents from scratch, linking match vision, scoreboard OCR, LLM narration, and TTS for real-time broadcasts. Earlier I led an AI-native interactive narrative platform as CTO at Kuran Games and built enterprise RAG and NL2SQL pipelines at Volkswagen China.</p>
+      <div class="beat-actions">
+        <button type="button" class="cta-btn cta-primary" data-open-dialog="dossier" data-section="dossier-experience" data-qa-label="Scene 2 button: Explore career">Explore career</button>
+      </div>
+    </section>
+
+    <!-- Scene 3: Real2Sim2Real & Research (Upper-Right Pocket) -->
+    <section class="story-beat beat-right" id="copy-3" aria-labelledby="h-s3" inert>
+      <h2 class="beat-headline" id="h-s3" data-qa-label="Scene 3 headline">Testing AI where reality hits</h2>
+      <p class="beat-body" data-qa-label="Scene 3 body">With Prof. Lei Ma at the University of Tokyo M-Lab, I reconstruct real dashcam crash footage into CARLA simulations to test autonomous driving safety. My published research also spans code semantic transformers for vulnerability detection in IEEE TSE, bioacoustic NLP, and aerospace software testing.</p>
+      <div class="beat-actions">
+        <a class="cta-btn cta-primary" href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener" data-qa-label="Scene 3 link: Read TSE paper">Read TSE paper</a>
+        <button type="button" class="cta-btn cta-secondary" data-open-dialog="dossier" data-section="dossier-research" data-qa-label="Scene 3 button: Research and CV">Research and CV</button>
+      </div>
+    </section>
+
+    <!-- Scene 4: 35mm Editing Suite & Dianying Jubian (Left Pocket) -->
+    <section class="story-beat beat-left beat-s4" id="copy-4" aria-labelledby="h-s4" inert>
+      <h2 class="beat-headline" id="h-s4" data-qa-label="Scene 4 headline">Twenty-four nights of cinema notes</h2>
+      <p class="beat-body" data-qa-label="Scene 4 body">Off the clock I watch films and listen to long debates about how they are made. I built an illustrated reading archive for the Chinese film podcast Dianying Jubian, covering 24 deep-dive episodes from Edward Yang and Wong Kar-wai to David Lynch and Ang Lee.</p>
+      <div class="beat-actions">
+        <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 4 link: Open Dianying Jubian">Open Dianying Jubian</a>
+      </div>
+    </section>
+
+    <!-- Scene 5: Midnight Rooftop Credits & Contact (Centered in Open Night Sky) -->
+    <section class="story-beat beat-finale" id="copy-5" aria-labelledby="h-s5" inert>
+      <h2 class="beat-headline beat-headline-finale" id="h-s5" data-qa-label="Scene 5 headline">Let's make something worth watching</h2>
+      <p class="beat-body beat-body-finale" data-qa-label="Scene 5 body">Based between Beijing and Hong Kong. Always glad to talk about multimodal AI systems, trustworthy autonomous driving, or great cinema.</p>
+      <div class="beat-actions beat-actions-center">
+        <a class="cta-btn cta-primary" href="mailto:zhangznesta@gmail.com" data-qa-label="Scene 5 link: Email Zheng">Email Zheng</a>
+        <button type="button" class="cta-btn cta-secondary" data-open-dialog="dossier" data-qa-label="Scene 5 button: Full CV and Dossier">Full CV and Dossier</button>
+        <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener" data-qa-label="Scene 5 link: Dianying Jubian">Dianying Jubian</a>
+      </div>
+      <div class="finale-links">
+        <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener" data-qa-label="Scene 5 link: GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener" data-qa-label="Scene 5 link: LinkedIn">LinkedIn</a>
+        <span class="finale-motto" data-qa-label="Scene 5 motto">Valar Morghulis, Valar Dohaeris</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tall scroll spacer driving scroll progress p in [0, 1] -->
+  <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+  <!-- NATIVE DIALOG 1: Full Dossier & CV -->
+  <dialog id="dossier-dialog" class="cinema-dialog dossier-dialog" aria-labelledby="dossier-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="dossier-identity">
+          <img class="dossier-avatar" src="figures/profile.jpg" alt="Portrait of Zheng Zhang" width="64" height="64">
+          <div>
+            <h2 id="dossier-title" class="dialog-title">Zheng Zhang <span class="cn-serif">张政</span></h2>
+            <p class="dialog-subtitle">AI Systems Engineer - Beijing and Hong Kong</p>
+          </div>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close dossier">Close</button>
+      </div>
+
+      <nav class="dossier-toc" aria-label="Dossier sections">
+        <a href="#dossier-experience">Experience</a>
+        <a href="#dossier-research">Research</a>
+        <a href="#dossier-publications">Publications</a>
+        <a href="#dossier-education">Education</a>
+        <a href="#dossier-honors">Honors</a>
+        <a href="#dossier-skills">Skills</a>
+        <a href="#dossier-cinema">Cinema Archive</a>
+      </nav>
+
+      <div class="dialog-body" id="dossier-scroll">
+        <section class="dossier-intro">
+          <p>AI systems engineer focused on taking multimodal agent architectures from zero to production. Currently building real-time sports broadcast agents at KNQ Technology, collaborating with Prof. Lei Ma's M-Lab at the University of Tokyo on Real2Sim2Real autonomous driving safety, and maintaining an illustrated archive for the cinema podcast <span class="cn-serif">电影巨辩</span>.</p>
+          <div class="dossier-quick-links">
+            <a href="mailto:zhangznesta@gmail.com">zhangznesta@gmail.com</a>
+            <a href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">IEEE TSE Paper</a>
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="dossier-section" id="dossier-experience">
+          <h3 class="dossier-heading">Experience</h3>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>KNQ Technology Co., Ltd.</h4>
+                <p class="cv-role">AI Systems Engineer</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2026.03 - Present</span>
+                <span class="cv-loc">Beijing, Hong Kong</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li><strong>Feature Dev:</strong> Built a multimodal sports-agent system from 0 to 1 for live match video understanding, in-game event recognition, OCR scoreboard tracking, LLM narration, and real-time TTS commentary.</li>
+              <li><strong>Infra Support:</strong> Engineered a high-performance distributed pipeline for raw cloud video stream processing and collaborative cloud LLM plus local small-model inference at broadcast scale.</li>
+              <li><strong>Teamwork:</strong> Streamlined team architecture and end-to-end delivery across product development, expert testing, and sales handoff.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Multimodal Agents</span><span>OCR</span><span>LLM</span><span>TTS</span><span>Distributed Inference</span>
+            </div>
+          </article>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>Kuran Games Co., Ltd.</h4>
+                <p class="cv-role">CTO / AI Application Engineer</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2025.08 - 2026.01</span>
+                <span class="cv-loc">Beijing</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li><strong>Feature Dev:</strong> Led full-lifecycle development of an AI-native interactive narrative game platform, designing core memory systems, story progression algorithms, and controllable NPC world-building adapters.</li>
+              <li><strong>Infra Support:</strong> Built a high-concurrency distributed cloud-native backend on Cloudflare Workers, AWS Lambda, and PostgreSQL.</li>
+              <li><strong>Teamwork:</strong> Established a Vibe Coding technical workflow, refining project management and division of labor across the engineering team.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Cloudflare Workers</span><span>AWS Lambda</span><span>PostgreSQL</span><span>Multi-LLM</span><span>Agents</span>
+            </div>
+          </article>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>Volkswagen Group China</h4>
+                <p class="cv-role">LLM RAG Engineer (Intern)</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2024.10 - 2025.01</span>
+                <span class="cv-loc">Beijing</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li>Constructed an enterprise knowledge graph over internal documentation and paired it with RAG to strengthen LLM grounding on proprietary knowledge.</li>
+              <li>Fine-tuned Qwen2.5 with LoRA for NL2SQL over structured data drawn from English, German, and Chinese technical standards documents.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Knowledge Graph</span><span>RAG</span><span>LoRA</span><span>Qwen2.5</span><span>NL2SQL</span>
+            </div>
+          </article>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>Inspur Software Technology</h4>
+                <p class="cv-role">Java Backend Engineer (Intern)</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2020.07 - 2020.08</span>
+                <span class="cv-loc">Jinan</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li>Developed backend services for a government information-management system using Spring Boot, MyBatis, and Vue.js.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>Vue.js</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Research -->
+        <section class="dossier-section" id="dossier-research">
+          <h3 class="dossier-heading">Research</h3>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>Real2Sim2Real: Trustworthy Simulation Testing for Autonomous Driving</h4>
+                <p class="cv-role">Core Researcher - with <a href="https://www.malei.org/" target="_blank" rel="noopener">Prof. Lei Ma</a>, M-Lab, The University of Tokyo</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2026.02 - Present</span>
+                <span class="cv-loc">Tokyo</span>
+              </div>
+            </div>
+            <p class="cv-goal">Reconstructing safety-critical traffic scenarios from monocular dashcam footage to narrow the sim-to-real gap and improve pre-deployment autonomous driving safety coverage.</p>
+            <ul class="cv-bullets">
+              <li>Built a monocular dashcam-to-CARLA reconstruction pipeline recovering bird's-eye-view (BEV) trajectories of traffic participants from ego-view crash videos and exporting simulator-executable waypoints.</li>
+              <li>Designed a three-part evaluation covering reconstruction fidelity, scenario executability, and residual reality gap, verifying whether reconstructed real scenes expose more ADS violations than synthetic scenarios.</li>
+              <li>Partnered with <a href="https://www.asam.net/" target="_blank" rel="noopener">ASAM</a> (Germany) to validate importing reconstructed real-world scenarios into their closed-source ADS simulation platform and passed acceptance testing.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Autonomous Driving</span><span>CARLA</span><span>BEV Reconstruction</span><span>ASAM</span>
+            </div>
+          </article>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>REU-SITE: Animal Language Processing and Understanding (NSF-Funded)</h4>
+                <p class="cv-role">Graduate Mentor - with <a href="https://kenzhu2000.github.io/" target="_blank" rel="noopener">Prof. Kenny Q. Zhu</a>, <a href="https://uta-acl2.github.io/" target="_blank" rel="noopener">ACL2 Lab</a>, UT Arlington</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2024.05 - 2024.07</span>
+                <span class="cv-loc">Arlington, TX</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li>Mentored undergraduate researchers on modern NLP methods and cross-species bioacoustic communication.</li>
+              <li>Developed BERT-based bird-song analysis models to extract and classify vocalization features and phonemes.</li>
+              <li>Contributed to a survey exploring structural commonalities across animal communication systems.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Bioacoustics</span><span>NLP</span><span>BERT</span>
+            </div>
+          </article>
+
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <div>
+                <h4>Intelligent and AI-Based Software Testing for Aerospace</h4>
+                <p class="cv-role">Core Researcher - with <a href="https://scholar.google.com.hk/citations?user=SiDDwsMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Qiuping Yi</a>, BUPT (with Aerospace Research Institute)</p>
+              </div>
+              <div class="cv-meta">
+                <span class="mono-meta">2022.09 - 2024.03</span>
+                <span class="cv-loc">Beijing</span>
+              </div>
+            </div>
+            <ul class="cv-bullets">
+              <li>Surveyed frontier software testing methodologies and drafted a technical roadmap tailored to aerospace software requirements.</li>
+              <li>Evaluated traditional versus AI-driven safety testing mechanisms to raise reliability for mission-critical systems.</li>
+            </ul>
+            <div class="cv-tags">
+              <span>Software Testing</span><span>AI4SE</span><span>Aerospace Safety</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Publications -->
+        <section class="dossier-section" id="dossier-publications">
+          <h3 class="dossier-heading">Publications</h3>
+          <article class="pub-card">
+            <div class="pub-badge">
+              <span class="mono-meta">IEEE TSE</span>
+              <span class="mono-meta pub-year">2025</span>
+            </div>
+            <div class="pub-detail">
+              <h4><a href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">CosFormer: A Code Semantic-Aware Transformer for Vulnerability Detection</a></h4>
+              <p class="pub-authors"><strong>Zheng Zhang</strong>, Qiuping Yi, Zongcheng Ji, Hongliang Liang</p>
+              <p class="pub-venue">IEEE Transactions on Software Engineering, 2025</p>
+              <a class="inline-action" href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">Open on IEEE Xplore</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Education -->
+        <section class="dossier-section" id="dossier-education">
+          <h3 class="dossier-heading">Education</h3>
+          <div class="edu-grid">
+            <article class="edu-card">
+              <span class="mono-meta">2022.09 - 2025.06</span>
+              <h4>M.S. in Computer Science</h4>
+              <p class="edu-school">Beijing University of Posts and Telecommunications</p>
+              <p class="edu-note">GPA 3.60/4.00, TSIS Lab, Advisor: <a href="https://scholar.google.com.hk/citations?user=SiDDwsMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Qiuping Yi</a></p>
+            </article>
+            <article class="edu-card">
+              <span class="mono-meta">2023.08 - 2024.07</span>
+              <h4>M.S. in Software Engineering</h4>
+              <p class="edu-school">The University of Texas at Arlington</p>
+              <p class="edu-note">GPA 3.40/4.00, <a href="https://uta-acl2.github.io/" target="_blank" rel="noopener">ACL2 Lab</a>, Advisor: <a href="https://kenzhu2000.github.io/" target="_blank" rel="noopener">Prof. Kenny Q. Zhu</a></p>
+            </article>
+            <article class="edu-card">
+              <span class="mono-meta">2018.09 - 2022.06</span>
+              <h4>B.S. in Intelligence Science and Technology</h4>
+              <p class="edu-school">University of Science and Technology Beijing</p>
+              <p class="edu-note">GPA 3.25/4.00</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Honors -->
+        <section class="dossier-section" id="dossier-honors">
+          <h3 class="dossier-heading">Honors and Awards</h3>
+          <ul class="honors-list">
+            <li>
+              <span>First-Class Graduate Scholarship, BUPT (three consecutive years)</span>
+              <span class="mono-meta">2022, 2023, 2024</span>
+            </li>
+            <li>
+              <span>Second Prize, iCAN International Innovation and Entrepreneurship Contest</span>
+              <span class="mono-meta">2021.01</span>
+            </li>
+            <li>
+              <span>Second Prize, China Collegiate Computing Design Contest</span>
+              <span class="mono-meta">2020.10</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Skills -->
+        <section class="dossier-section" id="dossier-skills">
+          <h3 class="dossier-heading">Skills</h3>
+          <dl class="skills-grid">
+            <div class="skill-row">
+              <dt>Languages</dt>
+              <dd>Python, JavaScript, TypeScript, C, Java, Shell</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Stack and Infrastructure</dt>
+              <dd>Cloudflare, Docker, AWS, Node.js, PyTorch, K3s, PostgreSQL, Prometheus, Grafana</dd>
+            </div>
+            <div class="skill-row">
+              <dt>AI Coding Tools</dt>
+              <dd>OpenAI Codex, Claude Code, Cursor, Antigravity</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Spoken Languages</dt>
+              <dd>Chinese (Native), English</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Cinema Archive -->
+        <section class="dossier-section" id="dossier-cinema">
+          <h3 class="dossier-heading">Cinema Reading Archive</h3>
+          <div class="cinema-card">
+            <div>
+              <h4>Dianying Jubian (<span class="cn-serif">电影巨辩</span>) - Podcast Notes</h4>
+              <p>An illustrated reading companion covering 24 deep-dive episodes on East Asian and world cinema, from Edward Yang and Wong Kar-wai to David Lynch and Ang Lee.</p>
+            </div>
+            <a class="cta-btn cta-crimson" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener">Open Archive</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: Contact -->
+  <dialog id="contact-dialog" class="cinema-dialog contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-shell contact-shell">
+      <div class="dialog-header">
+        <div>
+          <h2 id="contact-title" class="dialog-title">Contact</h2>
+          <p class="dialog-subtitle">Beijing and Hong Kong</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close contact dialog">Close</button>
+      </div>
+
+      <div class="dialog-body contact-body">
+        <p class="contact-lead">Always glad to connect about multimodal AI engineering, trustworthy autonomous driving simulation, or great films.</p>
+
+        <div class="contact-email-box">
+          <div>
+            <span class="contact-label">Email</span>
+            <a class="contact-email-link" href="mailto:zhangznesta@gmail.com">zhangznesta@gmail.com</a>
+          </div>
+          <button type="button" class="copy-email-btn" id="copy-email-btn">Copy</button>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-row" href="https://github.com/Zanderrrr-Zhang" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <span class="mono-meta">Zanderrrr-Zhang</span>
+          </a>
+          <a class="contact-row" href="https://www.linkedin.com/in/zanderzhang13/" target="_blank" rel="noopener">
+            <span>LinkedIn</span>
+            <span class="mono-meta">zanderzhang13</span>
+          </a>
+          <a class="contact-row" href="https://ieeexplore.ieee.org/document/11369426" target="_blank" rel="noopener">
+            <span>IEEE TSE Publication</span>
+            <span class="mono-meta">CosFormer (2025)</span>
+          </a>
+          <a class="contact-row" href="dianyingjubian/%E9%A6%96%E9%A1%B5-%E6%92%AD%E5%AE%A2%E6%80%BB%E7%BB%93%E7%B4%A2%E5%BC%95.dc.html" target="_blank" rel="noopener">
+            <span>Dianying Jubian (<span class="cn-serif">电影巨辩</span>)</span>
+            <span class="mono-meta">24 Episodes</span>
+          </a>
+        </div>
+
+        <div class="contact-footer">
+          <button type="button" class="cta-btn cta-secondary" id="switch-to-dossier">Open Full Dossier</button>
+          <span class="contact-motto">Valar Morghulis, Valar Dohaeris</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
